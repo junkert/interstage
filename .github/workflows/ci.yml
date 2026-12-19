@@ -33,11 +33,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Validate, typecheck and test (pull request: affected projects)
+      - name: "Validate, typecheck and test (pull request: affected projects)"
         if: github.event_name == 'pull_request'
         run: bunx nx affected -t validate typecheck test --base=origin/${{ github.base_ref }} --head=HEAD
 
-      - name: Validate, typecheck and test (push: all projects)
+      - name: "Validate, typecheck and test (push: all projects)"
         if: github.event_name != 'pull_request'
         run: bunx nx run-many -t validate typecheck test
 
