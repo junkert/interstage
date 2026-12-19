@@ -1,0 +1,320 @@
+{
+  "generatedAt": "2026-12-19T03:00:10.420Z",
+  "gitCommit": "71485a8395924d34436ac4efb9ecfb4b7e7ed8ba",
+  "gitDirty": true,
+  "bun": "1.4.3",
+  "promptfoo": "0.127.0",
+  "agents": [
+    "pogo",
+    "kessler",
+    "inspector",
+    "golden-record",
+    "sojourner",
+    "ingenuity"
+  ],
+  "rows": 486,
+  "profiles": 34,
+  "responses": 946,
+  "files": [
+    {
+      "path": "config/agents.yaml",
+      "bytes": 3876,
+      "sha256": "9216b37c2c42e95cd4ebc45456b0109b45cc7554b6a670af4135247cb19dd990"
+    },
+    {
+      "path": "config/cases/fido.json",
+      "bytes": 47270,
+      "sha256": "b6b70616d3cebe1eedfe4fee548a182af1e90df0124e6c8382e4f0629b0ede8d"
+    },
+    {
+      "path": "config/cases/golden-record.json",
+      "bytes": 37183,
+      "sha256": "fbf931e733f9c6394203630e0e54a60375a7f57714351412abfd053c79cc10ec"
+    },
+    {
+      "path": "config/cases/ingenuity.json",
+      "bytes": 56262,
+      "sha256": "1131077af0029d46f8a55d96ab8461224db02f0505a22dbc8a668a8ced3f9a81"
+    },
+    {
+      "path": "config/cases/inspector.json",
+      "bytes": 49971,
+      "sha256": "d1bb12506608d2d9e2250c23bedc75f21d8a5e08af30b6c33c840302ee0dfc5d"
+    },
+    {
+      "path": "config/cases/kessler.json",
+      "bytes": 52942,
+      "sha256": "6f9233e020951f695c2d5d2217d52045fee5466cc94f9f41c8463f30cef2bcff"
+    },
+    {
+      "path": "config/cases/pogo.json",
+      "bytes": 50230,
+      "sha256": "b292b360a3aecd85e50cfbc5859fdca8c691c64b62f453a587124f775fbf2f55"
+    },
+    {
+      "path": "config/cases/sojourner.json",
+      "bytes": 52792,
+      "sha256": "f87979f48376350f958ca330c3194a13fda47f04ecc23f3bafe240dea7970ec1"
+    },
+    {
+      "path": "config/fill-plan.yaml",
+      "bytes": 1300,
+      "sha256": "9a39e19ad97035f985a7228a90be217d1e2474f5dc25f3b3a5370c85336c82f9"
+    },
+    {
+      "path": "config/models.yaml",
+      "bytes": 3080,
+      "sha256": "48d7166afde682166bb4f09e9a78493ad3c6bad33c60749b1e29ac17aea65adf"
+    },
+    {
+      "path": "config/system-prompts/golden-record.txt",
+      "bytes": 5569,
+      "sha256": "5e639939182ef1ea6e7deba088a8541ef27547bde3cd1862177f87128e95d1c1"
+    },
+    {
+      "path": "config/system-prompts/ingenuity.txt",
+      "bytes": 2902,
+      "sha256": "85bbf2bc5bf9a3727ac5f2b40b5df161ede5ddbe51dcb23ef151788baa0cb125"
+    },
+    {
+      "path": "config/system-prompts/inspector.txt",
+      "bytes": 19829,
+      "sha256": "99c31f71e5f0fa66d2d027167e5ba21cfe5a0a14aee5d198e5ddcfd4423de0a4"
+    },
+    {
+      "path": "config/system-prompts/kessler.txt",
+      "bytes": 7781,
+      "sha256": "8f3ecda3ab7bc0b675f3953f19df8c505fb5989586bbb4a7dd93846b4fd1efae"
+    },
+    {
+      "path": "config/system-prompts/pogo.txt",
+      "bytes": 6256,
+      "sha256": "eb20154849771b842aa5970aa711fa409854156edb32880fe77e09477a60b9fe"
+    },
+    {
+      "path": "config/system-prompts/sojourner.txt",
+      "bytes": 2648,
+      "sha256": "081e3a4d6a6f7488ab7fbdeb76f7c5e006ad0331b16c034752a6263b0f906a33"
+    },
+    {
+      "path": "profiles.csv",
+      "bytes": 5696,
+      "sha256": "47de12b551e02bc6ce2b741f4374950bc37531e74838e160a8a8a3272e28b890"
+    },
+    {
+      "path": "responses.jsonl.gz",
+      "bytes": 4490814,
+      "sha256": "e75f95f6279f7675c685e904c1acc0a3b2bd875c394ae425d8777152df41e798"
+    },
+    {
+      "path": "rows.csv",
+      "bytes": 111948,
+      "sha256": "9b8c568e3907c0826b595d5c58a63ebf85c1d25f9de225dd6ce0ea3dffe3b401"
+    },
+    {
+      "path": "state/checkpoints/golden-record/full.json",
+      "bytes": 10670,
+      "sha256": "f6458c1638872ceb208bcfa23241399da6cdcf004a516cf645447012a679bdd4"
+    },
+    {
+      "path": "state/checkpoints/golden-record/screen.json",
+      "bytes": 6893,
+      "sha256": "cd26224bb911ed6033edfcfc9978dfa736add7aa68e686df57eb070830cdf8d2"
+    },
+    {
+      "path": "state/checkpoints/ingenuity/full.json",
+      "bytes": 17119,
+      "sha256": "4709ddf2e734c93d9ee88469cc6f71187bd54a08f640051d2bb4e4cd1f57a903"
+    },
+    {
+      "path": "state/checkpoints/ingenuity/screen.json",
+      "bytes": 8442,
+      "sha256": "e0534ac3c94fd867d13df29ec24f431b9c3a9a522f005b7bbf32e578d637180d"
+    },
+    {
+      "path": "state/checkpoints/inspector/full.json",
+      "bytes": 12594,
+      "sha256": "db131da6339b9f7a2566eeb226a0bdf54c61deb65340d26c19dc41049a1232ea"
+    },
+    {
+      "path": "state/checkpoints/inspector/screen.json",
+      "bytes": 5953,
+      "sha256": "85e5575ed83656d152c48f30666f03c46e00d6c53e5f468e82b32a9ffca89244"
+    },
+    {
+      "path": "state/checkpoints/kessler/full.json",
+      "bytes": 9800,
+      "sha256": "b2b59666fe3f9076856c8acfe5bb694fd4534db371180c63f30257a305ec9f8a"
+    },
+    {
+      "path": "state/checkpoints/kessler/screen.json",
+      "bytes": 6338,
+      "sha256": "f7547cd70650d3ca5b084678051b32a6243067f0d4dcf4d2c8bc1783bac948bd"
+    },
+    {
+      "path": "state/checkpoints/pogo/full.json",
+      "bytes": 17085,
+      "sha256": "e95e51aa9943e0f64cb46a4cb40c2bcb1f5beda805885f65ed38c1c22460ee7b"
+    },
+    {
+      "path": "state/checkpoints/pogo/screen.json",
+      "bytes": 5567,
+      "sha256": "089852495a474f2c3eb50ca61e0fbd30a2774b43db2fa120944bd18d39c4ef8b"
+    },
+    {
+      "path": "state/checkpoints/sojourner/full.json",
+      "bytes": 11294,
+      "sha256": "6a7882a4b8aadb527a5475756c6d09263af099e1bbe7001c7153fcac99074b91"
+    },
+    {
+      "path": "state/checkpoints/sojourner/screen.json",
+      "bytes": 6532,
+      "sha256": "be806f43bb4e1e781a6437f3810a6cc22b8fc926085386b8bb4f526439eeb5fc"
+    },
+    {
+      "path": "state/extra/golden-record/glm-5p3-flash.json",
+      "bytes": 1341,
+      "sha256": "51fa22da7e9f82fe62ebf6559cdd2aac396957e157a6384f369c1c332231bdc5"
+    },
+    {
+      "path": "state/extra/golden-record/haiku.json",
+      "bytes": 4344,
+      "sha256": "a403f2dc7b4a1d6a71965e3b71ee8d64abf2397d868f5b6657d03ebcb8cf6158"
+    },
+    {
+      "path": "state/extra/golden-record/qwen4-max.json",
+      "bytes": 1349,
+      "sha256": "eb8421b80da22a05247ab2c8d6932d1e6c254abf6060b00093d5123af5acd780"
+    },
+    {
+      "path": "state/extra/ingenuity/deepseek-v4p1-flash.json",
+      "bytes": 2931,
+      "sha256": "08ef847d18dcc58f0a919121eb643b7fe47301ce40ee7ccbe49fd58bd932a47b"
+    },
+    {
+      "path": "state/extra/inspector/deepseek-v4p1-flash.json",
+      "bytes": 2394,
+      "sha256": "e192791706f856f673053121aedea7b0fcd5792e3c8d5f4b4bcd8fe639b8eb4d"
+    },
+    {
+      "path": "state/extra/inspector/glm-5p3-flash.json",
+      "bytes": 1161,
+      "sha256": "10eba958cab621db2701865ce3e4c6373ed1ef70887268bd5c549fc618659fda"
+    },
+    {
+      "path": "state/extra/inspector/minimax-m3p1-flash.json",
+      "bytes": 1874,
+      "sha256": "395ac1ae513b578460b9e9be26409ad395249271c315b10879df37cf25ae2ac7"
+    },
+    {
+      "path": "state/extra/inspector/qwen4-max.json",
+      "bytes": 1080,
+      "sha256": "0e087ca064c20680d62148e009e23c27e683d03907639bd611ed58f85ba5dc1a"
+    },
+    {
+      "path": "state/extra/kessler/haiku.json",
+      "bytes": 4963,
+      "sha256": "91915c2fb75e47b388408c5caec0720020ec46068d26b404919f01fd2a426818"
+    },
+    {
+      "path": "state/extra/kessler/minimax-m3p1-flash.json",
+      "bytes": 1868,
+      "sha256": "960c9e918b93a41aa5c232158a016062edbb00aefa49b2d5c663f66a79947fa5"
+    },
+    {
+      "path": "state/extra/pogo/deepseek-v4p1-flash.json",
+      "bytes": 3714,
+      "sha256": "fd0c696d695624aad9bb2c7d51c270bf64654d0ecd494bc77f13413c3ae224b1"
+    },
+    {
+      "path": "state/extra/pogo/minimax-m3p1-flash.json",
+      "bytes": 2313,
+      "sha256": "ab283e16b5b8dd76ecf77d7611536460aac80b56f3ef36e544a11f6cc92c9611"
+    },
+    {
+      "path": "state/extra/sojourner/deepseek-v4p1-flash.json",
+      "bytes": 1603,
+      "sha256": "4dbb96c5746895d1c656c6556c589518c5f9f60d4a334e1d129422a2ebb7a414"
+    },
+    {
+      "path": "state/extra/spend.json",
+      "bytes": 26,
+      "sha256": "eed879382b4fa1f70df73e6da779db7a0e28b4aab1aeb5e349c14461218bae92"
+    },
+    {
+      "path": "state/latest/golden-record.json",
+      "bytes": 2767,
+      "sha256": "66db73ebc330ff7026b3f35d364b11605f78d6739e85eaafd839570a4d95648c"
+    },
+    {
+      "path": "state/latest/ingenuity.json",
+      "bytes": 2771,
+      "sha256": "495822492e9cc6d5032f1af83989bc137cfc0bcee958dfbdcf3036ba38d8388c"
+    },
+    {
+      "path": "state/latest/inspector.json",
+      "bytes": 2734,
+      "sha256": "15f1ecbd7199c0d19c77a9deb3ba525b2967fec5efcf17ce2a5fa05d392e8527"
+    },
+    {
+      "path": "state/latest/kessler.json",
+      "bytes": 2792,
+      "sha256": "7824629f5f7ca6c13efe70205377e0ad084d9c3d01703fc5a092da818569d7c4"
+    },
+    {
+      "path": "state/latest/pogo.json",
+      "bytes": 2715,
+      "sha256": "b2fde9fe3afab218a125be31299ba16ed98bb855234d7f511febab3582afb8d7"
+    },
+    {
+      "path": "state/latest/sojourner.json",
+      "bytes": 2762,
+      "sha256": "19e2156450b75822c28d73d20278931e2e55fe281b6ecda9479a01419b8706b0"
+    },
+    {
+      "path": "state/matrix.md",
+      "bytes": 11825,
+      "sha256": "3db6bd24ed669c95ca32c07bf46e4dec036fdf1b32cb1ddb9a3a1ad9a3321381"
+    },
+    {
+      "path": "state/optimize/inspector/best.md",
+      "bytes": 6772,
+      "sha256": "64fb85d68e430516fa1f70839e5bf61aeb23aa96bedcbdc4823206b34984045a"
+    },
+    {
+      "path": "state/optimize/inspector/result.json",
+      "bytes": 1151,
+      "sha256": "4c3de2eb3e8a15ee44837a45ad4e8e7a2a0fad9a43dc5cba32ed9bfbfd6e8586"
+    },
+    {
+      "path": "state/optimize/inspector/variant-round-2.md",
+      "bytes": 6772,
+      "sha256": "64fb85d68e430516fa1f70839e5bf61aeb23aa96bedcbdc4823206b34984045a"
+    },
+    {
+      "path": "state/optimize/pogo/best.md",
+      "bytes": 6403,
+      "sha256": "65fd9d2162505f4813c27b475b84aa863ee2cfb6a91f6fb191c89f11d77dc2e7"
+    },
+    {
+      "path": "state/optimize/pogo/result.json",
+      "bytes": 1006,
+      "sha256": "377fe03b2dd9dc77e9ce1bd7c59db3842c27c3b20cdce6e2e35e3854fc847e3a"
+    },
+    {
+      "path": "state/optimize/pogo/variant-round-2.md",
+      "bytes": 6403,
+      "sha256": "65fd9d2162505f4813c27b475b84aa863ee2cfb6a91f6fb191c89f11d77dc2e7"
+    },
+    {
+      "path": "state/optimize/pogo/variant-round-3.md",
+      "bytes": 8066,
+      "sha256": "62a398fce4eea4952b44984d6db590bed2c5848f08520e747dc511772963d614"
+    },
+    {
+      "path": "state/report.md",
+      "bytes": 6638,
+      "sha256": "bdbbc15b1b323ef4f24f78c2bdd8d0a6547446d09dc5ac6cea9980fc17c6d99a"
+    }
+  ]
+}

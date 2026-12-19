@@ -16,6 +16,8 @@ All notable changes to Interstage are recorded here. The format follows [Keep a 
 
 ### Added
 
+- `tools/evals`: promptfoo-driven model and prompt sweep for the single-turn agents (pogo, kessler, inspector, golden-record, sojourner, ingenuity). Commands `check`, `estimate`, `fixtures`, `sweep`, `optimize` and `auto`; every paid command probes its models first and needs `--max-tokens` or `--max-cost`. Picks the fastest model within an accuracy tolerance of the current one (`--prefer speed|accuracy|cost`); prices are optional. Transient provider errors are retried on their own with long backoff, stages are checkpointed for `--resume`, and a baseline with provider errors blocks the recommendation. `fill` runs only the (agent, model) pairs in `evals/fill-plan.yaml` that have no data yet, without touching sweep results; `matrix` is an offline command that picks the best model for every primary and secondary priority (accuracy, speed, cost, reliability) under Claude-only, Fireworks-only and either pools. `export` writes a checksummed snapshot of every result (per-call CSV, model answers, state and config copies) to `docs/evals-data/<date>/`. Models and baselines live in `evals/models.yaml`; see `docs/EVALS.md` and the reference book in `docs/evals-book/`.
+
 - `/interstage:resume`: moves a paused or halted mission back to running and asks CAPCOM to hand it to Houston.
 - CAPCOM is shown a snapshot of the mission state read from disk (active mission, items, pending approvals, parked missions) at the start of every turn, and the active mission is remembered in `<state dir>/active-mission` so a restart resumes the right one.
 - `set_status` accepts `aborted`; CAPCOM may close any mission as `complete` or `aborted` for the user.

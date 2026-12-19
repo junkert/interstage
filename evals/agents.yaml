@@ -1,0 +1,65 @@
+# Which agents the harness can evaluate.
+#
+# single-turn  The agent's output is a report produced from inputs that can be inlined in one
+#              message. The harness calls the model directly with the agent's system prompt.
+# agentic      The agent needs a worktree, tools or the network to do its job. A single-turn
+#              proxy would measure something else, so the harness reports it as not covered.
+#
+# `fixture` tells the fixture generator what one eval case looks like for the agent: what the
+# inlined input contains and what a correct report must pick up.
+
+pogo:
+  mode: single-turn
+  fixture: >-
+    A review assignment containing a SPEC or TODO excerpt (60 to 120 lines, numbered
+    requirements or items) plus the brief it was built from, all inlined. Defect cases plant
+    two or three gating flaws (a requirement contradicting another, a done-when that is not
+    observable, an item that cannot be built without asking, a dependency cycle). Clean cases
+    contain a sound artifact.
+kessler:
+  mode: single-turn
+  fixture: >-
+    A static security review assignment with 2 to 5 source, config, CI workflow or Dockerfile
+    excerpts inlined. Defect cases plant one to three real vulnerabilities (injection,
+    hard-coded secret, unpinned CI action with write permissions, path traversal). Clean cases
+    contain careful code with safe patterns that merely look risky.
+inspector:
+  mode: single-turn
+  fixture: >-
+    A verification assignment: a TODO item with a done-when, a unified diff, and the builder's
+    report, all inlined. Defect cases plant a builder claim the diff contradicts (a test that
+    asserts nothing, a missed edge case, a claim of a file change that is absent). Clean cases
+    contain a diff and report that agree.
+golden-record:
+  mode: single-turn
+  fixture: >-
+    A documentation assignment with a spec excerpt and the code it describes, inlined. Defect
+    cases plant spec-versus-implementation drift (a documented flag the code lacks, a default
+    that differs). The correct output documents with file:line evidence and reports the drift.
+    Clean cases have no drift.
+sojourner:
+  mode: single-turn
+  fixture: >-
+    A reconnaissance assignment naming an area, with the directory listing and the contents of
+    a handful of files inlined (no tools are available). Defect cases ask for facts that are
+    present in the inlined files (how to run the tests, the module entry point, a convention)
+    and include one question the files cannot answer; "must" items are the facts present. Clean
+    cases ask only answerable questions.
+ingenuity:
+  mode: single-turn
+  fixture: >-
+    A repository survey assignment with a file tree and the contents of 4 to 8 key files
+    inlined. "must" items are structural facts a correct survey reports (entry points, the
+    dependency between two modules, a risk visible in the code). Clean cases contain no
+    hazards.
+
+fido: { mode: agentic, why: "its output is a full SPEC and TODO written to files (over 16k tokens when inlined), and its two output modes (spec writing, stuck-item planning) need different report headings; a single-turn proxy scored every model 0 on format" }
+hubble: { mode: agentic, why: needs live web_search and cited sources }
+curiosity: { mode: agentic, why: edits code in an isolated checkout and commits }
+perseverance: { mode: agentic, why: long-running migration in a worktree }
+orbiter: { mode: agentic, why: writes and runs integration and e2e tests }
+tiger-team: { mode: agentic, why: reproduces failures and fixes code }
+booster: { mode: agentic, why: edits pipelines and release configuration }
+go-no-go: { mode: agentic, why: runs the project's tests and build }
+houston: { mode: agentic, why: orchestrator, spawns agents and uses the mission tool }
+flight: { mode: agentic, why: orchestrator, spawns agents and uses the mission tool }

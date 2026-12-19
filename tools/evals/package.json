@@ -1,0 +1,14 @@
+{
+  "name": "@interstage/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Model and prompt sweep for Interstage agents, driven by promptfoo.",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test"
+  },
+  "nx": {
+    "implicitDependencies": ["interstage", "@interstage/validate"]
+  }
+}
