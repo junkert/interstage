@@ -1,0 +1,16 @@
+# Pairs of (agent, model) that have no graded full-stage data yet, and the cheapest run that settles each.
+# `evals fill` skips a pair the sweep already covered or that this plan already completed, so rerunning is free.
+#
+# repeat  calls per case (an agent has 6 cases). 2 matches the sweep's full stage; 1 halves the cost and cannot measure spread.
+# grade   true adds the opus-graded rubric, which is what makes the result comparable with the sweep.
+#         false gives latency, errors, cost, format and recall only: enough to see whether a model is in the speed range.
+runs:
+  # Haiku was dropped at the screen on these two agents. It is the fast, cheap candidate.
+  - { agents: [golden-record, kessler], models: [haiku], repeat: 2, grade: true }
+
+  # Deepseek and minimax reached the full stage on some agents only. A Fireworks-only answer needs both everywhere.
+  - { agents: [ingenuity, inspector, pogo, sojourner], models: [deepseek-v4p1-flash], repeat: 1, grade: true }
+  - { agents: [inspector, kessler, pogo], models: [minimax-m3p1-flash], repeat: 1, grade: true }
+
+  # glm and qwen were never run. A probe on two agents shows whether either is in the speed range before any grading.
+  - { agents: [inspector, golden-record], models: [glm-5p3-flash, qwen4-max], repeat: 1, grade: false }

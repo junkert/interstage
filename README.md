@@ -2,7 +2,7 @@
 
 Interstage is a framework of agents and skills for [OMP](https://github.com/can1357/oh-my-pi) (oh-my-pi) that builds and maintains software projects. You talk to one agent, CAPCOM. It hands a request to Houston (the project orchestrator), who plans the work with a planner and a devil's advocate and passes the build to Flight, who runs a loop over a TODO list: one isolated builder per item, independent verifiers, one commit per verified item on a mission branch. Gates, an autonomy level, token budgets and a circuit breaker keep the loop under your control. It ships as user-scope OMP plugins, so nothing is checked into the projects you work on. Hardware projects are planned for a later release.
 
-Design and contracts: [docs/DESIGN.md](docs/DESIGN.md), [docs/PLAN.md](docs/PLAN.md), [docs/CONTRACTS.md](docs/CONTRACTS.md). Day-to-day use: [docs/USAGE.md](docs/USAGE.md). Writing skills, agents and packs: [docs/AUTHORING.md](docs/AUTHORING.md).
+Design and contracts: [docs/DESIGN.md](docs/DESIGN.md), [docs/PLAN.md](docs/PLAN.md), [docs/CONTRACTS.md](docs/CONTRACTS.md). Day-to-day use: [docs/USAGE.md](docs/USAGE.md). Writing skills, agents and packs: [docs/AUTHORING.md](docs/AUTHORING.md). Choosing models and tuning prompts per agent: [docs/EVALS.md](docs/EVALS.md).
 
 ## Install
 

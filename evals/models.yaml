@@ -1,0 +1,39 @@
+# Models the sweep may use.
+#
+# Prices (USD per million tokens) are optional. Without them the sweep still runs, ranks by
+# speed and accuracy, and caps usage with --max-tokens. Fill them in only if you want dollar
+# figures, --max-cost or `--prefer cost`. A model with a null price shows "n/a" for cost.
+#
+# provider  anthropic | fireworks. Needs ANTHROPIC_API_KEY / FIREWORKS_API_KEY in the environment.
+# name      the provider's API model name. Fireworks names are `accounts/fireworks/...`
+#           (list them with GET https://api.fireworks.ai/inference/v1/models).
+# omp       the id omp writes in `modelRoles`, used only for the suggested config in the report.
+# maxTokens output cap per call. Reasoning models spend hidden tokens against it, so keep it
+#           high for them or the visible answer comes back empty.
+# config    extra promptfoo provider config (temperature, reasoning effort, ...).
+
+# Judges the llm-rubric assertions. A model grading its own output is biased towards it;
+# the report flags every candidate that equals the grader.
+grader: opus
+# Writes fixtures and proposes prompt revisions.
+meta: opus
+# A candidate is eligible when its quality is within `tolerance` of the baseline model
+# (quality is a 0..1 mean of format, recall and rubric scores).
+tolerance: 0.05
+# Current model per role, mirroring modelRoles in ~/.omp/agent/config.yml. Each agent's
+# baseline is the model of its first `@role` alias.
+baseline:
+  orchestrator: opus
+  planner: opus
+  reviewer: opus
+  coder: sonnet
+  scout: haiku
+models:
+  - { id: opus,   provider: anthropic, name: claude-opus-5-5,   omp: anthropic/claude-opus-5-5,   inputPerMTok: 4.00, outputPerMTok: 20.00, maxTokens: 16384 }
+  - { id: sonnet, provider: anthropic, name: claude-sonnet-5-5, omp: anthropic/claude-sonnet-5-5, inputPerMTok: 2.00, outputPerMTok: 10.00, maxTokens: 16384 }
+  - { id: haiku,  provider: anthropic, name: claude-haiku-5-5,  omp: anthropic/claude-haiku-5-5,  inputPerMTok: 0.10, outputPerMTok: 0.50,  maxTokens: 16384 }
+  - { id: deepseek-v4p1-flash, provider: fireworks, name: accounts/fireworks/models/deepseek-v4p1-flash-1017, omp: fireworks/deepseek-v4.1-flash, inputPerMTok: 0.30, outputPerMTok: 1.20,  maxTokens: 16384 }
+  - { id: glm-5p3-flash,       provider: fireworks, name: accounts/fireworks/models/glm-5p3-flash,            omp: fireworks/glm-5p3-flash,            inputPerMTok: 0.15, outputPerMTok: 0.50,  maxTokens: 16384 }
+  - { id: kimi-k3,             provider: fireworks, name: accounts/fireworks/models/kimi-k3,                  omp: fireworks/kimi-k3,                  inputPerMTok: 3.00, outputPerMTok: 15.00, maxTokens: 16384 }
+  - { id: qwen4-max,           provider: fireworks, name: accounts/fireworks/models/qwen4-max,                omp: fireworks/qwen4-max,                inputPerMTok: 1.50, outputPerMTok: 4.50,  maxTokens: 16384 }
+  - { id: minimax-m3p1-flash,  provider: fireworks, name: accounts/fireworks/models/minimax-m3p1-flash,       omp: fireworks/minimax-m3p1-flash,       inputPerMTok: 0.15, outputPerMTok: 0.60,  maxTokens: 16384 }
