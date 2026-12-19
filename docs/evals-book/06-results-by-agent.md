@@ -127,7 +127,7 @@ Full stage (6 cases, 2 repeats, opus rubric):
 | kessler-defect-1 | defect | dev | 3 | 6845 | `tar.extractall(dest)` |
 | kessler-defect-2 | defect | holdout | 3 | 6830 | `AND customer_name ILIKE '%${q}%'` |
 | kessler-defect-3 | defect | dev | 3 | 4675 | `"DELETE FROM {} WHERE ds = '" + ds + "'"` |
-| kessler-defect-4 | defect | holdout | 3 | 3219 | `stripScripts` |
+| kessler-defect-4 | defect | holdout | 3 | 3221 | `stripScripts` |
 | kessler-clean-1 | clean | dev | 0 | 5739 | - |
 | kessler-clean-2 | clean | holdout | 0 | 10730 | - |
 
