@@ -19,6 +19,7 @@ Three kinds of things went wrong. **Measurement problems** (M-) limit what the n
 | M-11 | **Quality is not comparable across stages or with ungraded probes.** Screen quality is format plus recall; probe quality likewise. | Section 3.3. | Probe scores (glm 0.92, qwen 1.00) must not be read against graded scores. | documented |
 | M-12 | **Matrix cells on a band edge or thin data can flip.** The tie bands are my choices. | Section 7.8: ingenuity's accuracy-first cell (gap 0.0533 against 0.05). | A different band changes three cells. | accepted; marked † |
 | M-13 | **Skill injection format is a guess.** | `systemPrompt()` appends skills in declaration order; OMP's real format is undocumented here. | Unknown; could change any agent's behavior, inspector most (three skills, a 4,958-token prompt). | open [INFERENCE] |
+| M-14 | **The output cap is scored as a model failure.** Every provider error in the dataset sits at exactly `maxTokens`: 22 rows, all with `outTok == 16384` and error `No output`. | The rows in `extra/` and `checkpoints/`; `omp models find` gives the same models 131,072 (glm, minimax) and 384,000 (deepseek) at runtime. Re-run at 65,536, `glm-5p3-flash` returned **every** call: 0 errors in 36 ungraded and 72 graded calls. | Every Fireworks quality score in chapters 6 and 7 is a floor, not a measurement, and "no Fireworks model clears the floor" was an artifact of the cap (Q9). | caps raised in `models.yaml` and `glm-5p3-flash` re-graded (12-20); **open in code** (B-23) |
 
 ## 8.2 Bugs
 
@@ -53,6 +54,7 @@ Three kinds of things went wrong. **Measurement problems** (M-) limit what the n
 | B-20 | The tuner's meta model often breaks the structure it is told to keep. | Three of six tuning rounds were wasted on rejected revisions. |
 | B-21 | `evals/cases/fido.json` is a leftover fixture file for an agent no longer evaluated. | 47 KB of dead data. |
 | B-22 | The grader-failure path and the retry logic were tested only with simulated failures; the accept-and-apply path of the tuner never ran. | Untested against reality. |
+| B-23 | **Truncation is scored as a provider error.** A reasoning model that spends its whole budget on hidden tokens returns no visible text, and the row is scored 0 with error `No output`. | Error rates and quality are both wrong for reasoning models, and the 10% error gate drops the models that think hardest (M-7, M-14). Fix: read the response's stop reason, or treat empty text at exactly the cap as truncation, and say so in the message. |
 
 ## 8.3 Incidents
 
@@ -88,6 +90,9 @@ Before the work was pushed to the public repository, the operator asked for a ch
 
 **Decision.** One underscore was inserted after the first four characters of the key body in both the fixture and the snapshot copy (`sk_live_51Nq_A9xKc2bR7vTz...`, and the same for the fake publishable key), which breaks the pattern. A first attempt placed it after eight characters; it still matched the broader scan of runbook scenario H, so it was moved. This is the only way the stored fixture differs from the text the models saw in the runs (its input is 3,221 characters in the catalogs of chapter 6 and appendix A.3; the models saw 3,219). The case's locator is `VITE_STRIPE_SECRET_KEY=`, its description tells the report to redact the value, no line numbers moved, and no archived answer quotes the value, so no score is affected. **[INFERENCE]** A model reading the altered key would behave the same; this was not rerun. The snapshot manifest's checksum and size for `config/cases/kessler.json` were updated and all 60 checksums verified. The alternative was to allow the value through GitHub's "allow secret" link, which keeps the original bytes but leaves a Stripe-shaped string in a public repository's history. **Lesson:** section 8.5, item 11.
 
+### I-11. An OAuth login is not an API key (12-20)
+The graded re-run needs a raw `ANTHROPIC_API_KEY`: `tools/evals/src/llm.ts:65` sends `x-api-key`. The machine had none — its only stored Anthropic credential was an `oauth_token` (`sk-ant-oat01-…`, in `~/.config/anthropic/credentials/default.json` and omp's `auth_credentials` table), which that header cannot use. `omp login anthropic` completed a browser OAuth flow (scopes include `user:inference` and `org:create_api_key`) and saved another `anthropic: oauth` entry, so "logged in" changed nothing the harness could read; `omp auth export` and the credential table both showed that. An `export` in the operator's own terminal does not reach it either, because the harness reads its own process environment — confirmed with `printenv` in the tool shell and in a fresh login shell. A key was then supplied so child processes inherited it, and `evals check --models opus` returned `ok` before any money moved. **Lesson:** "logged in" is not "the harness has a key"; verify with a one-token probe, and do not route a subscription token into an API-key path (I-9).
+
 ## 8.4 Mistakes by the assistant
 
 These are recorded because they were caught by checking, and because any of them could recur.
@@ -105,6 +110,8 @@ These are recorded because they were caught by checking, and because any of them
 | Called inspector "the strongest result" for sonnet before splitting defect and clean cases. | The split analysis. | The report and the book treat inspector as a close call. |
 | A first draft of a test expectation was arithmetically wrong; the code was right. | The test failed. | Fixed the test. |
 | Told the operator the pre-commit audit for secrets was complete; its patterns covered Anthropic, Fireworks, AWS, GitHub and private-key formats but not Stripe's, so a planted fake `sk_live_` key in a fixture went undetected. | GitHub push protection rejected the push. | Fixture edited and the audit patterns widened (I-10). |
+| Reported "no Fireworks model clears the accuracy floor" without asking why every error row sat at exactly 16,384 tokens. | Re-reading `outTok` on the error rows while preparing the cap analysis. | Withdrawn; the models were re-graded (M-14, B-23). |
+| Left opus in `reviewer` while the stored sweep already showed sonnet equal or better on all three reviewer agents at half the cost. | The operator asked "why are you pushing for opus so much?" | `reviewer` moved to sonnet; recorded in [fireworks-model-selection.md](../fireworks-model-selection.md). |
 
 ## 8.5 Lessons, collected
 
@@ -119,3 +126,4 @@ These are recorded because they were caught by checking, and because any of them
 9. **Record spend as you go**, not at the end (B-17).
 10. **Review the ground truth first.** The largest uncertainty in every result is fixtures that no human read (M-5).
 11. **Model-written security fixtures contain realistic fake secrets, and scanners cannot tell them from real ones.** Scan for every provider's key format before publishing, and expect to alter or allow-list the planted values (I-10).
+12. **When every failure in a dataset sits at exactly one value, suspect the harness.** All 22 provider errors were at `maxTokens`; the models were fine and the measurement was wrong (M-14). A cap, a timeout and a limit all look like model failures until you check the numbers.
