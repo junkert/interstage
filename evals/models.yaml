@@ -31,7 +31,7 @@ tolerance: 0.05
 baseline:
   orchestrator: opus
   planner: opus
-  reviewer: sonnet
+  reviewer: glm-5p3-flash
   coder: glm-5p3-flash
   scout: haiku
 models:

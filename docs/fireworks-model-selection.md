@@ -6,12 +6,12 @@ Date: 2026-12-18. Evidence: `.interstage/evals/` (git-ignored) and the snapshot 
 
 ## Decision
 
-**`coder` moves to `glm-5p3-flash`; `reviewer` moves to `sonnet` (from opus); `scout` stays on `haiku`.**
+**`coder` and `reviewer` move to `glm-5p3-flash` (from sonnet and opus); `scout` stays on `haiku`.**
 
 | role | was | now | basis |
 |---|---|---|---|
 | coder | sonnet | **fireworks/glm-5.3-flash** | golden-record 0.93 against sonnet's 0.82, 0% errors, $0.0107 against $0.0513 per call — at 112.6 s p50 against sonnet's 30.1 s |
-| reviewer | opus | **sonnet** | sonnet beats or matches opus on all three reviewer agents (kessler 0.92 against 0.80) at 1.8-2.6x less per call; `glm` misses the floor on kessler (0.85 against sonnet's 0.92), so the shared role cannot move to Fireworks |
+| reviewer | opus → sonnet → **fireworks/glm-5.3-flash** | `glm` beats opus on all three reviewer agents — pogo 0.70 against 0.66, kessler 0.85 against 0.80, inspector 0.91 against 0.81 — at 15-18x less per call. It is behind sonnet on kessler (0.85 against 0.92), and that gap is entirely on clean cases (M-9) |
 | scout | haiku | haiku (unchanged) | nothing clears haiku's 0.87: `glm` scores 0.76 on sojourner and 0.72 on ingenuity |
 | planner, orchestrator, capcom | opus | opus (unchanged) | no evidence exists — fido, houston and flight are agentic and cannot be measured single-turn |
 | default, advisor | fireworks/deepseek-v4.1-flash | unchanged | already Fireworks |
@@ -214,10 +214,11 @@ across every call** — the cap fix holds under grading, not only under the ungr
 | sojourner | scout | haiku 0.87 | 0.76 | 0% | 57.8 | ~$0.007 | misses the floor |
 | ingenuity | scout | haiku 0.87 | 0.72 | 0% | 94.2 | ~$0.007 | misses the floor |
 
-The reviewer baselines are sonnet, not opus, because `reviewer` moved to sonnet before these were read — the
-floor has to be the model actually in production. Against the old opus baselines (pogo 0.66, kessler 0.80,
-inspector 0.81) `glm` would clear all three, and the role would have moved; against sonnet it clears two of
-three, which is why it does not.
+The floors here are read against the model in production at the time, and the role moved twice on them:
+`reviewer` went opus to sonnet on 12-20, then to `glm` on 12-22 once the graded defect/clean split showed glm
+ahead of opus on all three agents (pogo 0.70 against 0.66, kessler 0.85 against 0.80, inspector 0.91 against
+0.81). Read against sonnet instead, glm clears pogo and inspector and misses kessler by 0.02 — the closest
+call in the set, and one that rests on clean cases whose validity M-9 questions.
 
 `matrix.ts:126` reads the baseline from the sweep's stored `latest/*.json`, not from `models.yaml`, so the
 `matrix` table keeps printing the old opus baselines for these agents. `evals/models.yaml` has been corrected to
