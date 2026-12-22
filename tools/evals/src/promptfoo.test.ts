@@ -58,6 +58,23 @@ describe("toRows", () => {
     expect(r).toMatchObject({ format: 1, recall: 0.5 });
   });
 
+  test("a response that stopped at the output cap is named as truncation, not as a provider failure", () => {
+    // Real promptfoo output for a reasoning model at max_tokens: no text, `error: "No output"`, finishReason length.
+    const json = { results: { results: [result("m1", "d1", undefined, { failureReason: 2, error: "No output", response: { tokenUsage: { prompt: 3000, completion: 16384 }, finishReason: "length" } })] } };
+    const [r] = toRows(readResults(json), [defectCase], true);
+    expect(r?.truncated).toBe(true);
+    expect(r?.error).toMatch(/^truncated: stopped at the 16384-token output limit .*raise maxTokens in evals\/models\.yaml$/);
+    expect(r).toMatchObject({ format: 0, recall: 0, rubric: 0, outTok: 16384 });
+  });
+
+  test("a truncated answer that still produced text is flagged, and its assertion failure stays out of the error rate", () => {
+    const json = { results: { results: [result("m1", "d1", [comp("format", false)], { failureReason: 1, error: 'Expected output to contain "## Result"', response: { tokenUsage: { prompt: 500, completion: 65536 }, finishReason: "length" } })] } };
+    const [r] = toRows(readResults(json), [defectCase], false);
+    expect(r?.truncated).toBe(true);
+    expect(r?.error).toBeUndefined();
+    expect(r?.format).toBe(0);
+  });
+
   test("an unknown case id is an error, not a silent drop", () => {
     const json = { results: { results: [result("m1", "ghost", [comp("format", true)])] } };
     expect(() => toRows(readResults(json), [defectCase], false)).toThrow(/unknown case ghost/);

@@ -14,8 +14,11 @@ export interface Row {
   /** Tokens spent by the grader on this row. */
   graderInTok: number;
   graderOutTok: number;
-  /** Provider error (rate limit, empty output after truncation, ...). Counts as quality 0. */
+  /** Provider error (rate limit, a bad key, ...). Counts as quality 0. */
   error?: string;
+  /** The provider stopped at its output limit instead of answering. Scores 0 and counts as an error, but it is
+   * a configuration problem rather than provider flakiness, so it is named as truncation (B-23). */
+  truncated?: boolean;
   /** Short reasons for failed components, used to drive prompt revision. */
   failures: string[];
 }
