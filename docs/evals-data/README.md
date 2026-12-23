@@ -28,6 +28,27 @@ The sweep of 2026-12-12 and 12-13, the prompt tuning, and the gap-fill run of 12
 | `config/cases/` | The fixtures (test cases), including fido's unused set. `kessler.json` differs from the version the runs used by one inserted underscore in each of two fake Stripe keys, so that secret scanners do not flag it; see incident I-10 in the book |
 | `config/system-prompts/` | The exact system prompt each model received, per agent |
 
+## 2026-12-22
+
+The output-cap re-measurement and the graded Fireworks pass of 12-20 to 12-22, and the role changes it
+produced. Size about 7.3 MB, **582 rows, 44 (agent, model) profiles, 1,090 model answers**. The tree is the
+same as 2026-12-18 (see the table above); what differs:
+
+- **Every Fireworks candidate was measured at a 65,536-token output cap**, up from 16,384, and
+  `minimax-m3` was added at that cap. All 23 error rows here read `No output` and every one sits exactly at
+  its model's declared `maxTokens` (deepseek 11 at 16,384, minimax-m3 4 at 65,536, minimax-m3p1-flash 8 at
+  16,384): they are the cap, not the models. `glm-5p3-flash` at 65,536 has no errors at all. See M-14 and Q9
+  in the book.
+- **`glm-5p3-flash` is graded on all six agents**, mean quality 0.812 — the highest here — and took the
+  `coder` and `reviewer` roles. Graded means for comparison: sonnet 0.779, opus 0.755, haiku 0.658,
+  minimax-m3p1-flash 0.652, deepseek-v4p1-flash 0.609. The reasoning behind each role is in
+  [../fireworks-model-selection.md](../fireworks-model-selection.md).
+- **The error text still says `No output`** because these rows were written before the fix recorded as B-23,
+  which reports truncation as `truncated: stopped at the <n>-token output limit ...` and flags the row.
+  Rows written after it carry the new text. The graders' own reasons already described the answers as "only
+  a truncated thinking trace".
+- `state/optimize/` still holds the two failed tuning attempts (pogo, inspector), unchanged from 12-18.
+
 ## Quick queries
 
 ```bash

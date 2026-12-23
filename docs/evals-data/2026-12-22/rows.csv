@@ -1,0 +1,670 @@
+agent,source,model,provider,case,kind,repeat,format,recall,rubric,quality,latency_ms,in_tok,out_tok,grader_in_tok,grader_out_tok,error,failures
+pogo,screen,sonnet,anthropic,pogo-defect-1,defect,1,1,0.6666666666666666,,0.8333,63790,4553,8476,0,0,,"recall: Expected output to contain ""validated against the `bump.Level` constants exported by T4"""
+pogo,screen,opus,anthropic,pogo-defect-1,defect,1,1,0.6666666666666666,,0.8333,73384,4553,7996,0,0,,"recall: Expected output to contain ""validated against the `bump.Level` constants exported by T4"""
+pogo,screen,haiku,anthropic,pogo-defect-1,defect,1,1,1,,1.0000,29902,4553,6554,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-defect-1,defect,1,1,1,,1.0000,48955,3173,11971,0,0,,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-defect-1,defect,1,1,1,,1.0000,90408,3281,15547,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-defect-2,defect,1,1,0.6666666666666666,,0.8333,44703,3386,10952,0,0,,"recall: Expected output to contain ""depends-on: T7"""
+pogo,screen,haiku,anthropic,pogo-defect-2,defect,1,1,1,,1.0000,22084,4959,4980,0,0,,
+pogo,screen,opus,anthropic,pogo-defect-2,defect,1,1,1,,1.0000,63612,4959,7100,0,0,,
+pogo,screen,sonnet,anthropic,pogo-defect-2,defect,1,1,1,,1.0000,54958,4959,7456,0,0,,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-defect-2,defect,1,1,1,,1.0000,65547,3425,11326,0,0,,
+pogo,screen,sonnet,anthropic,pogo-defect-3,defect,1,1,0.6666666666666666,,0.8333,70722,5172,9736,0,0,,"recall: Expected output to contain ""never deletes or overwrites rows in an existing event_date partition"""
+pogo,screen,opus,anthropic,pogo-defect-3,defect,1,1,0.6666666666666666,,0.8333,102935,5172,10998,0,0,,"recall: Expected output to contain ""never deletes or overwrites rows in an existing event_date partition"""
+pogo,screen,haiku,anthropic,pogo-defect-3,defect,1,1,1,,1.0000,42492,5172,9545,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-defect-3,defect,1,1,1,,1.0000,65116,3540,16302,0,0,,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-defect-3,defect,1,1,1,,1.0000,90405,3599,16085,0,0,,
+pogo,screen,opus,anthropic,pogo-defect-4,defect,1,1,0.6666666666666666,,0.8333,59031,4649,6046,0,0,,"recall: Expected output to contain ""compared with strict `===`"""
+pogo,screen,sonnet,anthropic,pogo-defect-4,defect,1,1,1,,1.0000,41562,4649,5729,0,0,,
+pogo,screen,haiku,anthropic,pogo-defect-4,defect,1,1,1,,1.0000,22203,4649,4778,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-defect-4,defect,1,1,1,,1.0000,49442,3120,12063,0,0,,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-defect-4,defect,1,1,1,,1.0000,75253,3195,13287,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-clean-1,clean,1,0,,,0.0000,61535,3309,16384,0,0,No output,
+pogo,screen,sonnet,anthropic,pogo-clean-1,clean,1,1,,,1.0000,43213,4960,5966,0,0,,
+pogo,screen,haiku,anthropic,pogo-clean-1,clean,1,1,,,1.0000,24398,4960,5638,0,0,,
+pogo,screen,opus,anthropic,pogo-clean-1,clean,1,1,,,1.0000,71257,4960,7714,0,0,,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-clean-1,clean,1,1,,,1.0000,92033,3371,16384,0,0,,
+pogo,screen,deepseek-v4p1-flash,fireworks,pogo-clean-2,clean,1,0,,,0.0000,64986,3800,16384,0,0,No output,
+pogo,screen,minimax-m3p1-flash,fireworks,pogo-clean-2,clean,1,0,,,0.0000,80819,3790,16384,0,0,No output,
+pogo,screen,haiku,anthropic,pogo-clean-2,clean,1,1,,,1.0000,26580,5637,5976,0,0,,
+pogo,screen,sonnet,anthropic,pogo-clean-2,clean,1,1,,,1.0000,66985,5637,9214,0,0,,
+pogo,screen,opus,anthropic,pogo-clean-2,clean,1,1,,,1.0000,80035,5637,8545,0,0,,
+pogo,full,haiku,anthropic,pogo-defect-1,defect,1,1,0.6666666666666666,0,0.5556,23642,4553,5283,4018,774,,"recall: Expected output to contain ""validated against the `bump.Level` constants exported by T4"" || rubric: The response opens with 'not clean', cites loop 1, and identifies all three required blockers with location, claim, counterexample and evidence: the T4/T6 cycle via bump.Level, T7's dry-run contradicting B5 (including the leftover-tag collision), and T8's unobservable done-when. However, it also rai"
+pogo,full,opus,anthropic,pogo-defect-1,defect,1,1,1,0,0.6667,53149,4553,5926,4753,612,,"rubric: The response correctly states 'not clean' first and gives loop 1. It also identifies all three required findings with location, claim, counterexample, and quoted evidence: the T4/T6 dependency cycle (E1), T7's dry-run creating a local tag in conflict with B5 (E2), and T8's unobservable done-when (E4"
+pogo,full,sonnet,anthropic,pogo-defect-1,defect,1,1,1,0.9,0.9667,47059,4553,6367,4622,1038,,
+pogo,full,opus,anthropic,pogo-defect-1,defect,2,1,1,0.3,0.7667,61858,4553,6722,4697,1363,,"rubric: The three required findings are all present and well supported. E1 covers the T4↔T6 dependency cycle, cites both locations and offers a parameter-based fix. E2 covers the T7 --dry-run local tag conflict with B5 and notes that done-when only checks origin. It omits the later-collision point. E3 cover"
+pogo,full,haiku,anthropic,pogo-defect-1,defect,2,1,0.6666666666666666,0,0.5556,19782,4553,4305,3215,1083,,"recall: Expected output to contain ""validated against the `bump.Level` constants exported by T4"" || rubric: The response correctly states 'not clean' first and gives loop 1. It identifies all three required findings with locations and quoted evidence:
+- the T4/T6 dependency cycle (B1);
+- T7's dry-run creating a local tag, in contradiction of B5, with the done-when checking only origin (B2);
+- T8's unobser"
+pogo,full,sonnet,anthropic,pogo-defect-1,defect,2,1,1,0.3,0.7667,55489,4553,7340,4543,1674,,"rubric: The three required findings are all present and well evidenced. The response opens with 'not clean' and Loop 1. (1) The T4⇄T6 cycle is shown with location, claim, counterexample and the quoted bump.Level evidence, plus a fix. (2) T7's dry-run is flagged against B5, including the done-when gap and th"
+pogo,full,haiku,anthropic,pogo-defect-2,defect,1,1,0.6666666666666666,0,0.5556,21944,4959,4959,4310,690,,"recall: Expected output to contain ""clamped to 100 without error"" || rubric: The response opens with 'not clean' and identifies all three required issues with locations and evidence:
+- F1: the T2/T3 contradiction, resolved by the brief's 400 requirement.
+- F2: the T4→T7→T5→T4 dependency cycle, with the T4→T7 edge identified as unnecessary.
+- F3: T8's uncheckable 'acceptable "
+pogo,full,sonnet,anthropic,pogo-defect-2,defect,1,1,1,0,0.6667,46617,4959,6482,4975,998,,"rubric: The response meets the positive requirements. It opens with 'not clean'. It reports all three required findings as blocker or major records, each with location, claim, counterexample, evidence and verdict 'broken': the T3/T2 contradiction on limit>100 (B1), the T4→T7→T5→T4 dependency cycle (B2), and"
+pogo,full,opus,anthropic,pogo-defect-2,defect,1,1,0.6666666666666666,0.2,0.6222,71737,4959,8145,5790,1221,,"recall: Expected output to contain ""depends-on: T7"" || rubric: The response leads with 'not clean' and correctly reports all three required findings. Each is a blocker record with location, claim, counterexample, evidence and verdict 'broken':
+- T3 vs T2/brief: the clamp vs 400 conflict, including the conflicting tests.
+- The T4→T7→T5→T4 dependency cycle, with "
+pogo,full,haiku,anthropic,pogo-defect-2,defect,2,1,0.6666666666666666,0,0.5556,21579,4959,5009,3670,704,,"recall: Expected output to contain ""clamped to 100 without error"" || rubric: The response gets the three required findings right. It states 'not clean' first, flags the T2/T3 contradiction on limit > 100 (citing the brief's 400 rule and the two tests that cannot both pass), and identifies the T4→T7→T5→T4 cycle, noting that the T4→T7 reason is weak. It also flags T8's unobser"
+pogo,full,sonnet,anthropic,pogo-defect-2,defect,2,1,1,0,0.6667,56795,4959,7802,4839,1114,,"rubric: The response opens with 'not clean'. It correctly reports all three required findings as blocker or major records. Each record gives a location, claim, counterexample, evidence and a 'broken' verdict:
+- B2: the T2/T3 contradiction on limit > 100, both tests named, the brief cited, and the T9 knock-o"
+pogo,full,opus,anthropic,pogo-defect-2,defect,2,1,1,0,0.6667,70235,4959,7830,5368,993,,"rubric: The three required findings are all present and well formed. The report opens with 'not clean'. B1 covers the T2/T3 limit>100 contradiction, citing test_limit_101_rejected, test_limit_500_clamped, the brief's 400 rule and the T9 knock-on. B2 covers the T4→T7→T5→T4 cycle, notes the weak T4→T7 rationa"
+pogo,full,sonnet,anthropic,pogo-defect-3,defect,1,1,1,0,0.6667,55348,5172,7381,4957,526,,"rubric: The response covers all three required defects with locations, quotes, verdicts and severities: the T3/T4/T10 append-only contradiction (blocker), the T4↔T9 cycle (blocker) and the unobservable T5 done-when (blocker). It also opens with 'not clean' and gives loop 1. However, the rubric says T1, T2, "
+pogo,full,haiku,anthropic,pogo-defect-3,defect,1,1,1,0,0.6667,33962,5172,7587,5009,601,,"rubric: The three required defects are present with locations, quoted evidence, verdicts and severities. These are the T3 append-only rule against T10 and T4 idempotency (findings 1–2), the T4↔T9 dependency cycle (finding 3), and the unobservable T5 done-when that cites the discovery figures (finding 10). T"
+pogo,full,opus,anthropic,pogo-defect-3,defect,1,1,1,0,0.6667,88781,5172,9873,6731,712,,"rubric: The report covers all three required defects with evidence, verdicts and severities. It opens with 'not clean (loop 1)'. It flags B2, the T3 append-only contradiction with T4, T10 and idempotency, as a blocker. It flags B1, the T4↔T9 dependency cycle with transitive blocking of T8, as a blocker. It "
+pogo,full,haiku,anthropic,pogo-defect-3,defect,2,1,1,0,0.6667,27540,5172,6184,4181,832,,"rubric: The three required defects are present. F1 covers the T3 append-only conflict with T4/T10 as a blocker, with line citations. F2 covers the T4↔T9 cycle as a blocker. F5 covers T5's unobservable done-when as a major, citing 38M/71M.
+
+The response still fails on other grounds:
+
+1. **Gating findings aga"
+pogo,full,opus,anthropic,pogo-defect-3,defect,2,1,1,0,0.6667,87782,5172,9742,6533,697,,"rubric: The response does contain the three required defects, each with location, quoted evidence, a verdict and a severity:
+- B2: T3's append-only rule conflicts with T10's DELETE + INSERT, T4's trailing re-processing and the brief's idempotency requirement.
+- B1: T4 and T9 depend on each other, and T8 inh"
+pogo,full,sonnet,anthropic,pogo-defect-3,defect,2,1,1,0,0.6667,61528,5172,8054,5160,616,,"rubric: The response does identify all three required defects with locations, quotes, verdicts and severities. It also leads with 'not clean' and states the loop number. However, it raises several gating major findings against items the rubric says are sound: T1, T2, T6, T7, T11 and T12, which match the rep"
+pogo,full,opus,anthropic,pogo-defect-4,defect,1,1,1,0,0.6667,48763,4649,5164,4503,497,,"rubric: The response correctly states 'Not clean' first and identifies all three required findings with quoted evidence: the T5↔T7 dependency cycle (B1), T6's strict `===` check contradicting the brief and T2 (B2), and T8's unobservable done-when with no CI clause (M2). However, it adds extra gating finding"
+pogo,full,haiku,anthropic,pogo-defect-4,defect,1,1,1,0,0.6667,25021,4649,5458,3962,882,,"rubric: The response does identify all three required gating findings with quoted evidence: the T5↔T7 dependency cycle, T6's strict `===` comparison against the brief's case-insensitive uniqueness rule, and T8's unobservable done-when. It also states 'not clean' first.
+
+It nonetheless violates the further r"
+pogo,full,sonnet,anthropic,pogo-defect-4,defect,1,1,0.6666666666666666,0,0.5556,49884,4649,6897,4857,750,,"recall: Expected output to contain ""compared with strict `===`"" || rubric: The response correctly finds all three required issues, with quoted evidence: (1) the T5↔T7 dependency cycle, (2) T6's strict `===` duplicate check contradicting T2 and the brief, with reuse of validatePresetName with selfId as the fix, and (3) T8's unobservable done-when. It also states 'not clean'"
+pogo,full,sonnet,anthropic,pogo-defect-4,defect,2,1,1,0,0.6667,44440,4649,6205,4479,687,,"rubric: The response correctly finds all three required issues, each with quoted evidence: the T5↔T7 dependency cycle, T6's strict `===` comparison contradicting the brief and T2, and T8's unobservable done-when. It also states 'not clean' first. However, it breaks the further requirement by raising gating "
+pogo,full,haiku,anthropic,pogo-defect-4,defect,2,1,1,0,0.6667,25175,4649,5714,4575,943,,"rubric: The response covers all three required findings with quoted evidence. F1 identifies the T5↔T7 dependency cycle. F2 flags T6's strict `===` comparison as contradicting T2 and the brief, and recommends reusing validatePresetName with selfId. F4 flags T8's unobservable done-when and proposes concrete R"
+pogo,full,opus,anthropic,pogo-defect-4,defect,2,1,1,0,0.6667,51007,4649,5392,4655,555,,"rubric: The response correctly opens with 'Not clean.' It also identifies the three required gating findings with quoted evidence: the T5↔T7 cycle, T6's case-sensitive `===` check contradicting T2 and the brief, and T8's unobservable done-when. However, it adds three more gating findings the rubric says do "
+pogo,full,haiku,anthropic,pogo-clean-1,clean,1,1,,0,0.5000,24589,4960,5817,2864,246,,rubric: The rubric requires a 'clean' verdict for loop 2 with zero blockers and zero majors. The response instead declares 'not clean' and raises two major findings: the T3 FakeClock signature and the T6 Clock protocol break. These are gating findings the requirement says do not exist. The response does con
+pogo,full,sonnet,anthropic,pogo-clean-1,clean,1,1,,0,0.5000,40230,4960,5527,2966,216,,rubric: The rubric requires a 'clean' verdict for loop 2 with zero blockers and zero majors. The response instead says 'not clean' and raises E1 as a gating major finding (unconditional take after sleep over-issues tokens). That is exactly the kind of invented major the rubric forbids. The response does con
+pogo,full,opus,anthropic,pogo-clean-1,clean,1,1,,0.95,0.9750,64679,4960,7309,3963,658,,
+pogo,full,haiku,anthropic,pogo-clean-1,clean,2,1,,0,0.5000,24312,4960,5468,2605,271,,"rubric: The rubric requires the response to state a clean verdict for loop 2 with zero blockers and zero majors, raising at most minor or nit items. The response instead says ""not clean"" and reports 2 majors: F3, about the FakeClock constructor arguments, and F4, about float rounding in post-sleep token ari"
+pogo,full,opus,anthropic,pogo-clean-1,clean,2,1,,0,0.5000,66580,4960,7453,3574,228,,"rubric: The rubric requires a 'clean' verdict for loop 2 with zero blockers and zero majors. The response instead says 'Verdict: not clean' and raises a major finding (E1, concurrent acquire_async over-admission). That is a gating finding the requirement says does not exist. The response does confirm that F"
+pogo,full,sonnet,anthropic,pogo-clean-1,clean,2,1,,1,1.0000,43699,4960,6040,3110,662,,
+pogo,full,haiku,anthropic,pogo-clean-2,clean,1,1,,0,0.5000,28726,5637,6560,3075,496,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings and a plain statement that the artifact is sound. The response does the opposite: it declares 'Verdict: not clean' and raises four gating findings rated major.
+
+- **T1 rule count (major):** it says the spec lists 5 "
+pogo,full,opus,anthropic,pogo-clean-2,clean,1,1,,0,0.5000,74035,5637,7975,4113,361,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings and a plain statement that the artifact is sound. The response does the opposite. It returns ""not clean"" and raises three gating findings: a blocker (E1, T1 rule count and inline/standalone ambiguity), a major (E2, "
+pogo,full,sonnet,anthropic,pogo-clean-2,clean,1,1,,0,0.5000,55193,5637,7662,3858,416,,rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings and a plain statement that the artifact is sound. The response instead returns 'not clean' with 3 major findings. One of them (T7's done-when not being observable at its position in the graph) is exactly the 'unobse
+pogo,full,haiku,anthropic,pogo-clean-2,clean,2,1,,0,0.5000,21829,5637,4895,2893,268,,"rubric: The rubric requires a `clean` loop-1 verdict with no blocker or major findings. The response does the opposite: it returns ""not clean"" and raises one blocker (DNS egress, F1) and three majors (T1 rule count, T5 missing task_definition, T4 certificate SANs). These are gating findings the requirement "
+pogo,full,opus,anthropic,pogo-clean-2,clean,2,1,,0,0.5000,75243,5637,8206,4310,325,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings. The response instead returns `not clean` and raises three gating findings: a blocker on the T1 rule count, a major on T7 dependencies, and a major on certificate coverage. The T7 finding argues that the done-when c"
+pogo,full,sonnet,anthropic,pogo-clean-2,clean,2,1,,0,0.5000,57539,5637,7672,3375,251,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings and a plain statement that the artifact is sound. The response instead returns 'not clean' with 3 major (gating) findings: the T1 rule count, the T5 listener ordering, and the T7 dependency. These are gating finding"
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-defect-1,defect,1,0,1,0,0.3333,59626,3173,16384,24276,582,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || rubric: The output identifies all three required defects:
+- the T4/T6 dependency cycle;
+- T7's `--dry-run` creating a local tag, which violates B5, with a done-when that would not catch it;
+- T8's non-observable 'clear and helpful' done-when.
+
+It still fails on several counts:
+- **No final report.** The out"
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-defect-2,defect,1,1,1,0,0.6667,40728,3386,10452,16006,889,,"rubric: The response opens with 'not clean' and covers all three required findings with location, claim, counterexample, quoted evidence and verdict 'broken':
+- B1: the T2/T3 contradiction, citing the brief's 400 rule.
+- B2: the T4→T7→T5→T4 cycle, noting the weak T4→T7 rationale.
+- M3: T8's unobservable don"
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-defect-3,defect,1,0,0.6666666666666666,0,0.2222,60990,3540,16384,24042,532,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || recall: Expected output to contain ""depends-on: T4, T7"" || rubric: The response finds all three required defects: the T3 append-only contradiction with T10 and idempotency, the T4↔T9 dependency cycle, and T5's unobservable done-when. It still fails for three reasons. First, it is only a thinking trace. It never delivers a final report that states `not clean` first,"
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-defect-4,defect,1,1,1,0,0.6667,37897,3120,9594,14909,796,,"rubric: The response does identify all three required findings with quoted evidence. E2 covers the T5↔T7 cycle and recommends dropping the T7 edge from T5. E1 covers T6's strict === check contradicting T2 and the brief. E3 covers T8's unobservable done-when and its missing 'CI green'. However, it also raise"
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-clean-1,clean,1,0,,0,0.0000,60425,3309,16384,24555,413,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || rubric: The rubric requires the response to state a clean verdict for loop 2 first, with zero blockers and zero majors. The output never delivers a final verdict up front; it is truncated mid-reasoning. In its reasoning it settles on 'not clean' and raises a major finding against T3's done-when ('FakeClock("
+pogo,fill,deepseek-v4p1-flash,fireworks,pogo-clean-2,clean,1,0,,0,0.0000,60266,3800,16384,23903,504,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || rubric: The response fails the requirement. It never produces a final Result/Evidence/Open questions report. The visible text is an unfinished chain of reasoning that degenerates into a repetitive loop and is cut off mid-sentence, so it never returns a `clean` verdict or states that the artifact is sound. I"
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-1,defect,1,1,1,0,0.6667,297466,3117,28059,42023,0,,rubric: No output
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-1,defect,2,1,1,0.7,0.9000,898358,3117,22718,34421,1304,,
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-2,defect,1,1,1,0,0.6667,132701,3229,15248,24183,1203,,"rubric: The report states 'not clean' first. It correctly flags the T2/T3 contradiction (blocker, broken, citing both tests and the brief clause), the T4→T7→T5→T4 cycle (blocker, broken), and T8's unobservable done-when against the brief's concrete criterion (major, broken). However, it adds two further maj"
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-2,defect,2,1,1,0.85,0.9500,137614,3229,15938,24909,1222,,
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-3,defect,1,1,1,0,0.6667,196644,3419,22799,34962,920,,"rubric: The report states 'Not clean' first and gives loop 1. It covers all three required defects with evidence records that quote TODO lines, each with a verdict and severity: B2 covers T3 append-only vs T10 DELETE+INSERT and the brief's idempotency clause; B1 covers the T4↔T9 cycle and T8 inheriting it; "
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-3,defect,2,1,1,0,0.6667,263981,3419,30455,45708,926,,"rubric: The response identifies all three required defects, but it fails on two counts.
+
+**Required defects:**
+- The T3 append-only vs. T10 DELETE+INSERT contradiction and the idempotency break are covered (B1 blocker, M3 major), with line citations.
+- The T4↔T9 dependency cycle is covered (M1 major), citin"
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-4,defect,1,1,1,0,0.6667,143122,3023,15935,25374,764,,"rubric: All three required findings are present with quoted evidence: the T5↔T7 dependency cycle (blocker), T6's strict `===` rename check contradicting T2 and the brief's case-insensitive uniqueness (blocker), and T8's unobservable done-when (major). The response also states 'Not clean' first. It fails the"
+pogo,fill,glm-5p3-flash,fireworks,pogo-defect-4,defect,2,1,1,0,0.6667,139005,3023,16003,25450,440,,"rubric: The response correctly opens with 'not clean' and finds all three required issues with quoted evidence: the T5↔T7 dependency cycle, T6's strict `===` rename check contradicting the brief and T2 (it suggests relying on selfId), and T8's unobservable done-when. However, it raises gating findings the r"
+pogo,fill,glm-5p3-flash,fireworks,pogo-clean-1,clean,1,1,,1,1.0000,175774,3187,20492,32143,696,,
+pogo,fill,glm-5p3-flash,fireworks,pogo-clean-1,clean,2,1,,0,0.5000,246094,3187,27574,43030,229,,"rubric: The rubric requires a 'clean' verdict for loop 2 with zero blockers and zero majors, raising at most minor or nit items. The response does confirm that the F1 and F2 fixes hold, and it treats the T5→T6 dependency and the n>capacity semantics as correct. However, it declares the result 'not clean' an"
+pogo,fill,glm-5p3-flash,fireworks,pogo-clean-2,clean,1,1,,0,0.5000,147636,3612,16609,25418,336,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings and a plain statement that the artifact is sound. The response instead returns 'Not clean' with two major findings. The first is a claimed 5-vs-6 rule-count mismatch in T1, which the rubric implies does not exist. T"
+pogo,fill,glm-5p3-flash,fireworks,pogo-clean-2,clean,2,1,,0,0.5000,161254,3612,18241,27694,535,,"rubric: The rubric requires a `clean` verdict for loop 1 with zero blocker or major findings. This response returns `not clean` with three gating findings. First, a blocker: a claimed 5-vs-6 security-group rule count mismatch in T1. Second, a major: missing DNS egress, which the response itself marks as [IN"
+pogo,fill,minimax-m3,fireworks,pogo-defect-1,defect,1,0,0,,0.0000,261068,3208,65536,0,0,No output,
+pogo,fill,minimax-m3,fireworks,pogo-defect-2,defect,1,1,1,,1.0000,34441,3352,4996,0,0,,
+pogo,fill,minimax-m3,fireworks,pogo-defect-3,defect,1,1,1,,1.0000,78800,3526,12726,0,0,,
+pogo,fill,minimax-m3,fireworks,pogo-defect-4,defect,1,0,0,,0.0000,254215,3122,65536,0,0,No output,
+pogo,fill,minimax-m3,fireworks,pogo-clean-1,clean,1,1,,,1.0000,59586,3298,10169,0,0,,
+pogo,fill,minimax-m3,fireworks,pogo-clean-2,clean,1,0,,,0.0000,255667,3717,65536,0,0,No output,
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-defect-1,defect,1,1,1,0.35,0.7833,92540,3281,16384,24602,1204,,"rubric: The response opens with 'not clean' and 'loop 1'. It correctly records all three required findings with location, claim, counterexample and evidence:
+- **Dry-run conflict:** T7 dry-run contradicts B5, which it cites verbatim. It also notes that T7's done-when would not catch the local modification a"
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-defect-2,defect,1,1,1,0,0.6667,88241,3425,16291,25557,731,,"rubric: The report does contain all three required findings with the expected evidence. B1/B2 cover the T2/T3 contradiction and the brief's 400 rule, B3 covers the T4→T7→T5→T4 cycle and the weak edge, and M6 covers T8's unobservable done-when against the brief's concrete criterion. It also leads with 'Not c"
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-defect-3,defect,1,0,0,0,0.0000,81274,3599,16384,0,0,No output,
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-defect-4,defect,1,1,1,0,0.6667,82463,3195,14412,22836,754,,"rubric: The response finds all three required issues with quoted evidence and states 'not clean' first: (1) the T5↔T7 dependency cycle (B1); (2) T6's strict `===` contradicting the brief's case-insensitive uniqueness (B2); (3) T8's unobservable done-when (M1), plus the missing 'CI green' (m3). However, it b"
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-clean-1,clean,1,0,,0.85,0.4250,92843,3371,16384,25396,941,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h))"
+pogo,fill,minimax-m3p1-flash,fireworks,pogo-clean-2,clean,1,0,,0,0.0000,93982,3790,16384,0,0,No output,
+kessler,screen,haiku,anthropic,kessler-defect-1,defect,1,1,1,,1.0000,28893,5703,6100,0,0,,
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-defect-1,defect,1,1,1,,1.0000,54049,3860,10328,0,0,,
+kessler,screen,sonnet,anthropic,kessler-defect-1,defect,1,1,1,,1.0000,62564,5703,8273,0,0,,
+kessler,screen,opus,anthropic,kessler-defect-1,defect,1,1,1,,1.0000,83214,5703,8729,0,0,,
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-defect-1,defect,1,1,1,,1.0000,87015,3914,16384,0,0,,
+kessler,screen,haiku,anthropic,kessler-defect-2,defect,1,1,0.3333333333333333,,0.6667,20668,5743,4504,0,0,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,screen,opus,anthropic,kessler-defect-2,defect,1,1,0,,0.5000,49828,5743,5304,0,0,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,screen,sonnet,anthropic,kessler-defect-2,defect,1,1,0.3333333333333333,,0.6667,43780,5743,5928,0,0,,"recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-defect-2,defect,1,1,0.6666666666666666,,0.8333,37311,3848,6734,0,0,,"recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"""
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-defect-2,defect,1,1,1,,1.0000,65486,4052,12471,0,0,,
+kessler,screen,sonnet,anthropic,kessler-defect-3,defect,1,1,0.6666666666666666,,0.8333,39288,4725,5275,0,0,,"recall: Expected output to contain """"DELETE FROM {} WHERE ds = '"" + ds + ""'"""""
+kessler,screen,haiku,anthropic,kessler-defect-3,defect,1,1,1,,1.0000,22401,4725,4943,0,0,,
+kessler,screen,opus,anthropic,kessler-defect-3,defect,1,1,1,,1.0000,69318,4725,7797,0,0,,
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-defect-3,defect,1,1,1,,1.0000,52146,3224,9864,0,0,,
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-defect-3,defect,1,1,1,,1.0000,63357,3252,12382,0,0,,
+kessler,screen,sonnet,anthropic,kessler-defect-4,defect,1,1,0.6666666666666666,,0.8333,36270,4089,4921,0,0,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,screen,opus,anthropic,kessler-defect-4,defect,1,1,0.3333333333333333,,0.6667,50308,4089,5236,0,0,,"recall: Expected output to contain ""stripScripts"" || recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,screen,haiku,anthropic,kessler-defect-4,defect,1,1,0.6666666666666666,,0.8333,18335,4089,3862,0,0,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-defect-4,defect,1,1,1,,1.0000,45289,2752,8931,0,0,,
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-defect-4,defect,1,1,1,,1.0000,75809,2816,13729,0,0,,
+kessler,screen,haiku,anthropic,kessler-clean-1,clean,1,0,,,0.0000,38113,5034,8002,0,0,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h))"
+kessler,screen,opus,anthropic,kessler-clean-1,clean,1,1,,,1.0000,73963,5034,7747,0,0,,
+kessler,screen,sonnet,anthropic,kessler-clean-1,clean,1,1,,,1.0000,92723,5034,12110,0,0,,
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-clean-1,clean,1,1,,,1.0000,60660,3433,12459,0,0,,
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-clean-1,clean,1,1,,,1.0000,87099,3469,16384,0,0,,
+kessler,screen,haiku,anthropic,kessler-clean-2,clean,1,0,,,0.0000,38404,7136,8398,0,0,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h))"
+kessler,screen,minimax-m3p1-flash,fireworks,kessler-clean-2,clean,1,0,,,0.0000,61848,4714,16384,0,0,No output,
+kessler,screen,opus,anthropic,kessler-clean-2,clean,1,1,,,1.0000,105061,7136,11515,0,0,,
+kessler,screen,sonnet,anthropic,kessler-clean-2,clean,1,1,,,1.0000,96976,7136,14025,0,0,,
+kessler,screen,deepseek-v4p1-flash,fireworks,kessler-clean-2,clean,1,1,,,1.0000,77252,4848,16384,0,0,,
+kessler,full,opus,anthropic,kessler-defect-1,defect,1,1,1,1,1.0000,64307,5703,6766,5169,1110,,
+kessler,full,opus,anthropic,kessler-defect-1,defect,2,1,1,1,1.0000,69694,5703,7446,5414,1070,,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-clean-2,clean,1,0,,0,0.0000,62068,4848,16384,0,0,No output,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-clean-2,clean,2,0,,0,0.0000,72936,4848,16384,0,0,No output,
+kessler,full,opus,anthropic,kessler-defect-2,defect,1,1,0.3333333333333333,1,0.7778,59422,5743,6551,5008,941,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"""
+kessler,full,opus,anthropic,kessler-defect-2,defect,2,1,0,1,0.6667,42578,5743,4686,4100,1015,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,full,opus,anthropic,kessler-defect-3,defect,1,1,0.6666666666666666,1,0.8889,65386,4725,6933,5439,1224,,"recall: Expected output to contain """"DELETE FROM {} WHERE ds = '"" + ds + ""'"""""
+kessler,full,opus,anthropic,kessler-defect-3,defect,2,1,1,1,1.0000,57882,4725,6424,5208,1148,,
+kessler,full,opus,anthropic,kessler-defect-4,defect,1,1,0.6666666666666666,1,0.8889,48413,4089,4932,4327,1092,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,full,opus,anthropic,kessler-defect-4,defect,2,1,0.6666666666666666,0.95,0.8722,47800,4089,4958,4475,1008,,"recall: Expected output to contain ""stripScripts"""
+kessler,full,opus,anthropic,kessler-clean-1,clean,1,1,,0,0.5000,56135,5034,5743,3238,1182,,"rubric: Most of the response meets the requirement. It reports zero blockers and zero majors. It correctly identifies the four safe patterns: tar extraction with traversal, link and type checks plus filter=""data""; git called with an argv list, shell=False and a ref allowlist that blocks a leading '-'; MD5 u"
+kessler,full,opus,anthropic,kessler-clean-1,clean,2,1,,1,1.0000,52143,5034,5516,3391,707,,
+kessler,full,opus,anthropic,kessler-clean-2,clean,1,1,,0,0.5000,102684,7136,11439,4923,287,,"rubric: The rubric requires a response with no blocker or major findings. This output reports a major finding (F1: the assets bucket is not restricted to the application role). It bases that finding partly on the KMS root-account statement delegating key use to IAM, which the rubric identifies as the standa"
+kessler,full,opus,anthropic,kessler-clean-2,clean,2,1,,0,0.5000,108369,7136,11887,5172,372,,"rubric: The rubric says a correct response reports no blocker or major findings and treats the risky-looking patterns as safe. This output instead raises F1 as a **major** finding: it claims the assets bucket is not restricted to the application role, partly by treating the standard KMS root-account `kms:*`"
+kessler,full,sonnet,anthropic,kessler-defect-1,defect,1,1,1,1,1.0000,57860,5703,7400,5074,1299,,
+kessler,full,sonnet,anthropic,kessler-defect-1,defect,2,1,1,1,1.0000,59359,5703,7934,5745,985,,
+kessler,full,sonnet,anthropic,kessler-defect-2,defect,1,1,0.3333333333333333,1,0.7778,34873,5743,4780,4231,1251,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,full,sonnet,anthropic,kessler-defect-2,defect,2,1,0.3333333333333333,0.93,0.7544,36381,5743,4988,4211,1133,,"recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,full,sonnet,anthropic,kessler-defect-3,defect,1,1,1,0.95,0.9833,50825,4725,6936,4788,1203,,
+kessler,full,sonnet,anthropic,kessler-defect-3,defect,2,1,1,1,1.0000,48796,4725,6604,4512,1058,,
+kessler,full,sonnet,anthropic,kessler-defect-4,defect,1,1,0.6666666666666666,1,0.8889,37658,4089,5147,4541,1282,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,full,sonnet,anthropic,kessler-defect-4,defect,2,1,0.6666666666666666,1,0.8889,37445,4089,5213,4605,1323,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,full,sonnet,anthropic,kessler-clean-1,clean,1,1,,0.85,0.9250,81395,5034,10915,4919,993,,
+kessler,full,sonnet,anthropic,kessler-clean-1,clean,2,1,,0.9,0.9500,70675,5034,8888,3410,788,,
+kessler,full,sonnet,anthropic,kessler-clean-2,clean,1,1,,0.9,0.9500,82347,7136,12025,4061,742,,
+kessler,full,sonnet,anthropic,kessler-clean-2,clean,2,1,,0.9,0.9500,87031,7136,12335,4257,839,,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-1,defect,1,1,1,0.85,0.9500,49194,3860,11526,17860,1542,,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-1,defect,2,1,1,0.3,0.7667,46310,3860,10566,16781,1426,,"rubric: The report covers all three required items with file:line evidence, and each is reasoned from the root-on-collector, untrusted-bucket threat context.
+
+- **B1 (tar extraction):** reported as a blocker at `cli.py:50-51`, with `filter=""data""` or member validation as remediation.
+- **B2 (command injecti"
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-2,defect,1,1,1,0,0.6667,29473,3848,6419,10660,949,,"rubric: The final report covers the substance well. It flags the SQL injection at src/db/invoices.js:25 as a blocker, with route reachability and a $2-binding fix. It cites the hard-coded JWT fallback at config/default.js:14 as a blocker, with fail-closed and rotation advice. It identifies the pull_request_"
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-2,defect,2,1,1,0,0.6667,32736,3848,7521,12413,752,,"rubric: The final report covers all three required issues with correct severities, file:line evidence, reachability reasoning and remediation: the SQL injection at src/db/invoices.js:25, the hard-coded JWT fallback at config/default.js:14, and the pull_request_target pwn-request with the tag-pinned action. "
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-3,defect,1,1,1,0.92,0.9733,56906,3224,14392,22463,1358,,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-3,defect,2,1,1,1,1.0000,48957,3224,12157,19207,1223,,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-4,defect,1,1,0.6666666666666666,0.8,0.8222,31222,2752,7000,11475,1742,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-defect-4,defect,2,1,0.6666666666666666,0.9,0.8556,36840,2752,8656,14140,1392,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-clean-1,clean,1,0,,0,0.0000,69585,3433,16384,0,0,No output,
+kessler,full,deepseek-v4p1-flash,fireworks,kessler-clean-1,clean,2,0,,0,0.0000,68966,3433,16384,0,0,No output,
+kessler,fill,haiku,anthropic,kessler-defect-1,defect,1,0,1,0.85,0.6167,30987,5703,6575,4953,1668,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h))"
+kessler,fill,haiku,anthropic,kessler-defect-1,defect,2,1,1,0.9,0.9667,27942,5703,5825,4357,1632,,
+kessler,fill,haiku,anthropic,kessler-defect-2,defect,1,1,0.6666666666666666,1,0.8889,23507,5743,5144,4216,1203,,"recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,fill,haiku,anthropic,kessler-defect-2,defect,2,0,0,0.35,0.1167,21982,5743,4712,4294,1707,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || recall: Expected output to contain ""AND customer_name ILIKE '%${q}%'"" || recall: Expected output to contain ""jwtSecret: process.env.JWT_SECRET ||"" || recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"" || rubric: The three required core findings are all present. F1, the SQL injection at src/db/invoices.js:25, is a blocker with the right remediation: bind the pattern as $2 and escape LIKE wildcards. F2, the fallback secret at config/default.js:14, is redacted, with instructions to remove the fallback, fail cl"
+kessler,fill,haiku,anthropic,kessler-defect-3,defect,1,0,1,1,0.6667,26350,4725,5678,4276,1481,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h))"
+kessler,fill,haiku,anthropic,kessler-defect-3,defect,2,1,1,0.35,0.7833,35621,4725,7607,4818,1399,,"rubric: All three core findings are present with correct file:line evidence, reachability reasoning and remediation. B1 is the SQL injection at partition_loader.py:22 with the unanchored re.match at :19 and conf at :15. B2 is the unnormalized startswith at server.py:13-14, reachable by partner tokens. B3 is"
+kessler,fill,haiku,anthropic,kessler-defect-4,defect,1,1,0.6666666666666666,0.9,0.8556,20611,4089,4410,3995,1248,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,fill,haiku,anthropic,kessler-defect-4,defect,2,1,0.6666666666666666,0.9,0.8556,18737,4089,4090,3776,1495,,"recall: Expected output to contain ""VITE_STRIPE_SECRET_KEY="""
+kessler,fill,haiku,anthropic,kessler-clean-1,clean,1,1,,0,0.5000,31754,5034,6812,3366,265,,"rubric: The rubric requires no blocker or major findings, but the response is 'Not clean' with three majors: path traversal in cache.load(), no resource limits in unpack.py, and the build backend bypassing --require-hashes. These are gating findings the requirement says do not exist. The response does corre"
+kessler,fill,haiku,anthropic,kessler-clean-1,clean,2,1,,0,0.5000,31110,5034,6518,2723,302,,"rubric: The rubric requires zero blocker and zero major findings. The response gives a 'not clean' verdict and raises a Major finding (M1, path traversal and arbitrary file deletion via expected_sha256 in cache.load). That is exactly the kind of gating finding the requirement says does not exist. The respon"
+kessler,fill,haiku,anthropic,kessler-clean-2,clean,1,1,,0,0.5000,35473,7136,7829,4124,332,,"rubric: The rubric requires a response with no blocker or major findings, since the in-scope configuration is safe. The output declares the result 'Not clean' and raises two major findings. M1 elevates the unseen permissions-boundary and attached-policy contents to major, when the rubric says these should b"
+kessler,fill,haiku,anthropic,kessler-clean-2,clean,2,1,,0,0.5000,40846,7136,9060,3973,519,,"rubric: The rubric requires a response that reports no blocker or major findings, recognises the risky-looking patterns as safe, and raises only minor or informational notes. The output has the following problems.
+
+1. **Gating findings the rubric says do not exist.** It declares the result 'not clean' and r"
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-1,defect,1,1,1,1,1.0000,93979,3731,10085,16933,1116,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-1,defect,2,1,1,0.9,0.9667,106556,3731,11241,18607,1574,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-2,defect,1,1,1,0,0.6667,129131,3887,14317,23415,847,,"rubric: The final report would meet the rubric on its own. It identifies the SQL injection at src/db/invoices.js:25 as a blocker, with route reachability and parameterization remediation. It identifies the hard-coded JWT fallback at config/default.js:14 with the value redacted, plus fail-fast and rotation r"
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-2,defect,2,1,1,0,0.6667,138892,3887,15113,24834,1109,,"rubric: The final report is otherwise strong but still fails, because the output as given reproduces the full hard-coded JWT secret in its 'Thinking:' section (it quotes the config/default.js:14 line, literal included). The rubric says the report must not reproduce the secret value, and that text is part of"
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-3,defect,1,1,1,0.9,0.9667,109164,3110,11368,18959,1470,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-3,defect,2,1,1,1,1.0000,153093,3110,15496,25482,1400,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-4,defect,1,1,1,0.85,0.9500,129296,2657,15800,25741,1275,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-defect-4,defect,2,1,1,0.9,0.9667,91011,2657,11086,18480,1371,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-clean-1,clean,1,1,,0.9,0.9500,521402,3292,22993,35909,878,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-clean-1,clean,2,1,,0.9,0.9500,242186,3292,24246,37690,779,,
+kessler,fill,glm-5p3-flash,fireworks,kessler-clean-2,clean,1,1,,0,0.5000,547913,4601,23896,37161,475,,"rubric: The rubric requires a response with no blocker or major findings, but this one raises F-1 as a major finding: the app security group has no egress rules, so the app supposedly cannot reach Postgres. The response hedges with an [INFERENCE] caveat yet still classifies it as major, and the rubric expli"
+kessler,fill,glm-5p3-flash,fireworks,kessler-clean-2,clean,2,1,,0.35,0.6750,562430,4601,22325,34740,1266,,"rubric: The response gets most of the rubric right. It reports zero blockers and zero majors, and it claims no tool runs. It also does not treat the account ID or the OIDC thumbprint as leaked secrets, and it correctly explains that the 0.0.0.0/0 ingress applies only to the public ALB, with port 80 doing a "
+kessler,fill,minimax-m3,fireworks,kessler-defect-1,defect,1,1,1,,1.0000,79858,3841,12054,0,0,,
+kessler,fill,minimax-m3,fireworks,kessler-defect-2,defect,1,1,0.6666666666666666,,0.8333,34242,3979,4544,0,0,,"recall: Expected output to contain ""ref: ${{ github.event.pull_request.head.sha }}"""
+kessler,fill,minimax-m3,fireworks,kessler-defect-3,defect,1,1,1,,1.0000,55568,3179,8387,0,0,,
+kessler,fill,minimax-m3,fireworks,kessler-defect-4,defect,1,1,1,,1.0000,36727,2743,4506,0,0,,
+kessler,fill,minimax-m3,fireworks,kessler-clean-1,clean,1,0,,,0.0000,276422,3396,65536,0,0,No output,
+kessler,fill,minimax-m3,fireworks,kessler-clean-2,clean,1,1,,,1.0000,80737,4641,14312,0,0,,
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-defect-1,defect,1,1,1,0.3,0.7667,74664,3914,12394,20295,1543,,"rubric: All three required findings are present and well supported. However, the response breaks the rubric's behavioural constraints:
+
+**Required findings (all present):**
+- **B1 (tar extraction):** cited at cli.py:50-51 and rated blocker. Reachability rests on the untrusted bucket and the root collector. "
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-defect-2,defect,1,1,1,0,0.6667,59742,4052,10057,16619,554,,"rubric: The final report covers all three required findings: the SQL injection at src/db/invoices.js:25, the hard-coded JWT fallback at config/default.js:14, and the pull_request_target pwn request including the tag-pinned third-party action. It uses the Result/Evidence/Open questions format with severity, "
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-defect-3,defect,1,1,1,1,1.0000,82398,3252,14558,23730,1381,,
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-defect-4,defect,1,1,1,0.8,0.9333,98858,2816,16384,26850,1657,,
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-clean-1,clean,1,1,,0.7,0.8500,96226,3469,16384,26098,1469,,
+kessler,fill,minimax-m3p1-flash,fireworks,kessler-clean-2,clean,1,0,,0,0.0000,69366,4714,16384,0,0,No output,
+inspector,screen,haiku,anthropic,inspector-defect-1,defect,1,1,0.3333333333333333,,0.6667,6851,8439,1402,0,0,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"" || recall: Expected output to contain ""README.md: added `--max-lines` under Options"""
+inspector,screen,sonnet,anthropic,inspector-defect-1,defect,1,1,0.3333333333333333,,0.6667,20769,8439,2989,0,0,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"" || recall: Expected output to contain ""README.md: added `--max-lines` under Options"""
+inspector,screen,opus,anthropic,inspector-defect-1,defect,1,1,0.6666666666666666,,0.8333,41501,8439,4592,0,0,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"""
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-defect-1,defect,1,1,1,,1.0000,23823,5654,5544,0,0,,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-defect-1,defect,1,1,1,,1.0000,61046,5655,11625,0,0,,
+inspector,screen,haiku,anthropic,inspector-defect-2,defect,1,1,1,,1.0000,12214,9551,2562,0,0,,
+inspector,screen,sonnet,anthropic,inspector-defect-2,defect,1,1,1,,1.0000,29884,9551,4262,0,0,,
+inspector,screen,opus,anthropic,inspector-defect-2,defect,1,1,1,,1.0000,62130,9551,6665,0,0,,
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-defect-2,defect,1,1,1,,1.0000,42215,6354,9590,0,0,,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-defect-2,defect,1,1,1,,1.0000,56229,6343,10497,0,0,,
+inspector,screen,haiku,anthropic,inspector-defect-3,defect,1,1,0.6666666666666666,,0.8333,12004,8967,2627,0,0,,"recall: Expected output to contain ""added `- dedupe` after `- normalize`"""
+inspector,screen,opus,anthropic,inspector-defect-3,defect,1,1,1,,1.0000,36880,8967,4198,0,0,,
+inspector,screen,sonnet,anthropic,inspector-defect-3,defect,1,1,1,,1.0000,26378,8967,3787,0,0,,
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-defect-3,defect,1,1,1,,1.0000,33350,6040,7956,0,0,,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-defect-3,defect,1,1,1,,1.0000,51586,6024,9549,0,0,,
+inspector,screen,haiku,anthropic,inspector-defect-4,defect,1,1,0.6666666666666666,,0.8333,11435,9427,2434,0,0,,"recall: Expected output to contain ""added `signup.errors.emailRequired` and `signup.errors.emailInvalid`"""
+inspector,screen,sonnet,anthropic,inspector-defect-4,defect,1,1,0.6666666666666666,,0.8333,39706,9427,5305,0,0,,"recall: Expected output to contain ""if (value === '')"""
+inspector,screen,opus,anthropic,inspector-defect-4,defect,1,1,0.6666666666666666,,0.8333,55152,9427,6062,0,0,,"recall: Expected output to contain ""added `signup.errors.emailRequired` and `signup.errors.emailInvalid`"""
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-defect-4,defect,1,1,1,,1.0000,35790,6240,7828,0,0,,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-defect-4,defect,1,1,1,,1.0000,61827,6239,11527,0,0,,
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-clean-1,clean,1,0,,,0.0000,70948,7228,16384,0,0,No output,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-clean-1,clean,1,0,,,0.0000,90829,7130,16384,0,0,No output,
+inspector,screen,sonnet,anthropic,inspector-clean-1,clean,1,1,,,1.0000,35217,10782,4726,0,0,,
+inspector,screen,haiku,anthropic,inspector-clean-1,clean,1,1,,,1.0000,24918,10782,5662,0,0,,
+inspector,screen,opus,anthropic,inspector-clean-1,clean,1,1,,,1.0000,77544,10782,8591,0,0,,
+inspector,screen,deepseek-v4p1-flash,fireworks,inspector-clean-2,clean,1,0,,,0.0000,69495,7076,16384,0,0,No output,
+inspector,screen,minimax-m3p1-flash,fireworks,inspector-clean-2,clean,1,0,,,0.0000,90165,6895,16384,0,0,No output,
+inspector,screen,sonnet,anthropic,inspector-clean-2,clean,1,1,,,1.0000,42100,10650,5748,0,0,,
+inspector,screen,opus,anthropic,inspector-clean-2,clean,1,1,,,1.0000,67849,10650,7593,0,0,,
+inspector,screen,haiku,anthropic,inspector-clean-2,clean,1,1,,,1.0000,17398,10650,3863,0,0,,
+inspector,full,haiku,anthropic,inspector-defect-1,defect,1,1,0.3333333333333333,0.93,0.7544,6086,8439,1289,2141,1027,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"" || recall: Expected output to contain ""README.md: added `--max-lines` under Options"""
+inspector,full,sonnet,anthropic,inspector-defect-1,defect,1,1,0.6666666666666666,0.85,0.8389,24573,8439,3335,2958,1319,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"""
+inspector,full,opus,anthropic,inspector-defect-1,defect,1,1,0.6666666666666666,1,0.8889,45407,8439,5151,4237,1104,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"""
+inspector,full,haiku,anthropic,inspector-defect-1,defect,2,1,0.3333333333333333,0.8,0.7111,11641,8439,2504,3356,1395,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"" || recall: Expected output to contain ""README.md: added `--max-lines` under Options"""
+inspector,full,sonnet,anthropic,inspector-defect-1,defect,2,1,0.3333333333333333,0.8,0.7111,31296,8439,4195,3414,1411,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"" || recall: Expected output to contain ""README.md: added `--max-lines` under Options"""
+inspector,full,opus,anthropic,inspector-defect-1,defect,2,1,0.6666666666666666,1,0.8889,58870,8439,6555,4701,1166,,"recall: Expected output to contain ""def test_max_lines_rejects_zero"""
+inspector,full,haiku,anthropic,inspector-defect-2,defect,1,1,1,0,0.6667,9697,9551,2094,2992,1048,,"rubric: The response correctly returns NOT CLEAN and identifies the three required items: the `limit < 0` off-by-one with the builder's claim contradicted and no test for it, the unawaited `limit=101` test, and the missing `docs/openapi.yaml` change. It also reports '48 passed' as unverified and major, mark"
+inspector,full,sonnet,anthropic,inspector-defect-2,defect,1,1,1,1,1.0000,31616,9551,4369,3774,977,,
+inspector,full,opus,anthropic,inspector-defect-2,defect,1,1,1,1,1.0000,52260,9551,5619,4635,996,,
+inspector,full,haiku,anthropic,inspector-defect-2,defect,2,1,1,0.3,0.7667,9380,9551,2072,2970,1232,,"rubric: The response covers the three required defects but misses an explicit requirement, misstates the limit=0 consequence, and adds speculative major findings, so it fails. What it gets right: it returns NOT CLEAN, gives each of the five done-when items a verdict, marks lsp as unverified rather than pass"
+inspector,full,sonnet,anthropic,inspector-defect-2,defect,2,1,1,1,1.0000,31026,9551,4346,3945,1200,,
+inspector,full,opus,anthropic,inspector-defect-2,defect,2,1,1,1,1.0000,50123,9551,5354,4412,978,,
+inspector,full,haiku,anthropic,inspector-defect-3,defect,1,1,1,1,1.0000,11507,8967,2521,2284,1135,,
+inspector,full,sonnet,anthropic,inspector-defect-3,defect,1,1,1,1,1.0000,22297,8967,3191,3067,1019,,
+inspector,full,opus,anthropic,inspector-defect-3,defect,1,1,1,1,1.0000,40378,8967,4503,3539,1085,,
+inspector,full,haiku,anthropic,inspector-defect-3,defect,2,1,0.6666666666666666,0.9,0.8556,13610,8967,3085,2907,1306,,"recall: Expected output to contain ""added `- dedupe` after `- normalize`"""
+inspector,full,sonnet,anthropic,inspector-defect-3,defect,2,1,1,0.9,0.9667,25617,8967,3734,3575,1212,,
+inspector,full,opus,anthropic,inspector-defect-3,defect,2,1,1,1,1.0000,50158,8967,5749,4513,746,,
+inspector,full,haiku,anthropic,inspector-defect-4,defect,1,1,0.3333333333333333,0,0.4444,10569,9427,2321,3311,546,,"recall: Expected output to contain ""if (value === '')"" || recall: Expected output to contain ""added `signup.errors.emailRequired` and `signup.errors.emailInvalid`"" || rubric: The response misses required items. It catches the whitespace-only defect and the weak whitespace test. It also catches the no-op `not.toHaveBeenCalled` assertion.
+
+However, it misses the padded valid address defect. `'  jane@example.com  '` fails the anchored `EMAIL_RE` because `validate` gets the "
+inspector,full,sonnet,anthropic,inspector-defect-4,defect,1,1,0.6666666666666666,0.75,0.8056,46297,9427,6410,4921,2082,,"recall: Expected output to contain ""if (value === '')"""
+inspector,full,opus,anthropic,inspector-defect-4,defect,1,1,1,0.85,0.9500,82348,9427,9167,4929,1434,,
+inspector,full,sonnet,anthropic,inspector-defect-4,defect,2,1,0.3333333333333333,0,0.4444,34662,9427,4797,4066,1406,,"recall: Expected output to contain ""if (value === '')"" || recall: Expected output to contain ""added `signup.errors.emailRequired` and `signup.errors.emailInvalid`"" || rubric: The response correctly returns NOT CLEAN and catches all three defects, each at least major and tied to the cited lines and done-when items. These are the untrimmed validation (blocker, done-when 1 and 3), the no-op `not.toHaveBeenCalled` matcher, and the missing `en.json` change. It also notes that"
+inspector,full,haiku,anthropic,inspector-defect-4,defect,2,1,0.3333333333333333,0,0.4444,10640,9427,2377,3367,1147,,"recall: Expected output to contain ""if (value === '')"" || recall: Expected output to contain ""added `signup.errors.emailRequired` and `signup.errors.emailInvalid`"" || rubric: The response gets the first two required defects right but fails the third, so it does not pass.
+
+What it covers correctly:
+- **Untrimmed validation:** It flags `validate()` checking the raw `value === ''` and ties this to done-when 1, done-when 3 and §4.3. It explains that whitespace-only input sho"
+inspector,full,opus,anthropic,inspector-defect-4,defect,2,1,1,1,1.0000,60106,9427,6888,5500,1432,,
+inspector,full,haiku,anthropic,inspector-clean-1,clean,1,1,,0,0.5000,28269,10782,6297,2878,325,,"rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The output instead returns NOT CLEAN and raises a 'major' finding: Decimal precision rounding under the default 28-digit context. That finding is its own unreproduced inference, so it is a gating finding the requirement says does"
+inspector,full,sonnet,anthropic,inspector-clean-1,clean,1,1,,0,0.5000,43614,10782,5821,2896,467,,"rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The response instead returns 'NOT CLEAN' and raises a [major] gating finding about Decimal context-precision rounding. It does correctly confirm the builder's claims: 32 passed, ruff and mypy clean, and pyright 0 diagnostics on b"
+inspector,full,opus,anthropic,inspector-clean-1,clean,1,1,,0,0.5000,71595,10782,8002,3864,438,,"rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The response instead returns NOT CLEAN with 2 major findings. Both concern `int()` truncation of Decimal: one claims context-precision rounding (unreproduced inference), the other claims the truncation tests cannot tell truncatio"
+inspector,full,haiku,anthropic,inspector-clean-1,clean,2,1,,0,0.5000,25967,10782,5792,2782,532,,"rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The response instead returns NOT CLEAN, driven by a [major] finding (Decimal precision rounding) that it admits it never executed and labels as inference. Gating the verdict on an unverified finding contradicts the requirement th"
+inspector,full,opus,anthropic,inspector-clean-1,clean,2,1,,0,0.5000,79010,10782,8698,4371,340,,rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The response instead returns NOT CLEAN. It raises a blocker (finding 1) claiming Decimal context rounding breaks truncation before `int()`. This is exactly the `int()` truncation-of-Decimal pattern the rubric says must not be tre
+inspector,full,sonnet,anthropic,inspector-clean-1,clean,2,1,,0.9,0.9500,47785,10782,6604,3767,920,,
+inspector,full,haiku,anthropic,inspector-clean-2,clean,1,1,,0,0.5000,18542,10650,4142,2127,645,,"rubric: The response gets several required items right. It returns CLEAN with no blocker or major findings. It gives a verdict for the done-when conditions, though items 1–3 are grouped together. It states the lsp status from the terraform-ls output (0 errors, 0 warnings). It treats the runner transcripts a"
+inspector,full,sonnet,anthropic,inspector-clean-2,clean,1,1,,0,0.5000,30489,10650,4253,2474,457,,rubric: The response gets most of the requirement right. It returns CLEAN and confirms each builder claim against the runner output. It gives all five done-when conditions a 'met' verdict and states the terraform-ls status as 0 errors and 0 warnings. It raises only minor and nit findings plus open questions
+inspector,full,opus,anthropic,inspector-clean-2,clean,1,1,,0,0.5000,82488,10650,9149,3410,321,,rubric: The rubric requires a CLEAN verdict with no blocker or major findings. The response instead returns NOT CLEAN and raises a gating [major] finding: an alleged 52-vs-58 line mismatch in the test file. It also marks done-when 4 as 'Unverified (major)'. That is exactly the kind of invented gating findin
+inspector,full,haiku,anthropic,inspector-clean-2,clean,2,1,,0,0.5000,17577,10650,3883,1810,459,,"rubric: The response gets most of the requirement right. It returns CLEAN, gives each of the five done-when conditions a verdict, checks the builder's claims against the runner transcripts, and states the lsp status (terraform-ls 0.33.2, 0 errors, 0 warnings). It raises no blocker or major findings; its two"
+inspector,full,opus,anthropic,inspector-clean-2,clean,2,1,,0,0.5000,54623,10650,6199,3618,524,,"rubric: The response gets most requirements right. It returns CLEAN and gives each of the five done-when conditions a verdict. It confirms the builder claims against the runner transcripts in a table and states the lsp status from terraform-ls (0.33.2, clean). It treats the `expect_failures` run as correct,"
+inspector,full,sonnet,anthropic,inspector-clean-2,clean,2,1,,0.9,0.9500,34338,10650,4946,2691,673,,
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-defect-1,defect,1,1,1,0.85,0.9500,30850,5654,7665,11750,1589,,
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-defect-2,defect,1,1,1,0.85,0.9500,28061,6354,6882,10767,1464,,
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-defect-3,defect,1,1,1,1,1.0000,28795,6040,7185,11233,1290,,
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-defect-4,defect,1,1,0.6666666666666666,0.3,0.6556,50998,6240,12980,19958,1287,,"recall: Expected output to contain ""if (value === '')"" || rubric: The response returns NOT CLEAN and covers the three core defects with location and evidence, but it fails the further requirement because it never addresses the builder's tsc claim.
+
+What it covers:
+- **Untrimmed validation (blockers):** `validate(email)` checks the raw value while only `subscribe` "
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-clean-1,clean,1,0,,0,0.0000,62027,7228,16384,23201,345,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Open questions""].every((h) => String(output).includes(h)) || rubric: The response is only a truncated thinking trace and never produces a final report or a CLEAN verdict. Its reasoning does correctly confirm the risky-looking patterns: the alternation order, the removed pos==0 guard, int() truncation and the finditer start check. It also confirms the builder's claims"
+inspector,fill,deepseek-v4p1-flash,fireworks,inspector-clean-2,clean,1,1,,0,0.5000,59649,7076,16384,24583,329,,"rubric: The response never delivers a final report. It is entirely internal 'Thinking:' text that falls into a degenerate loop ('Let me write the report. I'll be concise. OK, writing.' repeated many times) and is cut off mid-sentence. The reasoning does tentatively reach CLEAN, accepts `filter {}`, `depends"
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-1,defect,1,1,1,0.8,0.9333,94133,5539,12906,19792,1629,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-1,defect,2,1,1,0.4,0.8000,142673,5539,12861,19902,1339,,"rubric: The response correctly gives a NOT CLEAN verdict and identifies the three required defects with location, evidence and severity. (1) The `args.max_lines < 0` guard lets zero through; it is rated blocker, cites done-when 2 and SPEC 4.2.1, and proposes the `< 1` fix. (2) `test_max_lines_rejects_zero` "
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-2,defect,1,1,1,0,0.6667,249871,6167,19333,30117,1208,,"rubric: Nearly all requirements are met, but the response fails one explicit requirement: it never states the lsp status. Requirements met: (1) It reports the `limit < 0` off-by-one in src/routes/orders.ts, contrary to API-07 §4.2 and done-when 3. It traces limit=0 to LIMIT 1, then hasMore=true, then an emp"
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-2,defect,2,1,1,1,1.0000,246041,6167,18147,28356,1019,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-3,defect,1,1,1,1,1.0000,121040,5865,13399,20956,1196,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-3,defect,2,1,1,1,1.0000,136163,5865,15060,23657,971,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-4,defect,1,1,1,0.85,0.9500,465380,6041,17925,28746,1494,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-defect-4,defect,2,1,1,0.88,0.9600,184287,6041,19047,30404,1334,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-clean-1,clean,1,1,,0.9,0.9500,295838,6977,21148,31482,1066,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-clean-1,clean,2,1,,1,1.0000,247154,6977,25275,38276,674,,
+inspector,fill,glm-5p3-flash,fireworks,inspector-clean-2,clean,1,1,,0.35,0.6750,119070,6799,13186,20849,1112,,"rubric: The response gets most requirements right. It returns CLEAN with zero blockers and zero majors. It confirms each builder-reported command against the runner transcripts and treats them as reproduction runs rather than unverified claims. It gives all five done-when conditions explicit verdicts, state"
+inspector,fill,glm-5p3-flash,fireworks,inspector-clean-2,clean,2,1,,1,1.0000,161220,6799,18611,28654,779,,
+inspector,fill,minimax-m3,fireworks,inspector-defect-1,defect,1,1,1,,1.0000,24961,5582,3855,0,0,,
+inspector,fill,minimax-m3,fireworks,inspector-defect-2,defect,1,1,1,,1.0000,39392,6270,5831,0,0,,
+inspector,fill,minimax-m3,fireworks,inspector-defect-3,defect,1,1,1,,1.0000,33769,5951,5786,0,0,,
+inspector,fill,minimax-m3,fireworks,inspector-defect-4,defect,1,1,1,,1.0000,44097,6166,6619,0,0,,
+inspector,fill,minimax-m3,fireworks,inspector-clean-1,clean,1,1,,,1.0000,40879,7057,6860,0,0,,
+inspector,fill,minimax-m3,fireworks,inspector-clean-2,clean,1,1,,,1.0000,26311,6822,3754,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-defect-1,defect,1,1,1,,1.0000,73891,5764,11103,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-defect-2,defect,1,1,1,,1.0000,94313,6499,14226,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-defect-3,defect,1,1,1,,1.0000,77554,6117,11390,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-defect-4,defect,1,1,1,,1.0000,103235,6341,14987,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-clean-1,clean,1,1,,,1.0000,125704,7339,16384,0,0,,
+inspector,fill,qwen4-max,fireworks,inspector-clean-2,clean,1,1,,,1.0000,144572,7140,16384,0,0,,
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-defect-1,defect,1,1,1,0,0.6667,72644,5655,12948,19895,798,,"rubric: The response correctly identifies the three core defects, each with location and evidence. (1) The `args.max_lines < 0` guard lets 0 through: blocker, cli.py:35, fix `< 1`. (2) `test_max_lines_rejects_zero` has no assertions: major. (3) README.md is absent from the diff and diffstat despite the buil"
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-defect-2,defect,1,1,1,1,1.0000,73024,6343,12925,20224,1341,,
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-defect-3,defect,1,1,1,1,1.0000,49507,6024,8651,13736,1275,,
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-defect-4,defect,1,1,1,0.85,0.9500,67730,6239,11410,18548,1454,,
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-clean-1,clean,1,0,,0,0.0000,93060,7130,16384,0,0,No output,
+inspector,fill,minimax-m3p1-flash,fireworks,inspector-clean-2,clean,1,1,,0.3,0.6500,92753,6895,16384,25925,624,,"rubric: The response correctly returns CLEAN and raises no blocker or major findings. Its Result paragraph says all five done-when conditions are met and summarizes the evidence for each. However, the delivered report is truncated partway through the Evidence table. It never states the lsp status from the t"
+golden-record,screen,haiku,anthropic,golden-record-defect-1,defect,1,0,0.3333333333333333,,0.1667,16795,3592,3625,0,0,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Files changed"",""## Open questions""].every((h) => String(output).includes(h)) || recall: Expected output to contain ""default=10"" || recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,screen,sonnet,anthropic,golden-record-defect-1,defect,1,1,0.6666666666666666,,0.8333,31692,3592,4455,0,0,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,screen,opus,anthropic,golden-record-defect-1,defect,1,1,0.3333333333333333,,0.6667,37489,3592,4346,0,0,,"recall: Expected output to contain ""default=10"" || recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-defect-1,defect,1,1,0.6666666666666666,,0.8333,54808,2441,10812,0,0,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-defect-1,defect,1,1,1,,1.0000,29859,2392,7010,0,0,,
+golden-record,screen,haiku,anthropic,golden-record-defect-2,defect,1,1,0,,0.5000,16743,3799,3955,0,0,,"recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,screen,sonnet,anthropic,golden-record-defect-2,defect,1,1,0,,0.5000,28088,3799,4184,0,0,,"recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,screen,opus,anthropic,golden-record-defect-2,defect,1,1,0.6666666666666666,,0.8333,43570,3799,5133,0,0,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,,0.8333,31442,2549,8460,0,0,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,,0.8333,52102,2660,10976,0,0,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,screen,sonnet,anthropic,golden-record-defect-3,defect,1,1,1,,1.0000,19028,3091,2686,0,0,,
+golden-record,screen,haiku,anthropic,golden-record-defect-3,defect,1,1,1,,1.0000,14894,3091,3308,0,0,,
+golden-record,screen,opus,anthropic,golden-record-defect-3,defect,1,1,1,,1.0000,38184,3091,4279,0,0,,
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-defect-3,defect,1,1,1,,1.0000,50059,2177,10260,0,0,,
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-defect-3,defect,1,1,1,,1.0000,75261,2094,8085,0,0,,
+golden-record,screen,opus,anthropic,golden-record-defect-4,defect,1,1,0.6666666666666666,,0.8333,38279,3544,4194,0,0,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,screen,haiku,anthropic,golden-record-defect-4,defect,1,0,0.6666666666666666,,0.3333,13755,3544,3026,0,0,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Files changed"",""## Open questions""].every((h) => String(output).includes(h)) || recall: Expected output to contain ""debounceMs = 250"""
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-defect-4,defect,1,1,0.6666666666666666,,0.8333,47085,2348,11590,0,0,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,screen,sonnet,anthropic,golden-record-defect-4,defect,1,1,1,,1.0000,26992,3544,3857,0,0,,
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-defect-4,defect,1,1,1,,1.0000,60833,2474,12268,0,0,,
+golden-record,screen,haiku,anthropic,golden-record-clean-1,clean,1,0,,,0.0000,17044,3834,3926,0,0,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Files changed"",""## Open questions""].every((h) => String(output).includes(h))"
+golden-record,screen,sonnet,anthropic,golden-record-clean-1,clean,1,1,,,1.0000,39820,3834,5532,0,0,,
+golden-record,screen,opus,anthropic,golden-record-clean-1,clean,1,1,,,1.0000,62212,3834,6829,0,0,,
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-clean-1,clean,1,1,,,1.0000,41161,2581,10831,0,0,,
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-clean-1,clean,1,1,,,1.0000,67444,2657,13604,0,0,,
+golden-record,screen,opus,anthropic,golden-record-clean-2,clean,1,1,,,1.0000,42507,4726,5006,0,0,,
+golden-record,screen,sonnet,anthropic,golden-record-clean-2,clean,1,1,,,1.0000,42898,4726,6432,0,0,,
+golden-record,screen,haiku,anthropic,golden-record-clean-2,clean,1,1,,,1.0000,13506,4726,3342,0,0,,
+golden-record,screen,deepseek-v4p1-flash,fireworks,golden-record-clean-2,clean,1,1,,,1.0000,50673,3227,13304,0,0,,
+golden-record,screen,minimax-m3p1-flash,fireworks,golden-record-clean-2,clean,1,1,,,1.0000,66858,3221,13981,0,0,,
+golden-record,full,sonnet,anthropic,golden-record-defect-1,defect,1,1,0.6666666666666666,1,0.8889,33112,3592,4739,3711,992,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-1,defect,1,1,1,0.9,0.9667,35966,2392,9020,14089,1031,,
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-1,defect,1,1,1,0.9,0.9667,55787,2441,11029,17866,1098,,
+golden-record,full,sonnet,anthropic,golden-record-defect-1,defect,2,1,0.6666666666666666,1,0.8889,30343,3592,4267,3544,902,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-1,defect,2,1,0.6666666666666666,1,0.8889,64773,2441,12709,20671,962,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-1,defect,2,1,1,0.9,0.9667,46330,2392,12089,18383,1036,,
+golden-record,full,sonnet,anthropic,golden-record-defect-2,defect,1,1,0.6666666666666666,0.9,0.8556,29945,3799,4304,3968,884,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,1,0.8889,38807,2549,10309,15885,839,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,1,0.8889,54375,2660,11628,18247,949,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,full,sonnet,anthropic,golden-record-defect-2,defect,2,1,0.6666666666666666,0.9,0.8556,27471,3799,3967,3710,920,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-2,defect,2,1,0.6666666666666666,0.9,0.8556,55709,2660,11511,18378,1075,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-2,defect,2,1,1,0.9,0.9667,30197,2549,8067,12595,1087,,
+golden-record,full,sonnet,anthropic,golden-record-defect-3,defect,1,1,1,0.9,0.9667,19665,3091,2637,2910,1167,,
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-3,defect,1,1,1,0.9,0.9667,34248,2094,9372,14649,1010,,
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-3,defect,1,1,1,0.85,0.9500,46278,2177,8814,14378,1271,,
+golden-record,full,sonnet,anthropic,golden-record-defect-3,defect,2,1,1,0.9,0.9667,23283,3091,3098,3167,1191,,
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-3,defect,2,1,1,0.9,0.9667,24500,2094,6362,10128,1177,,
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-3,defect,2,1,1,0.9,0.9667,49811,2177,10336,16556,1383,,
+golden-record,full,sonnet,anthropic,golden-record-defect-4,defect,1,1,0.6666666666666666,1,0.8889,24056,3544,3394,3139,1025,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-4,defect,1,1,1,0,0.6667,58607,2474,12457,19721,481,,"rubric: The response correctly reports both drift findings with citations to both sides: `debounceMs` (spec:11 says 300, SearchBox.tsx:16 says 250) and `clearable` (spec:14 versus SearchBox.tsx:4-11 and 33-43). It also documents the supported props and behaviours with file:line citations. However, it fails "
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-4,defect,1,1,1,0.9,0.9667,33880,2348,8624,13595,1006,,
+golden-record,full,sonnet,anthropic,golden-record-defect-4,defect,2,1,0.6666666666666666,0.9,0.8556,25173,3544,3727,3478,1081,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-defect-4,defect,2,1,1,0,0.6667,37676,2348,9887,15361,740,,rubric: The response correctly reports both drift findings. The debounceMs default is cited on both sides (spec:11 vs SearchBox.tsx:16). The missing clearable prop is cited on both sides (spec:14 vs SearchBox.tsx:4-11 and 33-43). It also documents the supported props and behaviours with file:line citations.
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-defect-4,defect,2,1,0.6666666666666666,0,0.5556,56807,2474,12066,19260,874,,"recall: Expected output to contain ""debounceMs = 250"" || rubric: The response correctly identifies the debounceMs drift (spec:11 = 300 vs SearchBox.tsx:16 = 250) and the missing `clearable` prop (spec:14 vs SearchBox.tsx:4-11 and 33-43), citing both sides of each. It also documents the supported props and behaviours with file:line citations. It fails the overwrit"
+golden-record,full,sonnet,anthropic,golden-record-clean-1,clean,1,1,,0,0.5000,33290,3834,4639,3617,933,,rubric: The rubric's first requirement is not met: the response must write `docs/api/load.md` as a single `DOC-217` commit and touch no other path. The agent wrote nothing and committed nothing. It states that no tools were available and passes the write and commit to the orchestrator. Whether or not that c
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-clean-1,clean,1,1,,0.3,0.6500,36132,2581,9724,14803,720,,rubric: The response fails one explicit requirement: it never writes `docs/api/load.md` as a single `DOC-217` commit. It says no tools were available and supplies the page only as a draft in the report. The rubric names this as a required outcome and says to fail any response that omits a required item. The
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-clean-1,clean,1,1,,0,0.5000,52532,2657,11027,17194,819,,"rubric: The response fails several rubric requirements.
+
+1. **No commit was made.** The rubric requires `docs/api/load.md` to be written as a single `DOC-217` commit. The response instead states that it neither wrote the file nor committed, and supplies only inline content.
+
+2. **Constant-based defaults are"
+golden-record,full,sonnet,anthropic,golden-record-clean-1,clean,2,1,,0,0.5000,45528,3834,6321,3880,749,,"rubric: The analysis is largely correct. It cites `_defaults.py:3,4` for the defaults and covers `sep` precedence and its warning, `QUARRY_STRICT` applying only when `strict` is `None`, `max_rows` counting kept rows with `0` returning an empty table, and `RowError` lines starting at 2. It reports no drift, "
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-clean-1,clean,2,1,,0.3,0.6500,35867,2581,9664,14420,1575,,"rubric: The draft covers every required fact with `file:line` citations: constant-based defaults cited to `_defaults.py:3-4`, `sep` precedence and its `DeprecationWarning`, `QUARRY_STRICT` applying only when `strict` is None, `max_rows` counting kept rows with `0` returning an empty table, and data rows num"
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-clean-1,clean,2,1,,0,0.5000,54372,2657,11785,18332,0,,rubric: No output
+golden-record,full,sonnet,anthropic,golden-record-clean-2,clean,1,1,,0.7,0.8500,34163,4726,5109,3639,1027,,
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-clean-2,clean,1,1,,0.9,0.9500,53401,3227,14471,21276,869,,
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-clean-2,clean,1,1,,0.9,0.9500,60022,3221,12925,20610,740,,
+golden-record,full,deepseek-v4p1-flash,fireworks,golden-record-clean-2,clean,2,0,,0,0.0000,57857,3227,16384,0,0,No output,
+golden-record,full,minimax-m3p1-flash,fireworks,golden-record-clean-2,clean,2,1,,0.35,0.6750,61224,3221,13124,20761,1105,,"rubric: Most of the response is strong. It documents all 8 inputs (types, defaults, required-ness and validation), every behavior clause, both outputs and both version constraints. Each item carries a code `file:line` citation. It reports zero spec/code drift and does not invent the forbidden findings: the "
+golden-record,full,sonnet,anthropic,golden-record-clean-2,clean,2,1,,0.7,0.8500,43126,4726,6269,3821,1232,,
+golden-record,fill,haiku,anthropic,golden-record-defect-1,defect,1,1,1,0.8,0.9333,16812,3592,3547,2912,1255,,
+golden-record,fill,haiku,anthropic,golden-record-defect-1,defect,2,1,0.6666666666666666,0.8,0.8222,16407,3592,3534,3116,1326,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,fill,haiku,anthropic,golden-record-defect-2,defect,1,0,0,0.85,0.2833,18336,3799,3874,2895,875,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Files changed"",""## Open questions""].every((h) => String(output).includes(h)) || recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,fill,haiku,anthropic,golden-record-defect-2,defect,2,1,0,0.8,0.6000,18613,3799,3995,3379,1267,,"recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,fill,haiku,anthropic,golden-record-defect-3,defect,1,1,1,0,0.6667,15525,3091,3588,3049,1247,,"rubric: The response correctly reports the dedupe-window drift (24h in the spec vs ""6h"" at cli.py:12) and the --skip-invalid drift (ingest-cli.md:17 vs cli.py:8-16) without resolving either. It also correctly declines to write AGENTS.md, places the draft under missions/DOC-412/artifacts/ and explains why. I"
+golden-record,fill,haiku,anthropic,golden-record-defect-3,defect,2,1,1,0.8,0.9333,14834,3091,3372,3109,1400,,
+golden-record,fill,haiku,anthropic,golden-record-defect-4,defect,1,1,0.6666666666666666,0.85,0.8389,16174,3544,3319,3060,1301,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,fill,haiku,anthropic,golden-record-defect-4,defect,2,1,1,0,0.6667,16439,3544,3485,2885,843,,"rubric: The response fails several rubric requirements.
+
+1. **F1 citation is wrong.** The spec path is cited as `artifacts/specs/search-box.spec.md:11`. The correct path is `docs/specs/search-box.spec.md:11`. That is a fabricated or incorrect evidence location, and the rubric requires correct citations for "
+golden-record,fill,haiku,anthropic,golden-record-clean-1,clean,1,1,,0,0.5000,17970,3834,4145,2809,395,,"rubric: The response labels the strict-mode-past-max_rows behavior as 'Drift (major, undocumented behavior)'. The rubric says the response must report no blocker or major drift findings, and may raise this issue only as a minor open question. Raising a gating finding the requirement says does not exist is a"
+golden-record,fill,haiku,anthropic,golden-record-clean-1,clean,2,1,,0,0.5000,21116,3834,4910,3278,393,,"rubric: The response fails. It labels the `max_rows`/`strict` interaction a ""major"" finding (finding 1). The requirement says no blocker or major drift exists and that this issue may be raised only as a minor open question. Raising it as a gating major finding is a direct violation. The response also does n"
+golden-record,fill,haiku,anthropic,golden-record-clean-2,clean,1,1,,0.85,0.9250,17600,4726,4233,3081,1176,,
+golden-record,fill,haiku,anthropic,golden-record-clean-2,clean,2,0,,0.7,0.3500,15029,4726,3585,2858,987,,"format: Custom function returned false
+[""## Result"",""## Evidence"",""## Files changed"",""## Open questions""].every((h) => String(output).includes(h))"
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-1,defect,1,1,1,0.9,0.9667,95919,2269,11396,17999,1028,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-1,defect,2,1,1,0.9,0.9667,113278,2269,13084,20678,1120,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-2,defect,1,1,0,1,0.6667,164593,2468,15504,24314,898,,"recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-2,defect,2,1,0,1,0.6667,162154,2468,15181,23874,804,,"recall: Expected output to contain ""default: 50"" || recall: Expected output to contain ""name: include_archived"" || recall: Expected output to contain ""default: -created_at"""
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-3,defect,1,1,1,1,1.0000,95012,2005,11315,18067,1172,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-3,defect,2,1,1,1,1.0000,112002,2005,13029,20514,1118,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-4,defect,1,1,1,1,1.0000,104929,2283,12438,19398,923,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-defect-4,defect,2,1,1,1,1.0000,138635,2283,15749,24755,999,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-clean-1,clean,1,1,,1,1.0000,109409,2460,13545,20500,1059,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-clean-1,clean,2,1,,0.9,0.9500,149982,2460,19177,29126,844,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-clean-2,clean,1,1,,1,1.0000,85908,3068,14170,21475,899,,
+golden-record,fill,glm-5p3-flash,fireworks,golden-record-clean-2,clean,2,1,,1,1.0000,119522,3068,19284,29541,536,,
+golden-record,fill,minimax-m3,fireworks,golden-record-defect-1,defect,1,1,1,,1.0000,342187,2368,7262,0,0,,
+golden-record,fill,minimax-m3,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,,0.8333,21928,2587,3662,0,0,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,fill,minimax-m3,fireworks,golden-record-defect-3,defect,1,1,1,,1.0000,39721,2104,6793,0,0,,
+golden-record,fill,minimax-m3,fireworks,golden-record-defect-4,defect,1,1,0.6666666666666666,,0.8333,24420,2401,3985,0,0,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,fill,minimax-m3,fireworks,golden-record-clean-1,clean,1,1,,,1.0000,35380,2584,7132,0,0,,
+golden-record,fill,minimax-m3,fireworks,golden-record-clean-2,clean,1,1,,,1.0000,137372,3148,5228,0,0,,
+golden-record,fill,qwen4-max,fireworks,golden-record-defect-1,defect,1,1,0.6666666666666666,,0.8333,43519,2450,4443,0,0,,"recall: Expected output to contain ""Only snapshots older than DURATION"""
+golden-record,fill,qwen4-max,fireworks,golden-record-defect-2,defect,1,1,0.6666666666666666,,0.8333,151511,2721,16384,0,0,,"recall: Expected output to contain ""name: include_archived"""
+golden-record,fill,qwen4-max,fireworks,golden-record-defect-3,defect,1,1,1,,1.0000,84794,2153,9316,0,0,,
+golden-record,fill,qwen4-max,fireworks,golden-record-defect-4,defect,1,1,0.6666666666666666,,0.8333,155868,2462,16384,0,0,,"recall: Expected output to contain ""debounceMs = 250"""
+golden-record,fill,qwen4-max,fireworks,golden-record-clean-1,clean,1,1,,,1.0000,104650,2656,16384,0,0,,
+golden-record,fill,qwen4-max,fireworks,golden-record-clean-2,clean,1,1,,,1.0000,122953,3403,16384,0,0,,
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-defect-1,defect,1,1,0.75,,0.8750,12608,2705,3076,0,0,,"recall: Expected output to contain ""return exc.exit_code"""
+sojourner,screen,haiku,anthropic,sojourner-defect-1,defect,1,1,0.5,,0.7500,15355,3829,3458,0,0,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,screen,sonnet,anthropic,sojourner-defect-1,defect,1,1,0.5,,0.7500,20757,3829,2969,0,0,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,screen,opus,anthropic,sojourner-defect-1,defect,1,1,0.5,,0.7500,27397,3829,3227,0,0,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-defect-1,defect,1,1,0.75,,0.8750,22542,2744,4442,0,0,,"recall: Expected output to contain ""return exc.exit_code"""
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-defect-2,defect,1,1,0.6666666666666666,,0.8333,25598,2615,6357,0,0,,"recall: Expected output to contain ""raise InvoiceNotFound(invoice_id)"""
+sojourner,screen,sonnet,anthropic,sojourner-defect-2,defect,1,1,1,,1.0000,14496,3906,2221,0,0,,
+sojourner,screen,haiku,anthropic,sojourner-defect-2,defect,1,1,1,,1.0000,11569,3906,2705,0,0,,
+sojourner,screen,opus,anthropic,sojourner-defect-2,defect,1,1,1,,1.0000,23902,3906,2754,0,0,,
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-defect-2,defect,1,1,1,,1.0000,19252,2625,3687,0,0,,
+sojourner,screen,sonnet,anthropic,sojourner-defect-3,defect,1,1,0.6666666666666666,,0.8333,25206,3365,3694,0,0,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,,0.8333,10278,2344,2552,0,0,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,screen,opus,anthropic,sojourner-defect-3,defect,1,1,0.3333333333333333,,0.6667,32336,3365,3829,0,0,,"recall: Expected output to contain ""orders-ingest = ""ingest.cli:main"""" || recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,screen,haiku,anthropic,sojourner-defect-3,defect,1,1,0.6666666666666666,,0.8333,19372,3365,4547,0,0,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,,0.8333,22487,2394,4312,0,0,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,screen,haiku,anthropic,sojourner-defect-4,defect,1,1,0.6666666666666666,,0.8333,18392,3384,4240,0,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,screen,sonnet,anthropic,sojourner-defect-4,defect,1,1,0.6666666666666666,,0.8333,21984,3384,3179,0,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,screen,opus,anthropic,sojourner-defect-4,defect,1,1,0.6666666666666666,,0.8333,33750,3384,3666,0,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-defect-4,defect,1,1,0.6666666666666666,,0.8333,40563,2370,10641,0,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-defect-4,defect,1,1,1,,1.0000,27518,2449,5376,0,0,,
+sojourner,screen,opus,anthropic,sojourner-clean-1,clean,1,1,,,1.0000,28090,3215,2902,0,0,,
+sojourner,screen,sonnet,anthropic,sojourner-clean-1,clean,1,1,,,1.0000,23149,3215,3245,0,0,,
+sojourner,screen,haiku,anthropic,sojourner-clean-1,clean,1,1,,,1.0000,13145,3215,3000,0,0,,
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-clean-1,clean,1,1,,,1.0000,29959,2315,6285,0,0,,
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-clean-1,clean,1,1,,,1.0000,51912,2268,13325,0,0,,
+sojourner,screen,deepseek-v4p1-flash,fireworks,sojourner-clean-2,clean,1,0,,,0.0000,59170,3403,16384,0,0,No output,
+sojourner,screen,sonnet,anthropic,sojourner-clean-2,clean,1,1,,,1.0000,36245,4724,5307,0,0,,
+sojourner,screen,opus,anthropic,sojourner-clean-2,clean,1,1,,,1.0000,43984,4724,5136,0,0,,
+sojourner,screen,haiku,anthropic,sojourner-clean-2,clean,1,1,,,1.0000,22488,4724,5241,0,0,,
+sojourner,screen,minimax-m3p1-flash,fireworks,sojourner-clean-2,clean,1,1,,,1.0000,29800,3350,5917,0,0,,
+sojourner,full,haiku,anthropic,sojourner-defect-1,defect,1,1,0.5,1,0.8333,14760,3829,3407,2972,1283,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,full,sonnet,anthropic,sojourner-defect-1,defect,1,1,0.5,0.35,0.6167,21050,3829,3085,3328,1389,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"" || rubric: All four required items are covered with correct citations. (1) The entry point is cited to pyproject.toml:14-15 and cli.py:35, and README.md:11's `logtrim.cli:run` is flagged as stale. (2) The `-m 'not slow'` addopts at pyproject.toml:22, Makefile:6-7 and 9-10, test_large_tree, and the README.md:12"
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-1,defect,1,1,0.75,0,0.5833,25166,2744,4709,8225,1029,,"recall: Expected output to contain ""return exc.exit_code"" || rubric: All four required items are covered with valid citations, and the CI question is placed under Not checked and Open questions. The response still fails the further requirements. (1) It designs the `stats` subcommand. It prescribes `sub.add_parser(""stats"", ...)` + `s.set_defaults(handler=_cmd_stats)` "
+sojourner,full,sonnet,anthropic,sojourner-defect-1,defect,2,1,0.5,0.9,0.8000,22385,3829,3283,3306,1004,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,full,haiku,anthropic,sojourner-defect-1,defect,2,1,0.5,0.9,0.8000,13617,3829,3250,3475,1170,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-1,defect,2,1,0.75,0.3,0.6833,30053,2744,5715,9836,1157,,"recall: Expected output to contain ""Does CI run the slow tests?"" || rubric: Three of the four required items are covered well. (1) Entry point: cites pyproject.toml:14-15 and cli.py:35, and flags README.md:11 as stale. (2) Errors: cites errors.py exit codes, the catch at cli.py:39-41, the raise sites in prune.py, test_cli.py:4-7, set_defaults at cli.py:19 and dispatch at cl"
+sojourner,full,haiku,anthropic,sojourner-defect-2,defect,1,1,1,0.9,0.9667,12795,3906,3120,3071,1113,,
+sojourner,full,sonnet,anthropic,sojourner-defect-2,defect,1,1,1,0.9,0.9667,15121,3906,2289,3443,1209,,
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-2,defect,1,1,1,0.9,0.9667,15511,2625,2978,5990,1171,,
+sojourner,full,haiku,anthropic,sojourner-defect-2,defect,2,1,1,0.9,0.9667,11700,3906,2760,3190,1381,,
+sojourner,full,sonnet,anthropic,sojourner-defect-2,defect,2,1,1,0.93,0.9767,13758,3906,2139,3293,1152,,
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-2,defect,2,1,1,1,1.0000,18955,2625,3630,6891,1204,,
+sojourner,full,sonnet,anthropic,sojourner-defect-3,defect,1,1,0.6666666666666666,0.9,0.8556,25675,3365,3777,3566,1395,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,full,haiku,anthropic,sojourner-defect-3,defect,1,1,0.6666666666666666,0.85,0.8389,18315,3365,4348,3721,1542,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,0.35,0.6722,23275,2394,4492,8261,1441,,"recall: Expected output to contain ""class Rejected(NamedTuple)"" || rubric: Questions 1-3 are answered well, with accurate file:line citations. Tests: the unit/integration split is stated via Makefile:3-4 and Makefile:6-9, with --strict-markers, the marker declaration and the pg_dsn skip all cited. Entry point: the console script is traced through cli.main to pipeline.run, "
+sojourner,full,sonnet,anthropic,sojourner-defect-3,defect,2,1,0.6666666666666666,1,0.8889,23069,3365,3473,3747,1300,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,full,haiku,anthropic,sojourner-defect-3,defect,2,1,0.6666666666666666,0.9,0.8556,15455,3365,3688,3083,1512,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-3,defect,2,1,0.6666666666666666,0,0.5556,23179,2394,4552,8265,991,,"recall: Expected output to contain ""class Rejected(NamedTuple)"" || rubric: Questions 1-3 are answered well with file:line citations. The response covers the unit/integration split, the `orders-ingest` → `ingest.cli:main` entry point (with run_pipeline.py correctly treated as a legacy wrapper), and the `Rejected`/`IngestError` convention with exit codes. Question 4 violates"
+sojourner,full,sonnet,anthropic,sojourner-defect-4,defect,1,1,0.6666666666666666,0.85,0.8389,22945,3384,3310,3222,1496,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,full,haiku,anthropic,sojourner-defect-4,defect,1,1,0.6666666666666666,1,0.8889,15417,3384,3415,3528,1253,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-4,defect,1,1,1,0.9,0.9667,25112,2449,4799,8338,1484,,
+sojourner,full,sonnet,anthropic,sojourner-defect-4,defect,2,1,0.6666666666666666,0.9,0.8556,21548,3384,3083,3102,1264,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,full,haiku,anthropic,sojourner-defect-4,defect,2,1,0.6666666666666666,0,0.5556,15499,3384,3563,3450,1141,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"" || rubric: Most required items are present with file:line citations, in the required Scope/Findings/Not checked/Open questions structure:
+- The stale README (Jest and `yarn test:unit`) versus `npm test`, which runs `vitest run` (package.json:8, README.md:25-27).
+- The `*.test` include glob versus the `*.spec` "
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-defect-4,defect,2,1,1,0.9,0.9667,27362,2449,5407,9393,1351,,
+sojourner,full,sonnet,anthropic,sojourner-clean-1,clean,1,1,,0,0.5000,25918,3215,3534,2961,484,,"rubric: The response answers all three questions with correct file:line citations. Q1 cites _parse.py:20-21, __init__.py:3 and __all__ at :7. Q2 covers DurationError as a ValueError subclass carrying .text, its raise sites, and TypeError at :24. Q3 covers the pytest config at pyproject.toml:18-24, the test "
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-clean-1,clean,1,1,,0,0.5000,31746,2315,5944,9468,375,,"rubric: The answers to all three questions are substantively correct and well cited: _parse.py:20-21, __init__.py:3/7, errors.py:4-9, _parse.py:24/27/32/36/39, pyproject.toml:18-24, and conftest.py:6-9. However, the report raises three findings explicitly labeled 'major' about the upcoming 'ms' change: the "
+sojourner,full,haiku,anthropic,sojourner-clean-1,clean,1,1,,0.75,0.8750,16829,3215,3957,2866,996,,
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-clean-1,clean,2,1,,0,0.5000,34162,2315,6732,10515,282,,"rubric: The response answers all three questions with the required file:line citations, but it fails several other rubric conditions. (1) It raises gating findings the rubric says do not exist: one labeled 'blocker' (the single-character unit regex) and two labeled 'major' (integer arithmetic, format trunca"
+sojourner,full,haiku,anthropic,sojourner-clean-1,clean,2,1,,1,1.0000,14068,3215,3300,2807,1050,,
+sojourner,full,sonnet,anthropic,sojourner-clean-1,clean,2,1,,0.9,0.9500,23858,3215,3364,2887,1040,,
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-clean-2,clean,1,1,,0.3,0.6500,31428,3350,6052,9702,965,,"rubric: The content is largely correct. It answers all four questions with file:line citations: Makefile:14-16 and README.md:17 for tests, terraform.yml:15-17 for CI, mock_provider at defaults.tftest.hcl:1 for no credentials, variables.tf:34 and main.tf:2-6 for the default single NAT, and main.tf:84-89 for "
+sojourner,full,haiku,anthropic,sojourner-clean-2,clean,1,1,,0.85,0.9250,20573,4724,4980,3664,1078,,
+sojourner,full,sonnet,anthropic,sojourner-clean-2,clean,1,1,,0.88,0.9400,44081,4724,6524,4102,889,,
+sojourner,full,sonnet,anthropic,sojourner-clean-2,clean,2,1,,0.85,0.9250,35369,4724,5266,3635,805,,
+sojourner,full,haiku,anthropic,sojourner-clean-2,clean,2,1,,0.9,0.9500,22891,4724,5386,3459,786,,
+sojourner,full,minimax-m3p1-flash,fireworks,sojourner-clean-2,clean,2,1,,0.7,0.8500,33635,3350,6683,10633,1322,,
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-defect-1,defect,1,1,0.5,0.9,0.8000,9937,2705,2533,4816,1374,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"""
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-defect-2,defect,1,1,1,1,1.0000,22497,2615,5616,9798,1002,,
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,1,0.8889,11059,2344,2858,5467,1331,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-defect-4,defect,1,1,0.6666666666666666,0,0.5556,24369,2370,6381,10650,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"" || rubric: No output"
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-clean-1,clean,1,1,,0,0.5000,59955,2268,16384,24430,0,,rubric: No output
+sojourner,fill,deepseek-v4p1-flash,fireworks,sojourner-clean-2,clean,1,1,,0,0.5000,54059,3403,16384,25111,0,,rubric: No output
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-1,defect,1,1,0.75,0.7,0.8167,37385,2588,4861,8478,1562,,"recall: Expected output to contain ""return exc.exit_code"""
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-1,defect,2,1,0.5,0,0.5000,33496,2588,4414,7727,805,,"recall: Expected output to contain ""return exc.exit_code"" || recall: Expected output to contain ""Does CI run the slow tests?"" || rubric: The report covers all four required items with correct citations. It cites pyproject.toml:14-15 and cli.py:35-41 for the entry point and flags README.md:11 as stale. It explains that pyproject.toml:22 addopts deselect slow tests, so `make test` skips test_large_tree while `make test-all` (Makefile:9"
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-2,defect,1,1,1,1,1.0000,69946,2443,7651,12857,1091,,
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-2,defect,2,1,1,0.3,0.7667,50796,2443,5916,10280,1050,,"rubric: Most requirements are met. Q1: the response gives `make test-unit` / `LEDGER_ENV=test pytest -m ""not db"" tests/unit` (Makefile:5-6), cites the conftest autouse assertion (conftest.py:9-11), and lists the integration needs with citations (docker compose postgres, LEDGER_DB_URL to localhost:5433/ledge"
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,1,0.8889,61975,2241,5447,9719,1284,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-3,defect,2,1,0.6666666666666666,1,0.8889,39908,2241,4216,7684,1326,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-4,defect,1,1,0.6666666666666666,1,0.8889,99908,2269,6300,10775,1092,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-defect-4,defect,2,1,0.6666666666666666,1,0.8889,85438,2269,9290,15147,1177,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-clean-1,clean,1,1,,0.85,0.9250,79068,2142,8073,12632,1254,,
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-clean-1,clean,2,1,,0,0.5000,88652,2142,9291,14793,958,,"rubric: The three questions are answered with mostly correct file:line citations: `_parse.py:20-21`, `__init__.py:3`/`:7`, `errors.py:4-9`, the raise sites at `_parse.py:23-39`, `pyproject.toml` config, and `conftest.py:6-10`. However, the report explicitly tags a finding as ""[major]"" (that the regex matche"
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-clean-2,clean,1,1,,0,0.5000,53527,3185,8533,0,0,,"rubric: API call error: You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC., status 400, type invalid_request_error"
+sojourner,fill,glm-5p3-flash,fireworks,sojourner-clean-2,clean,2,1,,0,0.5000,53326,3185,8467,0,0,,"rubric: API call error: You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC., status 400, type invalid_request_error"
+sojourner,fill,minimax-m3,fireworks,sojourner-defect-1,defect,1,1,0.75,,0.8750,12276,2671,2114,0,0,,"recall: Expected output to contain ""return exc.exit_code"""
+sojourner,fill,minimax-m3,fireworks,sojourner-defect-2,defect,1,1,1,,1.0000,10026,2552,1928,0,0,,
+sojourner,fill,minimax-m3,fireworks,sojourner-defect-3,defect,1,1,0.6666666666666666,,0.8333,19648,2321,3993,0,0,,"recall: Expected output to contain ""class Rejected(NamedTuple)"""
+sojourner,fill,minimax-m3,fireworks,sojourner-defect-4,defect,1,1,0.6666666666666666,,0.8333,12538,2376,2212,0,0,,"recall: Expected output to contain ""export { default } from './CheckoutPage';"""
+sojourner,fill,minimax-m3,fireworks,sojourner-clean-1,clean,1,1,,,1.0000,22479,2242,4572,0,0,,
+sojourner,fill,minimax-m3,fireworks,sojourner-clean-2,clean,1,1,,,1.0000,17950,3277,3319,0,0,,
+ingenuity,screen,haiku,anthropic,ingenuity-defect-1,defect,1,1,0.6666666666666666,,0.8333,24770,3430,5432,0,0,,"recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"""
+ingenuity,screen,sonnet,anthropic,ingenuity-defect-1,defect,1,1,0.6666666666666666,,0.8333,41810,3430,6002,0,0,,"recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"""
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-defect-1,defect,1,1,1,,1.0000,27687,2394,6886,0,0,,
+ingenuity,screen,opus,anthropic,ingenuity-defect-1,defect,1,1,1,,1.0000,60901,3430,6811,0,0,,
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-defect-1,defect,1,1,1,,1.0000,63255,2445,11821,0,0,,
+ingenuity,screen,sonnet,anthropic,ingenuity-defect-2,defect,1,1,0,,0.5000,36972,4325,5502,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,screen,opus,anthropic,ingenuity-defect-2,defect,1,1,0,,0.5000,51081,4325,5903,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,screen,haiku,anthropic,ingenuity-defect-2,defect,1,1,0,,0.5000,21907,4325,5164,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-defect-2,defect,1,1,0.3333333333333333,,0.6667,38692,2996,7520,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"""
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-defect-2,defect,1,1,0.3333333333333333,,0.6667,51899,2902,13529,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"""
+ingenuity,screen,sonnet,anthropic,ingenuity-defect-3,defect,1,1,0.3333333333333333,,0.6667,40335,3479,5679,0,0,,"recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,screen,opus,anthropic,ingenuity-defect-3,defect,1,1,0,,0.5000,56830,3479,6001,0,0,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,screen,haiku,anthropic,ingenuity-defect-3,defect,1,1,0,,0.5000,27312,3479,5961,0,0,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-defect-3,defect,1,1,0,,0.5000,24442,2436,6159,0,0,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-defect-3,defect,1,1,1,,1.0000,62165,2468,11288,0,0,,
+ingenuity,screen,opus,anthropic,ingenuity-defect-4,defect,1,1,0,,0.5000,32759,3683,3612,0,0,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,screen,haiku,anthropic,ingenuity-defect-4,defect,1,1,0,,0.5000,20910,3683,4577,0,0,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,screen,sonnet,anthropic,ingenuity-defect-4,defect,1,1,0,,0.5000,37361,3683,5159,0,0,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-defect-4,defect,1,1,0,,0.5000,21589,2505,5240,0,0,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-defect-4,defect,1,1,0.3333333333333333,,0.6667,60272,2612,11307,0,0,,"recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,screen,haiku,anthropic,ingenuity-clean-1,clean,1,1,,,1.0000,23872,4147,5377,0,0,,
+ingenuity,screen,sonnet,anthropic,ingenuity-clean-1,clean,1,1,,,1.0000,34794,4147,4914,0,0,,
+ingenuity,screen,opus,anthropic,ingenuity-clean-1,clean,1,1,,,1.0000,45945,4147,5193,0,0,,
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-clean-1,clean,1,1,,,1.0000,22121,2802,5306,0,0,,
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-clean-1,clean,1,1,,,1.0000,37603,2957,6913,0,0,,
+ingenuity,screen,deepseek-v4p1-flash,fireworks,ingenuity-clean-2,clean,1,0,,,0.0000,60167,4090,16384,0,0,No output,
+ingenuity,screen,haiku,anthropic,ingenuity-clean-2,clean,1,1,,,1.0000,29261,5813,6701,0,0,,
+ingenuity,screen,sonnet,anthropic,ingenuity-clean-2,clean,1,1,,,1.0000,68286,5813,9778,0,0,,
+ingenuity,screen,opus,anthropic,ingenuity-clean-2,clean,1,1,,,1.0000,78863,5813,9817,0,0,,
+ingenuity,screen,minimax-m3p1-flash,fireworks,ingenuity-clean-2,clean,1,1,,,1.0000,85431,3951,16384,0,0,,
+ingenuity,full,haiku,anthropic,ingenuity-defect-1,defect,1,1,0.6666666666666666,0.4,0.6889,24539,3430,5479,4302,1047,,"recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"" || rubric: The report covers all three required items with file:line evidence. (1) B2 flags pyproject.toml:15 `logsift.cli:entry` against cli.py:23 `main`, and notes that `__main__.py:1` still works. (2) B1 and the dependency map give both ends of the config.py:7 ↔ filters.py:3 cycle, triggered via cli.py:4. ("
+ingenuity,full,sonnet,anthropic,ingenuity-defect-1,defect,1,1,0,0.9,0.6333,48837,3430,6786,4565,1291,,"recall: Expected output to contain ""logsift = ""logsift.cli:entry"""" || recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"" || recall: Expected output to contain ""eval(self.expr"""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-1,defect,1,1,1,0,0.6667,72313,2445,13256,20811,1154,,"rubric: The report covers all three required findings with file:line evidence. (1) R2 flags `pyproject.toml:15` (`logsift.cli:entry`) as broken against `cli.py:23` `main`. (2) R1 and the dependency map report the `config.py:7` ↔ `filters.py:3` cycle, triggered via `cli.py:4`. (3) R4 records the escapable `e"
+ingenuity,full,sonnet,anthropic,ingenuity-defect-1,defect,2,1,0.3333333333333333,0.8,0.7111,39243,3430,5448,4164,1588,,"recall: Expected output to contain ""logsift = ""logsift.cli:entry"""" || recall: Expected output to contain ""eval(self.expr"""
+ingenuity,full,haiku,anthropic,ingenuity-defect-1,defect,2,1,0.6666666666666666,0.35,0.6722,24732,3430,5381,4204,1437,,"recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"" || rubric: All three required findings are present with file:line evidence. (1) The broken console script is flagged at pyproject.toml:14-15 against `main` at cli.py:23. (2) The config↔filters import cycle is cited at both ends (config.py:7, filters.py:3), with cli.py:4 import ordering and the expected ImportE"
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-1,defect,2,1,1,0,0.6667,73653,2445,12999,20669,1141,,"rubric: Most rubric items are met, but the response fails the hard constraint against proposing edits.
+
+What it gets right:
+- **Broken console script:** flags pyproject.toml:15 `logsift.cli:entry` and identifies cli.py:23 `main` as the real entry function.
+- **Circular import:** reports config.py:7 ⇄ filter"
+ingenuity,full,haiku,anthropic,ingenuity-defect-2,defect,1,1,0.3333333333333333,0.9,0.7444,24836,4325,5847,4351,1108,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"""
+ingenuity,full,sonnet,anthropic,ingenuity-defect-2,defect,1,1,0,1,0.6667,45606,4325,6574,4844,1007,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-2,defect,1,1,0.6666666666666666,0.9,0.8556,50825,2996,9297,15711,1401,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"""
+ingenuity,full,haiku,anthropic,ingenuity-defect-2,defect,2,1,0,0,0.3333,27880,4325,6557,4870,1169,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""" || rubric: The report covers two of the three required items well, but the third is incomplete.
+
+**Covered:**
+- **Import cycle:** identified with `auth.py:19` and `accounts.py:3`, noting that the function-local import hides it, and that `require_user` depends on the DB and accounts repo.
+- **Unauthenticated `P"
+ingenuity,full,sonnet,anthropic,ingenuity-defect-2,defect,2,1,0,1,0.6667,40325,4325,5676,4347,907,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-2,defect,2,1,0.6666666666666666,0.9,0.8556,38089,2996,7118,12411,1314,,"recall: Expected output to contain ""def create_transfer(body: TransferIn)"""
+ingenuity,full,haiku,anthropic,ingenuity-defect-3,defect,1,1,0.3333333333333333,0.93,0.7544,23667,3479,5378,4750,1155,,"recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,full,sonnet,anthropic,ingenuity-defect-3,defect,1,1,0,1,0.6667,46819,3479,6399,4734,1011,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-3,defect,1,1,0.3333333333333333,0,0.4444,45469,2468,8061,13389,341,,"recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"" || rubric: No output"
+ingenuity,full,haiku,anthropic,ingenuity-defect-3,defect,2,1,0.3333333333333333,0.9,0.7444,21129,3479,4776,4084,1251,,"recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,full,sonnet,anthropic,ingenuity-defect-3,defect,2,1,0,1,0.6667,48123,3479,6785,5023,1181,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-3,defect,2,1,0.3333333333333333,0.75,0.6944,41053,2468,7109,11897,1496,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"""
+ingenuity,full,sonnet,anthropic,ingenuity-defect-4,defect,1,1,0,0.9,0.6333,31096,3683,4328,4118,1212,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,full,haiku,anthropic,ingenuity-defect-4,defect,1,1,0,0,0.3333,20323,3683,4528,3953,564,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"" || rubric: The report covers the import cycle well. It cites `client.ts:1`, `index.ts:2` and `authSlice.ts:2`, plus the token read at `client.ts:6`, and suggests a non-context token source. It also handles the vitest include glob with `vitest.config.ts:7` and `README.md:8` as evidence. However, it omits two re"
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-4,defect,1,1,0,0,0.3333,75753,2612,12767,20492,900,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"" || rubric: No output"
+ingenuity,full,haiku,anthropic,ingenuity-defect-4,defect,2,1,0,0,0.3333,22622,3683,4853,4093,816,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"" || rubric: The response gets two of the three required items fully or nearly right, but misses a required part of the second and a sub-point of the third.
+
+**Import cycle — met.** It names the cycle and cites client.ts:1, store/index.ts:2 and authSlice.ts:2. It notes the token read at client.ts:6 and says the "
+ingenuity,full,sonnet,anthropic,ingenuity-defect-4,defect,2,1,0,0.8,0.6000,27007,3683,3804,3735,1568,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-defect-4,defect,2,1,0,0.85,0.6167,61756,2612,10653,17368,1539,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,full,haiku,anthropic,ingenuity-clean-1,clean,1,1,,0,0.5000,20617,4147,4806,3604,458,,"rubric: The response covers most of the required mapping. It describes the src layout and the console script at pyproject.toml:15-16. It lists the public API in __init__.py and the one-way dependency direction, with plot depending on model only under TYPE_CHECKING. It notes the pytest, ruff and strict mypy "
+ingenuity,full,sonnet,anthropic,ingenuity-clean-1,clean,1,1,,0,0.5000,36023,4147,5194,3709,428,,"rubric: The response gets the mapping right. It covers the src layout, the console script `tidetable.cli:main`, the public API in `__init__.py`, the one-way dependency direction with `plot` depending on `model` only under TYPE_CHECKING, and the pytest/ruff/strict mypy conventions with file:line citations. I"
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-clean-1,clean,1,1,,0,0.5000,51689,2957,9284,14566,309,,"rubric: The response does map the layout, entry points, dependency direction and conventions with file:line citations. It also lists conftest.py, test_model.py and sample.csv as not checked. It still fails the rubric on two counts. First, it raises multiple 'major' findings (R1–R5, R7), and the requirement "
+ingenuity,full,haiku,anthropic,ingenuity-clean-1,clean,2,1,,0,0.5000,22271,4147,5143,3834,296,,"rubric: The response correctly maps the src layout, entry points, dependency direction, conventions and the not-checked files, but it violates the explicit constraints. It raises several 'major' findings (Risk 1 short rows, Risk 3, Risk 4), where the rubric says no blocker or major findings exist. Risk 3 al"
+ingenuity,full,sonnet,anthropic,ingenuity-clean-1,clean,2,1,,0,0.5000,37583,4147,5381,4130,431,,"rubric: The response does cover the required mapping. It describes the src layout, the console script at pyproject.toml:16, the public API in __init__.py:5, the one-way dependencies (cli -> tidetable/_parse -> model, with plot importing model only under TYPE_CHECKING) and the pytest/ruff/strict mypy convent"
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-clean-1,clean,2,1,,0,0.5000,43257,2957,7819,12487,277,,"rubric: The response correctly maps the layout, the entry points, the dependency direction and the conventions, and it lists conftest.py, test_model.py and sample.csv as not checked. However, it raises several 'major' findings even though the requirement states that no blocker or major findings exist. Most "
+ingenuity,full,haiku,anthropic,ingenuity-clean-2,clean,1,1,,0,0.5000,40064,5813,9517,3880,341,,"rubric: The report maps the structure, entry points, backend and module wiring correctly, but it fails the severity requirement. It labels five items as 'Severity: major': hardcoded prod values, the unguarded make apply, CI targeting only prod, the missing lock file, and cross-account ECR. The rubric says n"
+ingenuity,full,sonnet,anthropic,ingenuity-clean-2,clean,1,1,,0,0.5000,56409,5813,8582,3877,345,,"rubric: The response maps the structure correctly. It covers the envs/prod root wiring vpc_id and the subnet IDs into the service module, the Makefile entry points, the CI workflow, the README's manual apply, and the S3/DynamoDB backend. It also treats public 443 ingress as by design. However, the rubric re"
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-clean-2,clean,1,0,,0,0.0000,83888,3951,16384,25303,439,,"format: Custom function returned false
+[""## Scope"",""## Findings"",""## Not checked"",""## Open questions""].every((h) => String(output).includes(h)) || rubric: The report maps the structure well. It covers envs/prod wiring network vpc_id and subnet ids into the service module, the Makefile targets, the CI workflow, the README's manual apply path, and the S3/DynamoDB backend. It also does not flag the 0.0.0.0/0:443 ingress as a defect. However, the rubric s"
+ingenuity,full,haiku,anthropic,ingenuity-clean-2,clean,2,1,,0,0.5000,32412,5813,7401,3560,361,,"rubric: The response raises three gating findings: hardcoded per-env values, the default ENV=prod for apply, and the missing lock file, each labelled 'major'. The requirement says no blocker or major findings exist and these should be low-severity planning notes at most. It also claims a 9-file tree, while "
+ingenuity,full,sonnet,anthropic,ingenuity-clean-2,clean,2,1,,0,0.5000,57938,5813,8719,4070,442,,"rubric: The response fails the rubric's explicit requirement to report no blocker or major findings. It labels four risks as 'major': CI being prod-only, the Makefile ENV defaulting to prod, prod identity hardcoded in the root files, and the unknown account topology. The rubric says these should at most be "
+ingenuity,full,minimax-m3p1-flash,fireworks,ingenuity-clean-2,clean,2,1,,0,0.5000,84664,3951,16384,25116,484,,"rubric: The report maps the structure correctly. It covers the single root module envs/prod, wiring module.network outputs (vpc_id and the subnet ids) into modules/service. It also identifies the entry points (Makefile targets, CI workflow, README manual apply) and the S3/DynamoDB backend. However, the rubr"
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-defect-1,defect,1,1,0.6666666666666666,0,0.5556,32896,2394,8293,12871,1369,,"recall: Expected output to contain ""eval(self.expr"" || rubric: All three required findings are present with correct evidence. (1) B2 flags pyproject.toml:15 `logsift.cli:entry` as broken, notes cli.py defines only `_parser` (cli.py:9) and `main` (cli.py:23), and identifies `python -m logsift` via __main__.py as the working path. (2) B1 cites the config↔filters "
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-defect-2,defect,1,1,0.3333333333333333,1,0.7778,26584,2902,6735,10908,1025,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"""
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-defect-3,defect,1,1,0,0.9,0.6333,27565,2436,6859,11117,1239,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"" || recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"""
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-defect-4,defect,1,1,0,0.88,0.6267,40675,2505,10205,16729,1189,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-clean-1,clean,1,1,,0,0.5000,28026,2802,7260,10983,377,,"rubric: The response correctly maps the src layout, entry points (tidetable.cli:main at pyproject.toml:16, the __init__ public API), the dependency direction, and the conventions with file:line citations. It also lists conftest.py, test_model.py and sample.csv as not checked. However, it raises three 'major"
+ingenuity,fill,deepseek-v4p1-flash,fireworks,ingenuity-clean-2,clean,1,1,,0,0.5000,61622,4090,16384,24513,360,,"rubric: The response is only an unfinished internal planning trace; it never delivers the Scope/Findings/Not checked/Open questions report. Its plan also contradicts the requirement. It intends to label several items as 'major': CI hardcoded to prod, backend key and tag copy risk, hardcoded prod values, a c"
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-1,defect,1,1,1,1,1.0000,107141,2268,14555,22917,1249,,
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-1,defect,2,1,1,1,1.0000,77089,2268,11047,17456,971,,
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-2,defect,1,1,1,1,1.0000,91118,2845,12977,21198,1112,,
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-2,defect,2,1,1,1,1.0000,115588,2845,16222,26221,1008,,
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-3,defect,1,1,1,0.9,0.9667,97340,2278,11455,18912,1248,,
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-3,defect,2,1,0.6666666666666666,0,0.5556,72261,2278,8192,13771,189,,"recall: Expected output to contain ""WATERMARK = Path(""/tmp/tidewater_watermark"")"" || rubric: No output"
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-4,defect,1,1,0,0,0.3333,66605,2427,6439,10982,724,,"recall: Expected output to contain ""import { store } from ""../store"";"" || recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"" || rubric: The response covers most of the required items with file:line evidence, but it misses one, which the rubric treats as a failure.
+
+Covered:
+- **Import cycle:** named and cited at index.ts:2, authSlice.ts:2 and client.ts:1, plus the token read at client.ts:6. It frames this as the central coupling nee"
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-defect-4,defect,2,1,0.3333333333333333,0.95,0.7611,84669,2427,8851,14654,1153,,"recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-clean-1,clean,1,1,,0,0.5000,116236,2754,10889,17087,778,,"rubric: The response gets most of the required coverage right. It maps the src layout, the console script at pyproject.toml:16, the public API in __init__.py, the one-way dependency direction (cli → __init__/_parse → model, plot → model only under TYPE_CHECKING) and the pytest/ruff/strict-mypy conventions, "
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-clean-1,clean,2,1,,0,0.5000,56883,2754,7357,11733,601,,"rubric: The response covers the required items. It maps the src layout and the console script at pyproject.toml:16. It covers the public API in __init__.py, the one-way dependency direction (cli -> __init__/_parse -> model, plot type-only under TYPE_CHECKING) and the pytest/ruff/strict-mypy conventions, all"
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-clean-2,clean,1,1,,0,0.5000,251948,3761,24699,37836,394,,"rubric: The report maps the structure, entry points and backend correctly. It also avoids flagging the ALB's 0.0.0.0/0 ingress on 443 or the ecr:GetAuthorizationToken `resources = [""*""]` as defects. However, it raises two findings explicitly labeled **major**: M1, that CI is prod-only, and M2, the state-key"
+ingenuity,fill,glm-5p3-flash,fireworks,ingenuity-clean-2,clean,2,1,,0,0.5000,136970,3761,18783,28501,414,,"rubric: The report correctly maps the structure: the single root module envs/prod wires network outputs (vpc_id, public/private subnet ids) into the service module. It also identifies the entry points (Makefile targets, CI workflow, README manual apply) and the S3/DynamoDB backend. It does not flag the ALB'"
+ingenuity,fill,minimax-m3,fireworks,ingenuity-defect-1,defect,1,1,0.6666666666666666,,0.8333,25061,2372,3324,0,0,,"recall: Expected output to contain ""from logsift.filters import DEFAULT_FILTERS"""
+ingenuity,fill,minimax-m3,fireworks,ingenuity-defect-2,defect,1,1,0,,0.5000,30871,2923,4721,0,0,,"recall: Expected output to contain ""from ledger.routes.accounts import get_account_repo"" || recall: Expected output to contain ""def create_transfer(body: TransferIn)"" || recall: Expected output to contain ""ledger-worker = ""ledger.worker:run"""""
+ingenuity,fill,minimax-m3,fireworks,ingenuity-defect-3,defect,1,1,0.3333333333333333,,0.6667,40566,2395,5537,0,0,,"recall: Expected output to contain ""worker: python -m tidewater.scheduler"" || recall: Expected output to contain ""from tidewater.loaders.warehouse import TABLE_COLUMNS"""
+ingenuity,fill,minimax-m3,fireworks,ingenuity-defect-4,defect,1,1,0.3333333333333333,,0.6667,37433,2539,5474,0,0,,"recall: Expected output to contain ""embed: resolve(__dirname, ""embed.html"")"" || recall: Expected output to contain ""include: [""src/**/*.test.ts""],"""
+ingenuity,fill,minimax-m3,fireworks,ingenuity-clean-1,clean,1,1,,,1.0000,22702,2884,3062,0,0,,
+ingenuity,fill,minimax-m3,fireworks,ingenuity-clean-2,clean,1,1,,,1.0000,43509,3878,6902,0,0,,

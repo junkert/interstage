@@ -1,0 +1,39 @@
+{
+  "agent": "inspector",
+  "target": "haiku",
+  "baseline": "opus",
+  "accepted": false,
+  "reason": "the dev gain did not hold on the holdout split",
+  "rounds": [
+    {
+      "round": 0,
+      "devQuality": 0.6902777777777778,
+      "kept": true,
+      "note": "original prompt"
+    },
+    {
+      "round": 1,
+      "devQuality": 0.6902777777777778,
+      "kept": false,
+      "note": "no acceptable revision after two attempts; last rejection: section list or order changed: expected Role | Inputs | Method | Output | Definition of done | Operating rules"
+    },
+    {
+      "round": 2,
+      "devQuality": 0.724074074074074,
+      "kept": true,
+      "note": "improved on dev"
+    },
+    {
+      "round": 3,
+      "devQuality": 0.724074074074074,
+      "kept": false,
+      "note": "no acceptable revision after two attempts; last rejection: section list or order changed: expected Role | Inputs | Method | Output | Definition of done | Operating rules"
+    }
+  ],
+  "holdout": {
+    "targetBefore": 0.6231481481481481,
+    "targetAfter": 0.612037037037037,
+    "baselineBefore": 0.7731481481481483,
+    "baselineAfter": 0.8138888888888888
+  }
+}

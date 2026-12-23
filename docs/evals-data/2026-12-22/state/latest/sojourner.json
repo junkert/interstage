@@ -1,0 +1,114 @@
+{
+  "agent": "sojourner",
+  "role": "scout",
+  "baseline": "haiku",
+  "fixturesReviewed": false,
+  "caseCount": 6,
+  "repeat": 2,
+  "screen": [
+    {
+      "model": "opus",
+      "n": 6,
+      "quality": 0.875,
+      "format": 1,
+      "recall": 0.625,
+      "errorRate": 0,
+      "p50LatencyMs": 30213,
+      "costPerCall": 0.086662,
+      "meanOutTok": 3585.6666666666665
+    },
+    {
+      "model": "sonnet",
+      "n": 6,
+      "quality": 0.9027777777777777,
+      "format": 1,
+      "recall": 0.7083333333333333,
+      "errorRate": 0,
+      "p50LatencyMs": 22566.5,
+      "costPerCall": 0.041832666666666664,
+      "meanOutTok": 3435.8333333333335
+    },
+    {
+      "model": "haiku",
+      "n": 6,
+      "quality": 0.9027777777777777,
+      "format": 1,
+      "recall": 0.7083333333333333,
+      "errorRate": 0,
+      "p50LatencyMs": 16873.5,
+      "costPerCall": 0.0023063000000000003,
+      "meanOutTok": 3865.1666666666665
+    },
+    {
+      "model": "deepseek-v4p1-flash",
+      "n": 6,
+      "quality": 0.7291666666666666,
+      "format": 0.8333333333333334,
+      "recall": 0.6874999999999999,
+      "errorRate": 0.16666666666666666,
+      "p50LatencyMs": 33080.5,
+      "costPerCall": 0.01125225,
+      "meanOutTok": 8722.5
+    },
+    {
+      "model": "minimax-m3p1-flash",
+      "n": 6,
+      "quality": 0.9513888888888888,
+      "format": 1,
+      "recall": 0.8541666666666666,
+      "errorRate": 0,
+      "p50LatencyMs": 25030,
+      "costPerCall": 0.003398825,
+      "meanOutTok": 5003.166666666667
+    }
+  ],
+  "full": [
+    {
+      "model": "sonnet",
+      "n": 12,
+      "quality": 0.8428240740740741,
+      "format": 1,
+      "recall": 0.7083333333333334,
+      "rubric": 0.7800000000000001,
+      "errorRate": 0,
+      "p50LatencyMs": 23007,
+      "costPerCall": 0.043413500000000015,
+      "meanOutTok": 3593.9166666666665
+    },
+    {
+      "model": "haiku",
+      "n": 12,
+      "quality": 0.8712962962962963,
+      "format": 1,
+      "recall": 0.7083333333333334,
+      "rubric": 0.8291666666666666,
+      "errorRate": 0,
+      "p50LatencyMs": 15436,
+      "costPerCall": 0.0022559666666666666,
+      "meanOutTok": 3764.5
+    },
+    {
+      "model": "minimax-m3p1-flash",
+      "n": 12,
+      "quality": 0.7412037037037037,
+      "format": 1,
+      "recall": 0.8541666666666667,
+      "rubric": 0.44583333333333336,
+      "errorRate": 0,
+      "p50LatencyMs": 26264,
+      "costPerCall": 0.003481574999999999,
+      "meanOutTok": 5141.083333333333
+    }
+  ],
+  "choice": {
+    "model": "haiku",
+    "eligible": [
+      "sonnet",
+      "haiku"
+    ],
+    "reason": "no other model was eligible and better on speed; baseline quality 0.87, p50 15.4s"
+  },
+  "prefer": "speed",
+  "graderIsCandidate": [],
+  "spendUsd": 3.0141847499999894
+}

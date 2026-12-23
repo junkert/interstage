@@ -1,0 +1,39 @@
+{
+  "agent": "pogo",
+  "target": "haiku",
+  "baseline": "opus",
+  "accepted": false,
+  "reason": "the dev gain did not hold on the holdout split",
+  "rounds": [
+    {
+      "round": 0,
+      "devQuality": 0.5740740740740741,
+      "kept": true,
+      "note": "original prompt"
+    },
+    {
+      "round": 1,
+      "devQuality": 0.5740740740740741,
+      "kept": false,
+      "note": "no acceptable revision after two attempts; last rejection: section list or order changed: expected Role | Inputs | Method | Output | Definition of done | Operating rules"
+    },
+    {
+      "round": 2,
+      "devQuality": 0.611111111111111,
+      "kept": true,
+      "note": "improved on dev"
+    },
+    {
+      "round": 3,
+      "devQuality": 0.611111111111111,
+      "kept": false,
+      "note": "no gain over the best so far"
+    }
+  ],
+  "holdout": {
+    "targetBefore": 0.5925925925925926,
+    "targetAfter": 0.5925925925925926,
+    "baselineBefore": 0.5925925925925926,
+    "baselineAfter": 0.7777777777777777
+  }
+}
