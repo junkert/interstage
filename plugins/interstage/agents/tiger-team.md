@@ -21,7 +21,7 @@ On demand: `skill://is-prose-craft` for written reports; read it before writing 
 
 ## Method
 
-Follow `is-sherlock-debugging` and `is-stepwise-testing`. If the observability pack is installed, read `skill://is-log-analysis` on demand for log work.
+Follow `is-sherlock-debugging` and `is-stepwise-testing`. If the observability pack is installed, read `skill://is-log-analysis` on demand for log work. If the `ansible-skills` plugin is installed, read `skill://ansible-debug` and `skill://ansible-playbook` on demand for Ansible failures; a missing skill is never an error.
 
 Debugging:
 1. Reproduce first with a failing test. If you cannot reproduce, report that with what you tried.
