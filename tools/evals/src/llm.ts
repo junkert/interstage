@@ -27,7 +27,9 @@ function retryAfterMs(res: Response): number | undefined {
 
 async function post(url: string, headers: Record<string, string>, body: unknown): Promise<Dict> {
   const started = Date.now();
-  let lastError = "";
+  // Assigned on both paths that reach the throw below (a non-ok response, or a thrown fetch), so it needs no
+  // placeholder value.
+  let lastError: string;
   for (let attempt = 0; ; attempt++) {
     let delay = Math.min(5000 * 2 ** attempt, MAX_DELAY_MS);
     let transient = true;

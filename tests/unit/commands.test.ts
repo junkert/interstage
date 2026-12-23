@@ -3,11 +3,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ROLE_TIERS, doctorReport, gitignoreHasEntry, runAbort, runInit, runResume, runStatus, type CommandEnv } from "../../plugins/interstage/extension/commands";
 import { loadMission, saveItem, saveMission } from "../../plugins/interstage/extension/state";
-import { clock, usageLine, fakeUi, git, item, mission, realExec, sandbox, tempDir, tempRepo, type Sandbox } from "./support";
+import { usageLine, fakeUi, git, item, mission, realExec, sandbox, tempDir, tempRepo, type FakeUi, type Sandbox } from "./support";
 
-type Ui = ReturnType<typeof fakeUi>;
-
-function envFor(sb: Sandbox, ui: Ui, overrides: Partial<CommandEnv> = {}): CommandEnv & { roles: Record<string, string> } {
+function envFor(sb: Sandbox, ui: FakeUi, overrides: Partial<CommandEnv> = {}): CommandEnv & { roles: Record<string, string> } {
   const roles: Record<string, string> = {};
   return {
     ui,

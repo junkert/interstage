@@ -54,11 +54,45 @@ for (const a of agents) {
 }
 writeFileSync(join(out, "percase.md"), perCase);
 
+/** One model's row in a `latest/<agent>.json` profile, as the snapshot writes it. */
+interface ProfileRow {
+  model: string;
+  n: number;
+  quality: number;
+  format: number;
+  recall?: number | null;
+  rubric?: number | null;
+  errorRate: number;
+  p50LatencyMs: number;
+  costPerCall: number;
+  meanOutTok: number;
+}
+
+/** One case in `config/cases/<agent>.json`. */
+interface FixtureCase {
+  id: string;
+  kind: string;
+  split: string;
+  must: { locator: string }[];
+  input: string;
+}
+
+/** One line of `responses.jsonl.gz`. */
+interface AnswerRecord {
+  run: string;
+  agent: string;
+  stage: string;
+  model: string;
+  failureReason?: number | null;
+  error?: string | null;
+  output: string;
+}
+
 // ---- screen vs full per agent from latest/*.json
 let sf = "";
 for (const f of readdirSync(join(snap, "state/latest")).sort()) {
   const r = JSON.parse(readFileSync(join(snap, "state/latest", f), "utf8"));
-  const line = (s: any) => [s.model, s.n, f2(s.quality), f2(s.format), s.recall == null ? "-" : f2(s.recall), s.rubric == null ? "-" : f2(s.rubric), `${Math.round(s.errorRate * 100)}%`, (s.p50LatencyMs / 1000).toFixed(1), `$${s.costPerCall.toFixed(4)}`, Math.round(s.meanOutTok)];
+  const line = (s: ProfileRow) => [s.model, s.n, f2(s.quality), f2(s.format), s.recall == null ? "-" : f2(s.recall), s.rubric == null ? "-" : f2(s.rubric), `${Math.round(s.errorRate * 100)}%`, (s.p50LatencyMs / 1000).toFixed(1), `$${s.costPerCall.toFixed(4)}`, Math.round(s.meanOutTok)];
   const h = ["model", "calls", "quality", "format", "recall", "rubric", "errors", "p50 s", "$/call", "mean out tok"];
   const frag = `- Choice reason: ${r.choice.reason}\n- Eligible: ${r.choice.eligible.join(", ")}\n\nScreen stage (6 cases, 1 repeat, no grader):\n\n${table(h, r.screen.map(line))}\n\nFull stage (6 cases, 2 repeats, opus rubric):\n\n${table(h, r.full.map(line))}\n`;
   writeFileSync(join(out, `sf-${r.agent}.md`), frag);
@@ -70,7 +104,7 @@ writeFileSync(join(out, "screenfull.md"), sf);
 let fx = "";
 for (const a of agents) {
   const c = JSON.parse(readFileSync(join(snap, "config/cases", `${a}.json`), "utf8"));
-  const fxa = `${table(["case", "kind", "split", "must items", "input chars", "first locator"], c.cases.map((k: any) => [k.id, k.kind, k.split, k.must.length, k.input.length, k.must[0] ? "`" + k.must[0].locator.replaceAll("|", "\\|").slice(0, 70) + "`" : "-"]))}\n`;
+  const fxa = `${table(["case", "kind", "split", "must items", "input chars", "first locator"], c.cases.map((k: FixtureCase) => [k.id, k.kind, k.split, k.must.length, k.input.length, k.must[0] ? "`" + k.must[0].locator.replaceAll("|", "\\|").slice(0, 70) + "`" : "-"]))}\n`;
   writeFileSync(join(out, `fx-${a}.md`), fxa);
   fx += `\n#### ${a}\n\n${fxa}`;
 }
@@ -78,8 +112,8 @@ writeFileSync(join(out, "fixtures.md"), fx);
 
 // ---- run log from responses
 const recs = gunzipSync(readFileSync(join(snap, "responses.jsonl.gz"))).toString().trim().split("\n").map((l) => JSON.parse(l));
-const key = (r: any) => `${r.run}|${r.agent}|${r.stage.split("/")[0]}`;
-const groups = new Map<string, any[]>();
+const key = (r: AnswerRecord) => `${r.run}|${r.agent}|${r.stage.split("/")[0]}`;
+const groups = new Map<string, AnswerRecord[]>();
 for (const r of recs) groups.set(key(r), [...(groups.get(key(r)) ?? []), r]);
 const local = (utcDir: string) => {
   const m = /(\d{4})-(\d{2})-(\d{2})T(\d{2})-(\d{2})-(\d{2})/.exec(utcDir);

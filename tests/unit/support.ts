@@ -127,8 +127,16 @@ export function granted(gate: Approval["gate"], ref: string): Approval {
 export const BLOCKER = { severity: "blocker" as const, title: "wrong result", evidence: "src/a.ts:10 returns null" };
 export const MINOR = { severity: "minor" as const, title: "naming", evidence: "src/a.ts:3" };
 
-/** Fake of the `ctx.ui` surface used by the runtime. */
-export function fakeUi(answers: { confirm?: boolean | boolean[]; select?: (string | undefined)[] } = {}) {
+/** Fake of the `ctx.ui` surface used by the runtime: what `fakeUi` hands back. */
+export interface FakeUi {
+  notes: { message: string; type: string | undefined }[];
+  confirms: { title: string; message: string }[];
+  notify(message: string, type?: "info" | "warning" | "error"): void;
+  confirm(title: string, message: string): Promise<boolean>;
+  select(title: string, options: string[]): Promise<string | undefined>;
+}
+
+export function fakeUi(answers: { confirm?: boolean | boolean[]; select?: (string | undefined)[] } = {}): FakeUi {
   const notes: { message: string; type: string | undefined }[] = [];
   const confirms: { title: string; message: string }[] = [];
   const confirmAnswers = Array.isArray(answers.confirm) ? [...answers.confirm] : undefined;

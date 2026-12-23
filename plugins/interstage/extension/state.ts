@@ -575,7 +575,7 @@ async function assertRealInside(missionDir: string, target: string): Promise<voi
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
       // realpath fails on a dangling symlink too, and writing through it would create the target outside.
-      if (await lstat(ancestor).then(() => true, () => false)) throw new Error("Invalid artifact path: it goes through a dangling symlink.");
+      if (await lstat(ancestor).then(() => true, () => false)) throw new Error("Invalid artifact path: it goes through a dangling symlink.", { cause: error });
       const parent = dirname(ancestor);
       if (parent === ancestor) throw error;
       ancestor = parent;

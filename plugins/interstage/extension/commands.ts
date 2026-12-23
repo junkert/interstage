@@ -368,12 +368,7 @@ export async function doctorReport(c: DoctorEnv): Promise<string> {
   if (gh === undefined) {
     lines.push("gh: missing (optional; needed for pull requests; see https://cli.github.com)");
   } else {
-    let authed = false;
-    try {
-      authed = (await c.exec("gh", ["auth", "status"], { cwd: c.cwd })).code === 0;
-    } catch {
-      authed = false;
-    }
+    const authed = await c.exec("gh", ["auth", "status"], { cwd: c.cwd }).then((r) => r.code === 0, () => false);
     lines.push(`gh: ${gh}; ${authed ? "authenticated" : "NOT authenticated (run gh auth login)"}`);
   }
 

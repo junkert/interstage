@@ -2,7 +2,6 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const snap = "docs/evals-data/2026-12-18", out = "/tmp/book-parts";
 function parse(t: string): string[][] { const rows: string[][] = []; let row: string[] = [], c = "", q = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"' && t[i+1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === ",") { row.push(c); c = ""; } else if (ch === "\n") { row.push(c); rows.push(row); row = []; c = ""; } else c += ch; } return rows.filter(r => r.length > 1); }
 const [h, ...d] = parse(readFileSync(`${snap}/profiles.csv`, "utf8"));
-const ix = (n: string) => h!.indexOf(n);
 type P = Record<string, string>;
 const ps: P[] = d.map(r => Object.fromEntries(h!.map((k, i) => [k, r[i] ?? ""])));
 const agents = ["pogo","kessler","inspector","golden-record","sojourner","ingenuity"];
@@ -25,7 +24,7 @@ writeFileSync(`${out}/pv-outtok.md`, pivot("outtok", p => Number(p.mean_out_tok)
 writeFileSync(`${out}/pv-spread.md`, pivot("spread", p => f2(p.spread)));
 // screen vs full swing table from latest files
 const sw: string[] = [];
-for (const a of agents) { const r = JSON.parse(readFileSync(`${snap}/state/latest/${a}.json`, "utf8")); for (const f of r.full) { const s = r.screen.find((x: any) => x.model === f.model); if (s) sw.push(`| ${a} | ${f.model} | ${s.quality.toFixed(2)} | ${f.quality.toFixed(2)} | ${(f.quality - s.quality >= 0 ? "+" : "") + (f.quality - s.quality).toFixed(2)} |`); } }
+for (const a of agents) { const r = JSON.parse(readFileSync(`${snap}/state/latest/${a}.json`, "utf8")); for (const f of r.full) { const s = r.screen.find((x: { model: string; quality: number }) => x.model === f.model); if (s) sw.push(`| ${a} | ${f.model} | ${s.quality.toFixed(2)} | ${f.quality.toFixed(2)} | ${(f.quality - s.quality >= 0 ? "+" : "") + (f.quality - s.quality).toFixed(2)} |`); } }
 writeFileSync(`${out}/pv-swing.md`, ["| agent | model | screen | full | change |", "|---|---|---|---|---|", ...sw].join("\n") + "\n");
 // cheapest-eligible per agent
 const ce: string[] = [];
