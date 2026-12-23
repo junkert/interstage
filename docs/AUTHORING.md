@@ -6,7 +6,7 @@ Run the validator before every commit:
 
 ```bash
 bun run validate                 # every plugin in the marketplace, plus repo-level checks
-bun run check                    # validate, typecheck, test, shellcheck
+bun run check                    # validate, typecheck, test, lint, shellcheck
 bun run tools/validate/src/cli.ts . --plugin plugins/<plugin>    # one plugin
 ```
 
@@ -153,4 +153,4 @@ A generated file is a starting point: write the content, run the BUILD, BREAK, R
 
 ## Tests and checks
 
-`bun run check` runs the Nx `validate`, `typecheck` and `test` targets across the workspace, then `tools/shellcheck.sh`. CI runs the same on Linux and macOS and never calls a model.
+`bun run check` runs the Nx `validate`, `typecheck` and `test` targets across the workspace, then `bun run lint` and `tools/shellcheck.sh`. CI runs the same on Linux and macOS and never calls a model.

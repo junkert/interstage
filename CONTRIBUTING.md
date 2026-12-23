@@ -13,9 +13,10 @@ bun install
 ## Checks
 
 ```bash
-bun run check         # validate + typecheck + test, then shellcheck
+bun run check         # validate + typecheck + test, then lint and shellcheck
 bunx nx run-many -t validate typecheck test
 bunx nx affected -t validate typecheck test   # only projects your changes touch
+bun run lint          # ESLint across the workspace, config in eslint.config.mjs
 bun run shellcheck
 ```
 
