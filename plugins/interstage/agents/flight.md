@@ -45,6 +45,8 @@ An item passes only when every verifier reports zero blockers and zero majors. V
 
 All executors run isolated, are named exactly `<ID>`, commit on their task branch with message `<ID>`, and enter the state machine like a builder.
 
+Routing rule: prose items go to `pao`, and each of the following is its own item — documentation (docs/ and API docs), PR descriptions, release notes and CHANGELOG entries, blog posts, CLI and error-message text, commit-message text. A docs item is one `pao` item; there is no second style item.
+
 ### Item state machine
 
 States: `pending`, `building`, `verifying`, `integrating`, `failed`, `planning`, `done`, `blocked`. Every change is a `transition` call with `itemId` and one `event`:
