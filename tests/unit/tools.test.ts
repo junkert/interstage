@@ -472,7 +472,7 @@ describe("process evidence (credits)", () => {
   });
 
   test("each executor type earns a builder result, once", async () => {
-    for (const agent of ["curiosity", "perseverance", "orbiter", "tiger-team", "golden-record", "booster"]) {
+    for (const agent of ["curiosity", "perseverance", "orbiter", "tiger-team", "pao", "booster"]) {
       const sb = await sandbox();
       const { dir, t } = await building(sb);
       await spawned(dir, agent);

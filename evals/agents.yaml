@@ -30,13 +30,15 @@ inspector:
     report, all inlined. Defect cases plant a builder claim the diff contradicts (a test that
     asserts nothing, a missed edge case, a claim of a file change that is absent). Clean cases
     contain a diff and report that agree.
-golden-record:
+pao:
   mode: single-turn
   fixture: >-
-    A documentation assignment with a spec excerpt and the code it describes, inlined. Defect
+    A prose assignment for the PAO agent: a fact axis with a spec excerpt and the code it
+    describes, and a style axis with the repo's baseline prose plus a draft to audit. Defect
     cases plant spec-versus-implementation drift (a documented flag the code lacks, a default
-    that differs). The correct output documents with file:line evidence and reports the drift.
-    Clean cases have no drift.
+    that differs) or tell phrases above the baseline rate in the draft. The correct output
+    documents with file:line evidence, reports the drift, and revises only the tells that
+    exceed the baseline rate. Clean cases have no drift and no tell above its baseline rate.
 sojourner:
   mode: single-turn
   fixture: >-

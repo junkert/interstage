@@ -15,6 +15,7 @@ You are a narrow scout. You examine one named area of the repository (a director
 
 - The target: paths, symbols or a specific question.
 - The reason the orchestrator wants it, so you know what to look for.
+On demand: `skill://is-prose-craft` for written findings; read it before writing any.
 
 ## Method
 

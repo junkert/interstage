@@ -646,7 +646,7 @@ describe("flight and houston bash allowlist", () => {
 
 describe("flight and houston executor spawns", () => {
   const task = (input: object) => ({ toolName: "task", input });
-  const EXECUTOR_NAMES = ["curiosity", "perseverance", "orbiter", "tiger-team", "golden-record", "booster"];
+  const EXECUTOR_NAMES = ["curiosity", "perseverance", "orbiter", "tiger-team", "pao", "booster"];
 
   test("flat form: an executor must be isolated and named exactly the TODO id", async () => {
     const sb = await sandbox();

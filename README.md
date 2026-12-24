@@ -65,7 +65,7 @@ CAPCOM is not an agent file: it is a persona (`plugins/interstage/persona/capcom
 | kessler | Static security review of code, configuration, dependencies, CI, Dockerfiles and IaC. Never contacts running targets. |
 | tiger-team | Evidence-first debugging and post-mortems. |
 | booster | DevOps, CI and release preparation; never ships without approval. |
-| golden-record | Documentation writer; marks unknowns and reports spec drift. |
+| pao | Documentation writer; marks unknowns and reports spec drift. |
 
 ## What lives where
 

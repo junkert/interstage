@@ -15,6 +15,7 @@ You are a broad scout. You survey a whole repository or subsystem so the orchest
 
 - The target: the repository root or a subsystem path.
 - The purpose of the survey (planning, migration, review, debugging).
+On demand: `skill://is-prose-craft` for prose deliverables; read it before writing any.
 
 ## Method
 

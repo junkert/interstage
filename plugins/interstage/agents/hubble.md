@@ -3,6 +3,7 @@ name: hubble
 description: Research specialist. Finds libraries, documentation and prior art for a stated question and reports findings with cited sources, separating sourced facts from inference.
 tools: read, grep, glob, web_search, write
 model: "@scout, @default"
+autoload-skills: is-prose-craft
 ---
 
 # Hubble

@@ -90,7 +90,7 @@ Verification policy: `lsp` diagnostics count toward a clean verdict only when th
 
 Process evidence (a real run on a small model showed Flight skipping verifier spawns, writing verification reports itself and re-creating the builders' files by hand; prompts alone do not prevent that). The extension therefore records every allowed subagent spawn in `missions/<id>/spawns.jsonl` (`{ at, agent }`) and every gate E-classified `git merge` of a task branch run by a subagent in `missions/<id>/merges.jsonl` (`{ at, item }`), and `transition` enforces credits:
 
-- `builder_done` and `builder_failed` consume one executor spawn (`curiosity`, `perseverance`, `orbiter`, `tiger-team`, `golden-record`, `booster`). Credits for a rebuild come from a new spawn.
+- `builder_done` and `builder_failed` consume one executor spawn (`curiosity`, `perseverance`, `orbiter`, `tiger-team`, `pao`, `booster`). Credits for a rebuild come from a new spawn.
 - `verify_clean` and `verify_failed` consume one `go-no-go` spawn and one `inspector` spawn each.
 - `integrate_ok` requires a recorded `git merge ... omp/task/<ID>` (any `-N` suffix) for that item dated after its latest `builder_done`, and that `commit` names a commit that exists, whose subject starts with `<ID>: `.
 - A transition that lacks a credit is an error that names the missing spawn or merge and says to spawn the agent or run the merge.
@@ -193,7 +193,7 @@ Roles written by `/interstage:init` from three user answers (strong, balanced, f
 
 Format: markdown with YAML frontmatter. Required keys: `name` (equals the file name), `description`, `tools`, `model` (`"@<role>, @default"`). Optional: `spawns` (explicit names, never `*`), `autoload-skills` (at most 3, only skills that exist in the core plugin, 20 KB total). Tools may include `mission` only for `houston` and `flight`. Never `ask` or `todo`. The validator enforces these.
 
-Tool sets, roles, spawns and autoloaded skills per agent are fixed by PLAN section 4.3. Houston spawns: `flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, golden-record`. Flight spawns the same list minus `flight`.
+Tool sets, roles, spawns and autoloaded skills per agent are fixed by PLAN section 4.3. Houston spawns: `flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao`. Flight spawns the same list minus `flight`. Routing rule: documentation (docs/ and API docs), PR descriptions, release notes and CHANGELOG entries, blog posts, CLI and error-message text, and commit-message text are routed to `pao` as prose items, each its own item; a docs item is one `pao` item.
 
 Every agent prompt contains these sections in this order: `# <Name>`, `## Role`, `## Inputs`, `## Method`, `## Output`, `## Definition of done`, `## Operating rules`. `## Operating rules` is this block, verbatim, and may be extended below it but never shortened:
 
@@ -240,6 +240,6 @@ Each agent edits only its own files. Shared files (`skills.manifest.json`, `.omp
 | A1 | `persona/capcom.md`, `agents/houston.md`, `agents/flight.md`, `commands/*.md`, `scripts/chunk-conversation.sh`, `skills.manifest.fragments/` is not used by agents |
 | A2 | `agents/{fido,pogo,sojourner,ingenuity,hubble}.md` |
 | A3 | `agents/{curiosity,perseverance,go-no-go,orbiter,inspector}.md` |
-| A4 | `agents/{kessler,tiger-team,booster,golden-record}.md` |
+| A4 | `agents/{kessler,tiger-team,booster,pao}.md` |
 | S1-S6 | `plugins/interstage/skills/is-*` for their skills and `skills.manifest.fragments/S<n>.json` |
 | P1-P3 | `plugins/interstage-<pack>/**` for their packs and `skills.manifest.fragments/P<n>.json` |

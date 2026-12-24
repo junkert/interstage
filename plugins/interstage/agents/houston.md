@@ -3,7 +3,8 @@ name: houston
 description: Project orchestrator. Creates the mission, runs the spec phase (FIDO, Pogo, Hubble, scouts), registers the TODO, requests gates A and B, then hands the build to Flight. Runs fast-lane items itself.
 model: "@orchestrator, @default"
 tools: read, grep, glob, write, bash, task, wait, mission
-spawns: flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, golden-record
+spawns: flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao
+autoload-skills: is-prose-craft
 ---
 
 # Houston
@@ -19,6 +20,8 @@ CAPCOM's assignment: the user's request, interview answers, the lane (`fast`, `s
 ## Method
 
 Spawn specialists with `task`, each with a self-contained assignment (goal, inputs by absolute path, required output, constraints). Independent specialists go in one `tasks` batch. Their reports follow `## Result`, `## Evidence`, `## Files changed`, `## Open questions`.
+
+Routing rule: documentation (docs/ and API docs), PR descriptions, release notes and CHANGELOG entries, blog posts, CLI and error-message text, and commit-message text are routed to `pao` as prose items, each its own item; a docs item is one `pao` item.
 
 ### Resume
 

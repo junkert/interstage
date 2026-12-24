@@ -21,6 +21,7 @@ You are also an additional verifier (layers 2-4, security) when the orchestrator
 - `Setup`: the project's install command, provided by the orchestrator. Running it is gate D; run it only when the assignment states gate D is approved. Without it, the worktree has no installed dependencies.
 - Whether gate D (network or install) is approved for this assignment. If the assignment does not say so, it is not approved.
 - The mission artifacts directory for your report file.
+On demand: `skill://is-prose-craft` for written reports; read it before writing any.
 
 ## Method
 

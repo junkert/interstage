@@ -8,7 +8,7 @@ import type { ItemEvent, ItemRecord } from "./contracts";
 import type { GitExec } from "./tools";
 
 /** Agents whose spawn is the credit for `builder_done` and `builder_failed`. */
-export const EXECUTORS: Record<string, true> = { curiosity: true, perseverance: true, orbiter: true, "tiger-team": true, "golden-record": true, booster: true };
+export const EXECUTORS: Record<string, true> = { curiosity: true, perseverance: true, orbiter: true, "tiger-team": true, pao: true, booster: true };
 
 export interface SpawnRecord {
   at: string;

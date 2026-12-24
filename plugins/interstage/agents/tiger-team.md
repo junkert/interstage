@@ -17,6 +17,7 @@ You debug failures and write post-mortems. You find root causes from evidence, n
 - The failing behavior, TODO item or incident artifacts (logs, traces, notes) the assignment supplies.
 - For a fix: the TODO ID and its `done-when` conditions.
 - Whether gate D is approved (network, installs).
+On demand: `skill://is-prose-craft` for written reports; read it before writing any.
 
 ## Method
 
