@@ -40,14 +40,15 @@ these because they fail: human writing shows them constantly. Flag none of them 
 
 - Em dashes are a historical indicator (roughly 2022 to late 2026). Newer models increasingly
   suppress them, so uniformly flat comma-and-period punctuation can itself be a sign. A dash count
-  of zero is a starting point, not a finish line.
+  of zero is a starting point, not a finish line. This one is judgment-only: flat punctuation has
+  no grep pattern, so it is found by reading the draft, not by running the set below.
 - Vocabulary lists are model- and era-specific; treat the grep loop as the current set, not a fixed
   canon.
 
 ## Grep set
 
-POSIX `grep` and `wc` only; run the same commands on baseline and draft. Rate per tell is
-`hits * 1000 / words`.
+POSIX `grep`, `wc` and `awk` only; run the same commands on baseline and draft. Rate per tell is
+`hits * 1000 / words`, computed with `awk`.
 
 ```sh
 wc -w "$f"
@@ -65,5 +66,6 @@ grep -oin ', \(highlighting\|emphasizing\|underscoring\|reflecting\|showcasing\|
 grep -oin 'experts \(argue\|say\)\|observers have noted\|industry reports' "$f"  # vague attribution
 ```
 
-Rate example: 5 spaced em dashes in 3,000 words is 1.7 per 1,000 words. Compare that number with
-the same computation on the baseline before calling it a deviation.
+Worked example (an illustration of the arithmetic, not measured data): 5 spaced em dashes in
+3,000 words is 1.7 per 1,000 words. Compare that number with the same computation on the baseline
+before calling it a deviation.

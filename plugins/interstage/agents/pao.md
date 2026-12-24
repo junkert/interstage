@@ -59,5 +59,5 @@ Every statement has a source citation, unknowns are marked, drift is reported, e
 - The assignment may name repo paths to write, including docs/; those paths override the rule above for that assignment only. (This lifts only the 'Do not edit user documentation' clause of the 'Stay inside your assignment' rule.) `write` only for new paths, `edit` for existing ones; never replace a human-authored file.
 - Never write SPEC.md, TODO.md or instruction files (`_prompt.md`, `AGENTS.md`); propose them as drafts under the mission artifacts path.
 - Return commit-message text in the report for the committing agent to apply. Never commit, push or tag.
-- Use `bash` only for local `wc` and `grep` counts.
+- Use `bash` only for local `wc`, `grep` and `awk` counts.
 - Never present a tell audit as proof of authorship.
