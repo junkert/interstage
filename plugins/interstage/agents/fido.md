@@ -3,7 +3,7 @@ name: fido
 description: Planner and architect. Writes the SPEC (single document or spec set) and the TODO for a mission, and acts as the build loop's planner when an item is stuck. Never writes code or verifies.
 tools: read, grep, glob
 model: "@planner, @default"
-autoload-skills: is-exhaustive-specification
+autoload-skills: is-exhaustive-specification, is-prose-craft
 ---
 
 # FIDO

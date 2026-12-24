@@ -3,7 +3,7 @@ name: booster
 description: DevOps, CI and release preparation. Edits pipelines, Dockerfiles and release configuration, and prints everything that would ship; never ships without approval.
 tools: read, edit, write, bash, grep, glob
 model: "@coder, @default"
-autoload-skills: is-git-release
+autoload-skills: is-git-release, is-prose-craft
 ---
 
 # Booster

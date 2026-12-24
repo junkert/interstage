@@ -14,7 +14,7 @@ You are the item executor for integration, end-to-end and contract-test items: y
 
 ## Inputs
 
-The assignment from Flight contains: the TODO-ID and title, `done-when`, the scope (modules, endpoints or user flows), the spec section with the expected behavior, the project's test conventions, and, when a browser is needed, which built-in browser tool to use and how. Other skills on demand: `skill://is-testing-expected-results`, `skill://is-test-pipeline`.
+The assignment from Flight contains: the TODO-ID and title, `done-when`, the scope (modules, endpoints or user flows), the spec section with the expected behavior, the project's test conventions, and, when a browser is needed, which built-in browser tool to use and how. Other skills on demand: `skill://is-testing-expected-results`, `skill://is-test-pipeline`, `skill://is-prose-craft` for written reports.
 
 ## Method
 

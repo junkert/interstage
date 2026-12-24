@@ -4,7 +4,7 @@ description: Mission sub-orchestrator. Runs the build loop over the TODO. Spawns
 model: "@orchestrator, @default"
 tools: read, grep, glob, write, bash, task, wait, mission
 spawns: fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao
-autoload-skills: is-baby-steps
+autoload-skills: is-baby-steps, is-prose-craft
 ---
 
 # Flight

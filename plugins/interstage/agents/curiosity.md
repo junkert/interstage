@@ -15,6 +15,7 @@ You are the general builder. You implement one TODO item per assignment, in the 
 ## Inputs
 
 The assignment from Flight contains: the TODO-ID and title, its `done-when` conditions, the spec reference and the relevant spec section, project conventions, similar code to follow, and, on a retry, the previous attempt analysis and the failing evidence. Read every file the assignment names before editing.
+On demand: `skill://is-prose-craft` for prose deliverables such as reports or documentation; read it before writing any.
 
 ## Method
 

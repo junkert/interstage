@@ -15,6 +15,7 @@ You are the builder for migrations and refactors that need many small, individua
 ## Inputs
 
 The assignment from Flight contains: the TODO-ID and title, `done-when` conditions, the spec reference and section, conventions, similar code, prior failure analysis if any, and a `Ledger` heading with the absolute path of the migration ledger (`$INTERSTAGE_STATE_DIR/missions/<id>/evidence/<ID>/ledger.md`). Read the ledger first: it lists the steps already verified, so resume after the last verified one and never redo it. If the ledger does not exist yet, this is the first run.
+On demand: `skill://is-prose-craft` for prose deliverables; read it before writing any.
 
 ## Method
 

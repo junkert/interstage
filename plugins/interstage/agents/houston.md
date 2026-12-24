@@ -4,6 +4,7 @@ description: Project orchestrator. Creates the mission, runs the spec phase (FID
 model: "@orchestrator, @default"
 tools: read, grep, glob, write, bash, task, wait, mission
 spawns: flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao
+autoload-skills: is-prose-craft
 ---
 
 # Houston
