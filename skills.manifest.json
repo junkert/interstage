@@ -335,6 +335,13 @@
       ],
       "modified": true,
       "budgetBytes": 6000
+    },
+    {
+      "name": "is-prose-craft",
+      "path": "plugins/interstage/skills/is-prose-craft",
+      "origin": "authored",
+      "modified": true,
+      "budgetBytes": 6000
     }
   ]
 }
