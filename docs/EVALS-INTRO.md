@@ -13,7 +13,7 @@ Paths are relative to the repository root (the interstage repository, branch mai
 
 WHAT THE PROJECT IS
 The Interstage plugin has 16 agents. A promptfoo-based harness (tools/evals) measured, for the
-6 agents whose work fits one prompt (pogo, kessler, inspector, golden-record, sojourner,
+6 agents whose work fits one prompt (pogo, kessler, inspector, pao, sojourner,
 ingenuity), which model is the best across Claude (opus, sonnet, haiku) and Fireworks models
 (deepseek-v4p1-flash, minimax-m3p1-flash, glm-5p3-flash, qwen4-max). The owner's priority is
 speed and accuracy over price, and he is cost-sensitive about paid runs. The result is a 13-file
@@ -114,7 +114,7 @@ The book's chapters, in one line each:
 
 ### 1. Ask questions
 
-Load the "Questions" set from the prompt. Good questions are specific: "Why was haiku rejected for kessler?", "What does inspector's tie hide?", "Which Fireworks model is closest to the floor on golden-record, and how far?". The assistant should answer from chapters 6 to 9, cite sections, quote the confidence, and use appendix A or the data files for exact numbers. If a question is outside the data (a model never tested, an agent not covered), the right answer is "not measured" and a pointer to what would measure it (chapter 9, questions Q1 to Q9).
+Load the "Questions" set from the prompt. Good questions are specific: "Why was haiku rejected for kessler?", "What does inspector's tie hide?", "Which Fireworks model is closest to the floor on golden-record (now pao), and how far?". The assistant should answer from chapters 6 to 9, cite sections, quote the confidence, and use appendix A or the data files for exact numbers. If a question is outside the data (a model never tested, an agent not covered), the right answer is "not measured" and a pointer to what would measure it (chapter 9, questions Q1 to Q9).
 
 ### 2. Update the book
 
@@ -137,14 +137,14 @@ This is the purpose the whole harness exists for. Two separate questions:
 
 **Which prompt?** The approach, grounded in what already worked and failed:
 
-1. **Pick the agent and the target model together.** The most promising pairs are in chapter 9, section 9.2: haiku on kessler and golden-record (graded near-misses that are about twice as fast), and deepseek or minimax with a lower reasoning effort (their latency comes from output length, section 7.2). Check that the scorer can see the improvement: pogo's rubric cannot discriminate (M-1), so a pogo prompt change is not measurable until its fixtures and rubric are fixed.
+1. **Pick the agent and the target model together.** The most promising pairs are in chapter 9, section 9.2: haiku on kessler and golden-record (now pao) (graded near-misses that are about twice as fast), and deepseek or minimax with a lower reasoning effort (their latency comes from output length, section 7.2). Check that the scorer can see the improvement: pogo's rubric cannot discriminate (M-1), so a pogo prompt change is not measurable until its fixtures and rubric are fixed.
 2. **Read the failure, not just the score.** In `rows.csv`, filter the agent and model, then read the `failures` column and the answers in `responses.jsonl.gz` (recipes: book section 5.6). Typical failure modes are in chapter 6: missed planted defects, false alarms on clean inputs, missing headings, answers cut off at the token cap, answers that cite the right place in different words.
 3. **Read the current prompt as the model gets it.** The evaluated text is `docs/evals-data/2026-12-18/config/system-prompts/<agent>.txt` (the agent file's body plus its autoloaded skills). The source is `plugins/interstage/agents/<agent>.md` and `plugins/interstage/skills/<skill>/SKILL.md`. **[INFERENCE]** OMP's real skill-injection format was never verified (M-13).
 4. **Change only what is allowed.** A variant must keep the section list, the `## Operating rules` block byte for byte and the required output headings, and pass the repository content lint (`bun run validate` or the nx `validate` target). Do not make the model copy text from the input to raise recall: that is how the one tuned inspector variant gamed the metric (section 7.7).
 5. **Measure on held-out cases.** `evals optimize --agent <name> --model <faster-model-id> --rounds 3 --max-cost 12` proposes revisions, scores them on the `dev` cases and accepts one only if it beats the original on `holdout` for the target model and does not regress the baseline model (section 3.11). Budget about $7 per agent. Read `.interstage/evals/optimize/<name>/best.md` and the stated reason; never use `--apply` without reading the diff.
 6. **Confirm, then change the role.** A better prompt plus a faster model is still a proxy result. Try it on two or three real missions, then change `modelRoles` in `~/.omp/agent/config.yml` (the harness never writes it).
 
-**Known limits before optimizing:** fixtures unreviewed (M-5, top risk); most pairs rest on about 12 calls (6 cases, 2 repeats); opus is both a candidate and the grader on three agents, which could bias the scores (3.15); `optimize` cannot yet target pairs created by `fill` (B-18); tuning haiku failed twice before (section 7.7).
+**Known limits before optimizing:** fixtures unreviewed (M-5, top risk); most pairs rest on about 12 calls (6 cases, 2 repeats); opus is both a candidate and the grader on three agents, which could bias the scores (3.15); `optimize` cannot yet target pairs created by `fill` (B-18); tuning haiku failed twice before (section 7.7); pao has no stored scores, because the stored baselines predate the merged prompt and its 10-case fixture, so drift detection on pao is unmeasured until a capped `evals fill` runs.
 
 ## Ready-made requests
 
@@ -156,7 +156,7 @@ This is the purpose the whole harness exists for. Two separate questions:
 | Update | "I reviewed the pogo fixtures and set reviewed: true. Rerun pogo, export a new snapshot and update chapters 6, 7 and 9." |
 | Update | "A new model, <id>, shipped. Add it with runbook scenario B, cap $10, and update the matrix and recommendations." |
 | Optimize | "Optimize kessler for haiku. Start with failure analysis from the data, propose a variant, and show me the cost before running anything." |
-| Optimize | "Test whether a lower reasoning effort makes deepseek competitive on golden-record (question Q1). Plan it, estimate it, do not run it yet." |
+| Optimize | "Test whether a lower reasoning effort makes deepseek competitive on pao (question Q1). Plan it, estimate it, do not run it yet." |
 
 ## State of the work, and what to trust
 

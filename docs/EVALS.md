@@ -68,7 +68,7 @@ A sweep screens many models but grades only a few, so some (agent, model) pairs 
 
 ## Coverage
 
-`evals/agents.yaml` marks each agent `single-turn` (evaluated) or `agentic` (not evaluated). Six agents are single-turn: pogo, kessler, inspector, golden-record, sojourner and ingenuity. The other ten need tools, a worktree, the network or file output: fido (its SPEC and TODO output is far larger than one reply), hubble, curiosity, perseverance, orbiter, tiger-team, booster, go-no-go, houston and flight. A single-turn eval would measure something different from what they do, so the harness lists them as not covered instead of scoring them. Model roles are shared, so a role's suggestion covers only the agents evaluated; the report says when agentic agents share a role.
+`evals/agents.yaml` marks each agent `single-turn` (evaluated) or `agentic` (not evaluated). Six agents are single-turn: pogo, kessler, inspector, pao, sojourner and ingenuity. The other ten need tools, a worktree, the network or file output: fido (its SPEC and TODO output is far larger than one reply), hubble, curiosity, perseverance, orbiter, tiger-team, booster, go-no-go, houston and flight. A single-turn eval would measure something different from what they do, so the harness lists them as not covered instead of scoring them. Model roles are shared, so a role's suggestion covers only the agents evaluated; the report says when agentic agents share a role.
 
 ## Rate limits, outages and interruptions
 

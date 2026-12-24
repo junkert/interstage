@@ -135,7 +135,7 @@ CAPCOM is the main-session persona injected by the extension, not a spawnable ag
 | kessler | `@reviewer` | read, grep, glob, bash, write | none | `security-review` |
 | tiger-team | `@coder` | read, edit, write, bash, grep, glob, lsp | none | `sherlock-debugging`, `stepwise-testing` |
 | booster | `@coder` | read, edit, write, bash, grep, glob | none | `git-release` |
-| golden-record | `@coder` | read, edit, write, grep, glob | none | `api-documentation` |
+| pao | `@coder` | read, edit, write, grep, glob | none | `is-prose-craft`, `is-api-documentation` |
 
 Every agent file states: its role, inputs, required outputs, definition of done, "report open questions to Flight/Houston, never ask the user", the evidence rule (file:line, no quota, clean is valid) and the severity scale. Skills carry method; agents carry role.
 

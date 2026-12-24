@@ -97,7 +97,7 @@ Extension-registered: `/interstage:init`, `:launch`, `:status`, `:abort`, `:doct
 | Pogo | Devil's advocate on plans, specs and assumptions | autoload `adversarial-review` |
 | Tiger Team | Debugging and post-mortems | autoload `sherlock-debugging`, `stepwise-testing`; on demand `log-analysis` (observability pack) |
 | Booster | DevOps, CI and release | autoload `git-release` |
-| Golden Record | Documentation | autoload `api-documentation`; on demand `index` (propose-only) |
+| PAO | Documentation | autoload `is-prose-craft`, `is-api-documentation`; on demand `index` (propose-only) |
 
 Skill names in the table are the Interstage names without the `is-` prefix; in the repo each directory and `name:` carries the prefix. Agents autoload 1-3 core skills and read the rest on demand. See "Remaining skill decisions" for what each absorbs.
 
@@ -339,8 +339,8 @@ Every skill in this group has a fictional `npm run <skill>:*` block, a fabricate
 | `sherlock-debugging` | `sherlock-debugging`, a post-mortem section replacing `incident-response` | ~5.5 KB, Tiger Team autoload | 7-step evidence-first loop without asking the user; reproduce first with a failing test, `git bisect`, regression test before the fix, remove diagnostics before the commit; stuck rule aligned to 3 failures; case file in `evidence/`. |
 | `migration` | `code-migration`, `dependency-upgrade` | ~5-6 KB, Perseverance autoload, **core** | Baseline tests first, one verified step per commit, lockfile discipline, codemods first, migration ledger in `evidence/`, old-code removal as the last commit, escalate to Flight after 3 failures. OS-package and infrastructure upgrades dropped. Package installs are gate D. |
 | `git-release` | `git-release`, a Vercel readiness appendix from `vercel-deploy` | ~2.2 KB, Booster autoload | Uses the `<TODO-ID>:` commit convention, computes the range, handles no prior tag, prints `gh release create` and deploy commands only (gate F), notes in a separate file under `.interstage/`, credentials only from the user's environment. |
-| `api-documentation` | `api-documentation` | ~2.5 KB, Golden Record | Derives docs from existing specs and annotations, cites file:line, marks unknowns, reports spec-vs-implementation drift. |
-| `index` | `index` | ~2 KB, Golden Record on demand | Propose-only under `evidence/index-proposals/`. No `_prompt.md`. Never overwrites a human-authored file. Writes into the repo only at paths a TODO item names, as one commit. |
+| `api-documentation` | `api-documentation` | ~2.5 KB, PAO | Derives docs from existing specs and annotations, cites file:line, marks unknowns, reports spec-vs-implementation drift. |
+| `index` | `index` | ~2 KB, PAO on demand | Propose-only under `evidence/index-proposals/`. No `_prompt.md`. Never overwrites a human-authored file. Writes into the repo only at paths a TODO item names, as one commit. |
 | `structured-logging` (observability) | `logging-fundamentals`, `logging-performance-optimization`, a stdout/rotation note from `log-management-system` | ~3.5-4 KB | Level table, field schema and redaction rule, hot-path and sampling rules, language decision table. |
 | `tracing-correlation` (observability) | `distributed-tracing-logs`, log-to-trace parts of `observability-logging` | ~2.5-3 KB | W3C `traceparent`, propagation table, OTel manual and auto instrumentation by language, `trace_id`/`span_id` injection. SLO and burn-rate thresholds are verified against a primary source before they ship, or dropped. |
 | `log-analysis` (observability) | `log-analysis-parsing` | ~3 KB | Format table, multiline and timezone rules, jq/awk/grep recipes, evidence-based report. Tiger Team and Hubble read it on demand. |
