@@ -9,19 +9,19 @@ prose, not proof of authorship.
 
 ## Transferable tells
 
-Tells that apply to any prose — docs, READMEs, blogs, commit messages.
+Tells that apply to any prose: docs, READMEs, blogs, commit messages.
 
 | Category | What it looks like |
 |---|---|
-| Undue significance or legacy | "a testament to", "underscores its importance", "marks a shift", "reflects broader", "pivotal moment" — inflation of stakes the subject did not earn |
+| Undue significance or legacy | "a testament to", "underscores its importance", "marks a shift", "reflects broader", "pivotal moment": inflation of stakes the subject did not earn |
 | Superficial `-ing` tails | a clause ending in `, highlighting …`, `, emphasizing …`, `, underscoring …`, `, reflecting …`, `, showcasing …`, `, ensuring …` that adds emphasis, not information |
-| Vague attribution | "experts argue", "experts say", "observers have noted", "industry reports" — no named source |
+| Vague attribution | "experts argue", "experts say", "observers have noted", "industry reports": no named source |
 | Challenges / future prospects | an outline that ends in "Challenges and Future Prospects"; an awards section nobody asked for |
 | Era vocabulary | word lists differ by model and generation; see the grep loop below for the current set |
 | Copula avoidance | `serves as`, `stands as`, `marks a`, `represents a`, `functions as`, `acts as` where `is` belongs |
 | Negative parallelism | "not just X, but Y", "X is not Y, it is Z", "Y rather than X" |
 | Rule of three | reflexive triples ("robust, scalable, and secure") where the list exists for rhythm, not content |
-| Style block | title-case headings; bold density in running prose; curly quotes (`“”‘’`) where the baseline uses straight; spaced em dashes (` — `); emoji in headings; "In conclusion" |
+| Style block | title-case headings; bold density in running prose; curly quotes (U+2018, U+2019, U+201C, U+201D) where the baseline uses straight; spaced em dashes (an em dash with a space either side); emoji in headings; "In conclusion" |
 
 ## Wikipedia-only tells
 
@@ -38,23 +38,30 @@ these because they fail: human writing shows them constantly. Flag none of them 
 
 ## Nuances
 
-- Em dashes are a historical indicator (roughly 2022 to late 2026). Newer models increasingly
-  suppress them, so uniformly flat comma-and-period punctuation can itself be a sign. A dash count
-  of zero is a starting point, not a finish line. This one is judgment-only: flat punctuation has
-  no grep pattern, so it is found by reading the draft, not by running the set below.
+- Em dashes are a historical indicator: the source page's heaviest em-dash examples come from
+  earlier model generations. Newer models increasingly suppress them, so uniformly flat
+  comma-and-period punctuation can itself be a sign. A dash count of zero is a starting point, not a
+  finish line. This one is judgment-only: flat punctuation has no grep pattern, so it is found by
+  reading the draft, not by running the set below.
 - Vocabulary lists are model- and era-specific; treat the grep loop as the current set, not a fixed
   canon.
 
 ## Grep set
 
-POSIX `grep`, `wc` and `awk` only; run the same commands on baseline and draft. Rate per tell is
-`hits * 1000 / words`, computed with `awk`.
+The set uses `grep -o`, `grep -i`, BRE alternation (`\|`), word boundaries (`\b`) and `printf` octal
+escapes. GNU grep and the BSD grep on macOS both accept them; `wc` and `awk` are POSIX. Run the same
+commands on baseline and draft in a UTF-8 locale: under `LC_ALL=C` one multi-byte character matches
+once per byte. Rate per tell is `hits * 1000 / words`, computed with `awk`.
 
 ```sh
+# Built with printf so this file holds no literal copy of the characters it searches for.
+q=$(printf '\342\200\230\342\200\231\342\200\234\342\200\235')   # U+2018 U+2019 U+201C U+201D
+em=$(printf '\342\200\224')                                        # U+2014
+
 wc -w "$f"
-grep -o '—' "$f" | wc -l                    # em dashes, any spacing
-grep -o ' — ' "$f" | wc -l                  # the flagged spaced form
-grep -o '[“”‘’]' "$f" | wc -l               # curly quotes
+grep -o "$em" "$f" | wc -l                  # em dashes, any spacing
+grep -o " $em " "$f" | wc -l                # the flagged spaced form
+grep -o "[$q]" "$f" | wc -l                 # curly quotes
 grep -o '\*\*' "$f" | wc -l                 # bold markers
 for w in crucial pivotal robust showcase underscore highlight delve tapestry testament \
          seamless garner foster enhance enduring interplay intricate meticulous landscape vibrant; do

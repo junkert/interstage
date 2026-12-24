@@ -45,8 +45,9 @@ another. Report before/after rates against the baseline.
 
 ## 4. Honest reporting
 
-Style evidence is weak evidence of authorship; never claim proof. Report clean results too
-("0 vocabulary hits, 0 curly quotes" stops the reader assuming everything is suspect). Density and
+Style evidence is weak evidence of authorship; never claim proof. Report clean results too: a line
+such as "0 vocabulary hits, 0 curly quotes" stops the reader assuming everything is suspect (that is
+the report form, not measured data). Density and
 co-occurrence matter: two or three isolated flagged words are not a finding. The tell list is
 descriptive, not prescriptive. These are symptoms of generic prose, not the problem; repunctuating
 without fixing the underlying tendency only hides the pattern.
@@ -55,14 +56,15 @@ without fixing the underlying tendency only hides the pattern.
 
 Tells split into transferable categories (undue significance or legacy framing, superficial `-ing`
 tails, vague attribution, "challenges and future prospects" outlines and awards sections,
-era-specific vocabulary,
-copula avoidance, negative parallelism, rule of three, and a style block of title-case headings,
-bold density, curly quotes, spaced em dashes and emoji headings) and tells that only apply on
+era-specific vocabulary, copula avoidance, negative parallelism, rule of three, and a style block of
+title-case headings, bold density, curly quotes, spaced em dashes and emoji headings) and tells that
+only apply on
 Wikipedia (citation formats, edit summaries, wikitext artefacts). The full table and the grep set
-are in `references/tells.md`. Example rate command:
+are in `references/tells.md`. One example rate command:
 
 ```sh
-w=$(wc -w < "$f"); grep -o ' — ' "$f" | wc -l | awk -v w="$w" '{printf "spaced em dash: %d hits, %.1f per 1000 words\n", $1, $1*1000/w}'
+f=<file>; em=$(printf '\342\200\224')
+w=$(wc -w < "$f"); grep -o " $em " "$f" | wc -l | awk -v w="$w" '{printf "spaced em dash: %d hits, %.1f per 1000 words\n", $1, $1*1000/w}'
 ```
 
 ## 6. Out of scope
