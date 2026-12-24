@@ -2,10 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { checkInvariants, editableBlock, parseAgent, requiredHeadings, systemPrompt, withEditable, type Agent } from "./agents";
 import type { CaseFile } from "./cases";
-import { complete } from "./llm";
+import { complete, type Completion } from "./llm";
 import type { Ledger } from "./ledger";
 import { runStage } from "./stage";
 import type { Model } from "./models";
+import type { RunSpec } from "./promptfoo";
 import { summarize, type Row, type Stats } from "./select";
 
 export interface OptimizeOpts {
@@ -24,6 +25,9 @@ export interface OptimizeOpts {
   ledger: Ledger;
   /** Longest total time to wait for rate or usage limits to clear. */
   maxWaitMs: number;
+  /** Injection points for tests. */
+  run?: (spec: RunSpec) => Promise<Row[]>;
+  complete?: (model: Model, system: string, user: string, maxTokens?: number) => Promise<Completion>;
 }
 
 export interface OptimizeResult {
@@ -67,7 +71,7 @@ async function propose(o: OptimizeOpts, current: Agent, rows: Row[]): Promise<st
   let lastRejection = "no reply";
   for (let attempt = 0; attempt < 2; attempt++) {
     o.ledger.guard();
-    const reply = await complete(o.meta, SYSTEM, prompt, 12_000);
+    const reply = await (o.complete ?? complete)(o.meta, SYSTEM, prompt, 12_000);
     o.ledger.add(o.meta, reply.inTok, reply.outTok);
     const fenced = /```markdown\s*\n([\s\S]*?)\n```/.exec(reply.text)?.[1];
     if (!fenced) {
@@ -84,9 +88,11 @@ async function propose(o: OptimizeOpts, current: Agent, rows: Row[]): Promise<st
   throw new Error(`no acceptable revision after two attempts; last rejection: ${lastRejection}`);
 }
 
-/** Evaluate one prompt text on a split with the target and baseline models, returning stats per model. */
-async function evaluate(o: OptimizeOpts, text: string, split: "dev" | "holdout", label: string): Promise<{ stats: Stats[]; rows: Row[] }> {
-  const models = [o.target, o.baseline];
+/**
+ * Evaluate one prompt text on a split, returning stats per model. `models` defaults to the target
+ * and the baseline; pass only the target where the baseline's score cannot affect a decision.
+ */
+async function evaluate(o: OptimizeOpts, text: string, split: "dev" | "holdout", label: string, models: Model[] = [o.target, o.baseline]): Promise<{ stats: Stats[]; rows: Row[] }> {
   const rows = await runStage({
     spec: {
       dir: join(o.dir, label),
@@ -101,6 +107,7 @@ async function evaluate(o: OptimizeOpts, text: string, split: "dev" | "holdout",
     ledger: o.ledger,
     maxWaitMs: o.maxWaitMs,
     log: (message) => console.log(`${o.agent.name}: ${message}`),
+    run: o.run,
   });
   return { stats: summarize(rows, models), rows };
 }
@@ -130,7 +137,10 @@ export async function optimizeAgent(o: OptimizeOpts): Promise<OptimizeResult> {
       history.push({ round, devQuality: bestDev, kept: false, note: error instanceof Error ? error.message : String(error) });
       continue;
     }
-    const scored = await evaluate(o, candidate, "dev", `dev-round-${round}`);
+    // The baseline is scored once, in `first`: `goal` was fixed from that evaluation and a round is
+    // kept or dropped on the target's dev quality alone, so re-scoring the baseline here is paid for
+    // and thrown away.
+    const scored = await evaluate(o, candidate, "dev", `dev-round-${round}`, [o.target]);
     const q = quality(scored.stats, o.target.id);
     const kept = q > bestDev + MIN_GAIN;
     writeFileSync(join(o.dir, `variant-round-${round}.md`), candidate);

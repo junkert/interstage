@@ -12,5 +12,11 @@ runs:
   - { agents: [ingenuity, inspector, pogo, sojourner], models: [deepseek-v4p1-flash], repeat: 1, grade: true }
   - { agents: [inspector, kessler, pogo], models: [minimax-m3p1-flash], repeat: 1, grade: true }
 
-  # glm and qwen were never run. A probe on two agents shows whether either is in the speed range before any grading.
-  - { agents: [inspector, golden-record], models: [glm-5p3-flash, qwen4-max], repeat: 1, grade: false }
+  # Re-measure the deployable cheap models at the raised cap (16384 truncated 22 reasoning rows to zero;
+  # see docs/fireworks-model-selection.md). qwen4-max is dropped: omp cannot address it either.
+  # glm is graded: at 65536 it made 36 of 36 calls with no truncation (section 3.1), so its quality is
+  # finally measurable.
+  - { agents: [golden-record, ingenuity, inspector, kessler, pogo, sojourner], models: [glm-5p3-flash], repeat: 2, grade: true }
+  # minimax-m3 stays ungraded at 65536: it still truncated 4 of 36 rows at that cap, so grading it now would
+  # measure the cap again. Raise it to 131072 and re-probe before grading.
+  - { agents: [golden-record, ingenuity, inspector, kessler, pogo, sojourner], models: [minimax-m3], repeat: 1, grade: false }

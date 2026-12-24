@@ -82,6 +82,8 @@ interface PfResult {
   inTok: number;
   outTok: number;
   error: string | undefined;
+  /** The provider stopped at its output limit (`finishReason: "length"`) instead of finishing its answer. */
+  truncated: boolean;
   graded: boolean;
   comps: PfComponent[];
 }
@@ -112,7 +114,10 @@ export function readResults(json: unknown): PfResult[] {
     const caseId = asDict(r.testCase).description;
     if (typeof label !== "string" || typeof caseId !== "string") throw new Error("result is missing provider.label or testCase.description");
     const grading = asDict(r.gradingResult);
-    const usage = asDict(asDict(r.response).tokenUsage);
+    const response = asDict(r.response);
+    const usage = asDict(response.tokenUsage);
+    const truncated = response.finishReason === "length";
+    const failed = r.failureReason === 2 || typeof response.error === "string";
     return {
       label,
       caseId,
@@ -121,7 +126,15 @@ export function readResults(json: unknown): PfResult[] {
       outTok: asNum(usage.completion),
       // promptfoo fills `error` with the assertion message on a plain assertion failure (failureReason 1),
       // so only failureReason 2 (ERROR) or a response-level error means the provider call itself failed.
-      error: r.failureReason === 2 || typeof asDict(r.response).error === "string" ? String(r.error ?? asDict(r.response).error).slice(0, 300) : undefined,
+      // A truncated answer comes back as that provider error named "No output", which reads as provider
+      // flakiness and hides the fix; name the cap instead. It still counts as an error, because a model that
+      // returns nothing must not clear the 10% gate and then win on quality.
+      error: failed
+        ? truncated
+          ? `truncated: stopped at the ${asNum(usage.completion)}-token output limit with no answer (finishReason length) — raise maxTokens in evals/models.yaml`
+          : String(r.error ?? response.error).slice(0, 300)
+        : undefined,
+      truncated,
       graded: Array.isArray(grading.componentResults),
       comps: Array.isArray(grading.componentResults) ? grading.componentResults.map(readComponent) : [],
     };
@@ -150,6 +163,7 @@ export function toRows(results: PfResult[], cases: Case[], rubric: boolean): Row
       graderInTok: grader?.tokensIn ?? 0,
       graderOutTok: grader?.tokensOut ?? 0,
       error: r.error,
+      truncated: r.truncated,
       failures: r.comps.filter((x) => !x.pass).map((x) => `${x.metric ?? "assert"}: ${x.reason.slice(0, 300)}`),
     };
   });

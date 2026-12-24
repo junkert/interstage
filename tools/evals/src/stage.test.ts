@@ -14,6 +14,8 @@ const model = (id: string): Model => ({ id, provider: "anthropic", name: id, inp
 const kase = (id: string): Case => ({ id, split: "dev", kind: "clean", input: "x", must: [], rubric: "r" });
 const row = (m: string, c: string, over: Partial<Row> = {}): Row => ({ model: m, caseId: c, format: 1, latencyMs: 1000, inTok: 10, outTok: 10, graderInTok: 0, graderOutTok: 0, failures: [], ...over });
 const limited = (m: string, c: string): Row => row(m, c, { format: 0, error: "API call error: 429 rate_limit_error: usage limit reached" });
+/** What the harness writes when a model stopped at its output cap instead of answering (B-23). */
+const TRUNCATED = "truncated: stopped at the 16384-token output limit with no answer (finishReason length) — raise maxTokens in evals/models.yaml";
 
 const baseSpec = (dir: string): RunSpec => ({ dir, systemPrompt: "s", cases: [kase("c1"), kase("c2")], models: [model("a"), model("b")], headings: [], repeat: 1, rubric: false, grader: model("g") });
 
@@ -40,7 +42,7 @@ describe("isTransient", () => {
   });
 
   test("a bad key, a missing model and truncation are not", () => {
-    for (const e of ["API call error: invalid x-api-key, status 401, type authentication_error", "API error: 404 Not Found", "No output"]) {
+    for (const e of ["API call error: invalid x-api-key, status 401, type authentication_error", "API error: 404 Not Found", "No output", TRUNCATED]) {
       expect(isTransient(err(e))).toBe(false);
     }
   });
@@ -82,11 +84,11 @@ describe("runStage", () => {
     const calls: number[] = [];
     const run = async (spec: RunSpec): Promise<Row[]> => {
       calls.push(1);
-      return spec.models.flatMap((m) => spec.cases.map((c) => row(m.id, c.id, { format: 0, error: "No output" })));
+      return spec.models.flatMap((m) => spec.cases.map((c) => row(m.id, c.id, { format: 0, truncated: true, error: TRUNCATED })));
     };
     const rows = await runStage({ spec: baseSpec("/x"), ledger: new Ledger(undefined, undefined), maxWaitMs: 3_600_000, log: () => {}, run, sleep });
     expect(calls).toHaveLength(1);
-    expect(rows.every((r) => r.error === "No output")).toBe(true);
+    expect(rows.every((r) => r.error === TRUNCATED && r.truncated === true)).toBe(true);
   });
 
   test("a spend limit that outlasts the wait fails at once, and its rows are not kept for --resume to serve back", async () => {
