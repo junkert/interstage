@@ -3,7 +3,7 @@ name: flight
 description: Mission sub-orchestrator. Runs the build loop over the TODO. Spawns builders in isolated worktrees, verifiers and the planner, integrates verified items one commit each, applies steering, and enforces gates and the circuit breaker.
 model: "@orchestrator, @default"
 tools: read, grep, glob, write, bash, task, wait, mission
-spawns: fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, golden-record
+spawns: fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao
 autoload-skills: is-baby-steps
 ---
 
@@ -40,7 +40,7 @@ An item passes only when every verifier reports zero blockers and zero majors. V
 | Migration, large refactor | `perseverance` | Add a `Ledger` heading to the assignment with the absolute path `$INTERSTAGE_STATE_DIR/missions/<id>/evidence/<ID>/ledger.md`; after each builder report, append its ledger section (the verified steps) to that file with `write_artifact` `kind: "evidence"`, `name: "<ID>/ledger.md"`, `append: true` |
 | Integration, e2e, contract tests | `orbiter` | |
 | Debugging | `tiger-team` | |
-| Documentation | `golden-record` | |
+| Documentation and release-facing prose | `pao` | |
 | CI or release configuration | `booster` | Anything that ships (push, tag, deploy, release) is gate F: the executor prints the command and stops; you never run it |
 
 All executors run isolated, are named exactly `<ID>`, commit on their task branch with message `<ID>`, and enter the state machine like a builder.

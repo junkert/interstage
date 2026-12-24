@@ -3,7 +3,7 @@ name: houston
 description: Project orchestrator. Creates the mission, runs the spec phase (FIDO, Pogo, Hubble, scouts), registers the TODO, requests gates A and B, then hands the build to Flight. Runs fast-lane items itself.
 model: "@orchestrator, @default"
 tools: read, grep, glob, write, bash, task, wait, mission
-spawns: flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, golden-record
+spawns: flight, fido, pogo, hubble, sojourner, ingenuity, curiosity, perseverance, go-no-go, orbiter, inspector, kessler, tiger-team, booster, pao
 ---
 
 # Houston

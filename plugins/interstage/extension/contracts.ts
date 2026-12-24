@@ -193,5 +193,5 @@ export const AGENT_NAMES: readonly string[] = [
   "kessler",
   "tiger-team",
   "booster",
-  "golden-record",
+  "pao",
 ];
