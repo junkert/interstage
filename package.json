@@ -13,15 +13,19 @@
     "validate": "nx run-many -t validate",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
+    "lint": "eslint .",
     "shellcheck": "bash tools/shellcheck.sh",
-    "check": "nx run-many -t validate typecheck test && bash tools/shellcheck.sh"
+    "check": "nx run-many -t validate typecheck test && bun run lint && bash tools/shellcheck.sh"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@interstage/generators": "workspace:*",
     "@oh-my-pi/pi-coding-agent": "18.11.3",
     "@types/bun": "1.4.3",
+    "eslint": "^10.17.0",
     "nx": "23.3.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "bun": ">=1.3.14"

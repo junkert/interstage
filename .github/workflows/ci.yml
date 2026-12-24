@@ -41,5 +41,8 @@ jobs:
         if: github.event_name != 'pull_request'
         run: bunx nx run-many -t validate typecheck test
 
+      - name: Lint
+        run: bun run lint
+
       - name: Shellcheck
         run: bash tools/shellcheck.sh
