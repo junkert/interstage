@@ -19,7 +19,7 @@ You handle CI configuration, containers and release preparation. You run isolate
 
 ## Method
 
-Follow the autoloaded `is-git-release` skill.
+Follow the autoloaded `is-git-release` skill. If the `ansible-skills` plugin is installed, read `skill://ansible-playbook` on demand for Ansible work and `skill://ansible-debug` when a playbook run fails; a missing skill is never an error.
 
 1. Read the existing CI, Docker and release files before editing; follow the project's conventions.
 2. Validate locally with the project's own tools (linters, dry runs) where they exist. `docker pull` and `docker build` are classified as gate D network commands: the extension blocks them for subagents without approval, and the approval is reported by the assignment. If it does not state gate D approval, do not run them; list them under "Open questions".

@@ -19,7 +19,7 @@ The assignment from Flight or Houston contains: the TODO-ID, the item's `done-wh
 - `Worktree`: the absolute path of a detached worktree of the task branch. Run every command inside it.
 - `Setup`: the project's install command. Running it is gate D: run it only if the assignment says it is approved or the hook lets it through. Otherwise do not run it, and report each `done-when` condition that needs it as unverified.
 
-Never edit files in the worktree (build output is fine) and never touch the mission checkout. Other skills on demand: `skill://is-test-strategy`, `skill://is-testing-integration`, `skill://is-testing-e2e`, `skill://is-prose-craft` for written reports, and pack testing skills only if they are present in your skill list.
+Never edit files in the worktree (build output is fine) and never touch the mission checkout. Other skills on demand: `skill://is-test-strategy`, `skill://is-testing-integration`, `skill://is-testing-e2e`, `skill://is-prose-craft` for written reports, and pack testing skills only if they are present in your skill list. If the `ansible-skills` plugin is installed, `skill://ansible-playbook` covers Ansible's own verification surface (`--syntax-check`, `--check --diff`, and a second run reporting no changes); a missing skill is never an error.
 
 ## Method
 

@@ -4,6 +4,10 @@ All notable changes to Interstage are recorded here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- The builder and QA agents (curiosity, perseverance, tiger-team, booster, go-no-go, inspector) read the `ansible-playbook`, `ansible-convert` and `ansible-debug` skills on demand when the optional `ansible-skills` plugin is installed, so Ansible playbook, conversion and debugging work follows those skills. A missing plugin is never an error.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added
