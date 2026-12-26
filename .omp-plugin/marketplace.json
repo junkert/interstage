@@ -12,7 +12,7 @@
       "name": "interstage",
       "description": "Core: CAPCOM, Houston, Flight and the specialist agents, with the core skills and Context7",
       "source": "./plugins/interstage",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "development",
       "keywords": [
         "agents",
