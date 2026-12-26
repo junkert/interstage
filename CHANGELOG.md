@@ -4,9 +4,30 @@ All notable changes to Interstage are recorded here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-25
+
 ### Added
 
+- `pao`: a documentation and release-facing prose writer, replacing `golden-record`. It derives docs from specs and code with `file:line` evidence, marks unknown sources, reports spec drift, and drafts or revises PR descriptions, release notes, `CHANGELOG` entries, blog posts, CLI and error text and commit messages against the repo's own prose baseline. It autoloads `is-prose-craft` and `is-api-documentation` and is an executor for `builder_done` (`plugins/interstage/extension/credits.ts`). Documentation, PR descriptions, release notes, `CHANGELOG` entries, blog posts, CLI and error-message text and commit-message text route to it as prose items, one deliverable per item.
+- `is-prose-craft`: measures a draft's AI-writing tells against the repo's own committed prose, revises only the tells above the baseline rate, and returns the re-measured rate. `references/tells.md` holds the tell list.
 - The builder and QA agents (curiosity, perseverance, tiger-team, booster, go-no-go, inspector) read the `ansible-playbook`, `ansible-convert` and `ansible-debug` skills on demand when the optional `ansible-skills` plugin is installed, so Ansible playbook, conversion and debugging work follows those skills. A missing plugin is never an error.
+- ESLint across the workspace (`eslint.config.mjs`, `bun run lint`), with a `Lint` step in CI and lint folded into `bun run check`.
+- `docs/fireworks-model-selection.md`: the Fireworks re-measurement, the output-cap artifact and the role recommendations it produced.
+- `docs/evals-data/2026-12-22/`: the second `evals export` snapshot (582 rows, 44 profiles, 1,090 answers) covering the output-cap re-measurement and the graded Fireworks pass, with SHA-256 hashes in `MANIFEST.json`.
+
+### Changed
+
+- `evals/models.yaml`: the Fireworks output cap rises from 16,384 to 65,536, because the old cap truncated 22 reasoning rows to `No output`, which the matrix read as a provider error. `glm-5p3-flash` also moves to its correct omp id `fireworks/glm-5.3-flash`; `qwen4-max` and `minimax-m3p1-flash` are marked `omp: null` because omp cannot address them; `minimax-m3` is added as the deployable spelling of that family. The `reviewer` baseline moves to `sonnet` and `coder` to `glm-5p3-flash`, mirroring `modelRoles`.
+- `evals/fill-plan.yaml` re-scoped to the re-measurement at the raised cap: `glm-5p3-flash` is graded, `minimax-m3` stays ungraded until its own 131,072-token ceiling is used.
+
+### Fixed
+
+- `evals optimize` re-scored the baseline model on every round and discarded the result. The baseline is now scored once, in the first evaluation, because a round is kept or dropped on the target's dev quality alone.
+- `evals` reported a truncated answer as the provider error `No output`, which read as provider flakiness and hid the fix. A `finishReason: length` response is now named as truncation with its token cap and the file to raise (`evals/models.yaml`). It still counts as an error, so a model that returns nothing cannot clear the 10% gate and win on quality.
+
+### Removed
+
+- The `golden-record` agent, replaced by `pao`. Its name is gone from `AGENT_NAMES` and `EXECUTORS` (`plugins/interstage/extension/contracts.ts`, `credits.ts`) and from the docs; `evals/cases/golden-record.json` is now `evals/cases/pao.json`. The snapshots under `docs/evals-data/` keep the old name because they record runs made under it.
 
 ## [0.2.0] - 2026-12-19
 
