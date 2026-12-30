@@ -4,6 +4,10 @@ All notable changes to Interstage are recorded here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+
+- `nx.json` sets `"analytics": false`. nx's analytics prompt rewrote the tracked file the first time a command ran in an interactive terminal, adding `"analytics": true` and re-serialising the file, so a config file changed underneath whoever ran nx. The setting settles the preference, so nx neither asks again nor writes to the file.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
