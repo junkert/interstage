@@ -59,7 +59,7 @@ describe("isTransient", () => {
     expect(worthWaiting(limit, hours(12), now)).toBe(false);
     expect(worthWaiting(limit, hours(24 * 30), now)).toBe(true);
     expect(worthWaiting("usage limit reached", hours(1), now)).toBe(true); // no reset time given: unknown, so wait
-    expect(isTransient(row("a", "c", { error: limit }), hours(12))).toBe(false);
+    expect(isTransient(row("a", "c", { error: limit }), hours(12), now)).toBe(false);
   });
 
   test("backoff grows then holds at 30 minutes", () => {
@@ -76,7 +76,7 @@ describe("runStage", () => {
     expect(calls).toEqual([{ models: ["a", "b"], cases: ["c1", "c2"] }, { models: ["b"], cases: ["c2"] }]);
     expect(sleeps).toEqual([60_000]);
     expect(rows).toHaveLength(4);
-    expect(rows.some(isTransient)).toBe(false);
+    expect(rows.some((r) => isTransient(r))).toBe(false);
     expect(ledger.inTok).toBe(50); // 4 rows + 1 retried row, 10 tokens each way
   });
 
