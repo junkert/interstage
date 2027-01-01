@@ -23,10 +23,10 @@ export function worthWaiting(text: string, budgetMs: number, now = Date.now()): 
 }
 
 /** A row that failed for a transient reason, either in the generation call or in the grader's call. */
-export function isTransient(r: Row, budgetMs = Infinity): boolean {
-  if (r.error) return worthWaiting(r.error, budgetMs);
+export function isTransient(r: Row, budgetMs = Infinity, now = Date.now()): boolean {
+  if (r.error) return worthWaiting(r.error, budgetMs, now);
   // A failing grader surfaces as a rubric failure whose reason is the provider's error text.
-  return r.failures.some((f) => /^rubric: (API|Error)/i.test(f) && worthWaiting(f, budgetMs));
+  return r.failures.some((f) => /^rubric: (API|Error)/i.test(f) && worthWaiting(f, budgetMs, now));
 }
 
 const SCHEDULE_S = [60, 120, 300, 600, 900, 1800];
